@@ -19,7 +19,7 @@ function loginView(msg) {
   });
   $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click() };
 }
-const loginEmail = v => { v = v.trim().toLowerCase(); return v.includes('@') ? v : v + '@personel.invalid' };
+const loginEmail = v => { v = v.trim(); return v.includes('@') ? v.toLowerCase() : slug(v) + '@personel.invalid' };
 const langSw = () => `<div class="langs">${LANGS.map(l => `<button data-lang="${l}" class="${l === L ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>`;
 
 // ───── Kabuk ─────
@@ -214,8 +214,8 @@ async function setView() {
    ${s.staff ? `<div class="sec">${esc(T('setStaff'))}</div><div class="card" id="stL">${s.staff.map(x => `<div class="tg"><span class="tx">${esc(x.name)}<small>👤 ${esc(x.login)}</small></span>
      ${x.id === s.me ? `<span class="pill p-none">${esc(T('role_' + x.role))}</span>` : `<select class="inp" style="width:auto;padding:6px" data-srole="${x.id}">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}" ${r === x.role ? 'selected' : ''}>${esc(T('role_' + r))}</option>`).join('')}</select><button class="btn sm g" data-spass="${x.id}" data-sl="${esc(x.login)}" aria-label="${esc(T('resetPass'))}">🔑</button><button class="btn sm d" data-sdel="${x.id}" aria-label="${esc(T('remove'))}">✕</button>`}</div>`).join('')}
     <div class="sec" style="margin-top:14px">${esc(T('addStaff'))}</div>
-    <div class="fld"><label for="stU">${esc(T('user'))}</label><input id="stU" class="inp" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ahmet"><span class="h">${esc(T('userH'))}</span></div>
-    <div class="row"><div class="fld sp"><label for="stN">${esc(T('name'))}</label><input id="stN" class="inp"></div><div class="fld"><label for="stR">${esc(T('role'))}</label><select id="stR" class="inp">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}">${esc(T('role_' + r))}</option>`).join('')}</select></div></div>
+    <div class="row"><div class="fld sp"><label for="stN">${esc(T('name'))}</label><input id="stN" class="inp" autocomplete="off"></div><div class="fld"><label for="stR">${esc(T('role'))}</label><select id="stR" class="inp">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}">${esc(T('role_' + r))}</option>`).join('')}</select></div></div>
+    <div class="fld"><label for="stU">${esc(T('user'))}</label><input id="stU" class="inp" autocapitalize="none" autocorrect="off" spellcheck="false"><span class="h">${esc(T('userH'))}</span></div>
     <div class="fld"><label for="stP">${esc(T('pass'))}</label><div class="row"><input id="stP" class="inp" type="text" autocomplete="new-password" value="${genPass()}"><button class="btn sm g" id="stGen" aria-label="↻">↻</button></div><span class="h">${esc(T('passMin'))}</span></div>
     <button class="btn w" id="stGo">${esc(T('addStaffB'))}</button></div>` : ''}
    <p style="margin-top:24px"><button class="btn sm o" data-logout>${esc(T('logout'))}</button> ${langSw()}</p>`);
@@ -230,8 +230,15 @@ async function setView() {
   $('#sTimes').onclick = e => run(e.currentTarget, async () => { const p = {}; $$('[data-it]').forEach(i => p[i.dataset.it] = i.value); await API.rpc('staff_save_iftar', { p }); toast(T('saved')) });
   if ($('#stGo')) {
     $('#stGen').onclick = () => $('#stP').value = genPass();
+    // Kullanıcı adı addan kendiliğinden oluşur (değiştirilebilir)
+    let uEdited = false;
+    $('#stN').oninput = () => { if (!uEdited) $('#stU').value = slug($('#stN').value) };
+    $('#stU').oninput = () => { uEdited = true };
+    $('#stU').onblur = () => { $('#stU').value = slug($('#stU').value) };
     $('#stGo').onclick = e => run(e.currentTarget, async () => {
-      const u = $('#stU').value.trim().toLowerCase(), pw = $('#stP').value.trim(), n = $('#stN').value.trim() || u;
+      const n = $('#stN').value.trim(), u = slug($('#stU').value || n), pw = $('#stP').value.trim();
+      if (!n) { $('#stN').focus(); return toast(T('e_name')) }
+      $('#stU').value = u;
       await API.rpc('staff_create', { p_user: u, p_pass: pw, p_name: n, p_role: $('#stR').value });
       await setView(); loginCard(n, u, pw);
     });
@@ -240,6 +247,8 @@ async function setView() {
     $$('[data-sdel]').forEach(x => x.onclick = () => run(x, async () => { if (!confirm(T('remove') + '?')) return; await API.rpc('staff_update', { p_id: x.dataset.sdel, p_role: null }); toast(T('saved')); setView() }));
   }
 }
+// "Ahmet Yılmaz" → "ahmet.yilmaz"
+const slug = v => String(v || '').trim().toLocaleLowerCase('tr').replace(/[çğıöşüäß]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', ä: 'a', ß: 'ss' }[c])).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '.').replace(/[^a-z0-9._-]/g, '').replace(/\.{2,}/g, '.').replace(/^[.-]+|[.-]+$/g, '').slice(0, 30);
 // Kolay okunur şifre: 3 harf + 4 rakam (ör. kar-4821)
 function genPass() { const a = 'abcdefghjkmnpqrstuvwxyz', r = n => crypto.getRandomValues(new Uint32Array(1))[0] % n; return a[r(23)] + a[r(23)] + a[r(23)] + '-' + String(1000 + r(9000)) }
 function loginCard(n, u, pw) {
