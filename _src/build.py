@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Erzeugt /index.html (DE), /tr/index.html, /en/index.html aus template.html + content.py.
+Aufruf: python3 _src/build.py"""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import content as C
+
+DARK = """--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
+ --ok-bg:rgba(124,242,198,.12);--ok-bd:rgba(124,242,198,.3);--ok-tx:#7CF2C6;--wa-bg:rgba(255,200,87,.12);--wa-bd:rgba(255,200,87,.35);--wa-tx:#FFD27A;--msg:rgba(124,242,198,.12);--shadow:0 14px 34px -16px rgba(0,0,0,.7);--ic:#22325C"""
+DARK_CSS = (":root[data-theme=dark]{color-scheme:dark;" + DARK + "}\n"
+            "@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;" + DARK + "}}\n"
+            ":root[data-theme=light]{color-scheme:light}")
+
+def js(o):
+    return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+
+def build(lang):
+    v = {k: d[lang] for k, d in C.T.items()}
+    v["lang"] = lang
+    v["path"] = C.PATHS[lang]
+    v["og_locale"] = C.OG[lang]
+    v["dark_vars"] = DARK_CSS
+    names = {"de": "Deutsch", "tr": "Türkçe", "en": "English"}
+    v["lang_links"] = "".join(
+        f'<a href="{C.PATHS[l]}{"?lang=de" if l=="de" else ""}" hreflang="{l}" lang="{l}" title="{names[l]}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>'
+        for l in C.LANGS)
+    v["flow_tabs"] = "".join(
+        f'<li><button role="tab" aria-selected="{"true" if i==0 else "false"}" data-s="{i}"><i>{i+1}</i><span>{t}<small>{s}</small></span></button></li>'
+        for i, (t, s) in enumerate(C.FLOW_TABS[lang]))
+    v["ki_cards"] = "".join(
+        f'<article class="ai"><div class="shot"><img src="/img/{img}.webp" width="780" height="910" alt="{alt}" loading="lazy"></div><div class="tx"><div class="kind">{kind}</div><h3>{h}</h3><p>{p}</p></div></article>'
+        for img, alt, kind, h, p in C.KI_CARDS[lang])
+    v["t3_feats"] = "".join(f'<li><span class="ic" aria-hidden="true">{icon}</span><div><b>{b}</b><span>{s}</span></div></li>' for icon, b, s in C.T3_FEATS[lang])
+    v["t3_legend"] = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in C.T3_LEGEND[lang])
+    v["bk_steps"] = "".join(
+        f'<li><h3>{h}</h3><p>{p}</p><span class="st{" ok" if "läuft" in st or "çalışıyor" in st or "live" in st else ""}">{st}</span></li>'
+        for h, p, st in C.BK_STEPS[lang])
+    v["bk_facts"] = "".join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h, p in C.BK_FACTS[lang])
+    v["cfg_list"] = "".join(f"<li>{x}</li>" for x in C.CFG_LIST[lang])
+    a, b, c, rows = C.CFG_CUT[lang]
+    v["cfg_cut"] = f"<b>{a}</b><b>{b}</b><b>{c}</b>" + "".join(f"<span>{x}</span><span>{y}</span><span>{z}</span>" for x, y, z in rows)
+    mods = []
+    for h, p, kind, st, season in C.MODS[lang]:
+        mods.append(f'<article class="mo"><h3>{h}</h3><p>{p}</p><span class="badge {kind}">{st}</span>{C.SEASON[lang] if season else ""}</article>')
+    oh, op, octa = C.MOD_OWN[lang]
+    mods.append(f'<article class="mo own"><div><h3>{oh}</h3><p>{op}</p></div><a class="btn o" href="#kontakt">{octa}</a></article>')
+    v["mods_cards"] = "".join(mods)
+    v["cust_rows"] = "".join(f'<tr><td>{n}</td><td>{b}</td><td>{w}</td><td><a href="{u}" target="_blank" rel="noopener">{l}</a></td></tr>' for n, b, w, u, l in C.CUST[lang])
+    v["prin_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in C.PRIN[lang])
+    # Assistent
+    k = dict(C.CHAT[lang])
+    k["branches"] = [dict(id=b["id"], kw=b["kw"], **b[lang]) for b in C.BRANCHES]
+    k["topics"] = [({"kw": t["kw"], "id": t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for t in C.TOPICS]
+    v["chat_json"] = js(k)
+    v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
+    v["feed_json"] = js(C.FEED[lang])
+    v["steps_json"] = js(C.STEPS[lang])
+    v["ui_json"] = js(C.UI[lang])
+
+    tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    def sub(m):
+        key = m.group(1)
+        if key not in v:
+            raise KeyError(f"[{lang}] fehlender Schlüssel: {key}")
+        return v[key]
+    out = re.sub(r"\{\{(\w+)\}\}", sub, tpl)
+    dest = os.path.join(ROOT, C.PATHS[lang].strip("/"), "index.html") if lang != "de" else os.path.join(ROOT, "index.html")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(out)
+    print("✓", os.path.relpath(dest, ROOT), len(out), "Bytes")
+
+if __name__ == "__main__":
+    for l in C.LANGS:
+        build(l)

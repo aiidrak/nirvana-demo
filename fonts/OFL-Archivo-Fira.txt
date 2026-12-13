@@ -1,0 +1,2 @@
+Archivo Black (Copyright The Archivo Project Authors) und Fira Sans (Copyright The Mozilla Foundation and Telefonica S.A.)
+stehen unter der SIL Open Font License 1.1: https://openfontlicense.org
