@@ -44,9 +44,9 @@ T = {
  "hero_cta1": {"de": "Assistent fragen", "tr": "Asistana sor", "en": "Ask the assistant"},
  "hero_cta2": {"de": "So funktioniert es", "tr": "Nasıl çalışır", "en": "How it works"},
  "hero_proof": {
-  "de": "Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> mit über 60 Fachbetrieben, bei <b>Premlux</b> und live in einem Restaurant in Essen.",
+  "de": "Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> mit mehr als 60 Fachhändlern, bei <b>Premlux</b> und live in einem Restaurant in Essen.",
   "tr": "Toptancı <b>Terrasmarkt</b>'ta 60'tan fazla bayiyle ve <b>Premlux</b>'ta her gün kullanılıyor; Essen'de bir restoranda canlı çalışıyor.",
-  "en": "In daily use at the wholesaler <b>Terrasmarkt</b> with more than 60 trade partners and at <b>Premlux</b>, and live in a restaurant in Essen."},
+  "en": "In daily use at the wholesaler <b>Terrasmarkt</b> with more than 60 specialist dealers and at <b>Premlux</b>, and live in a restaurant in Essen."},
  "feed_label": {"de": "Beispiel: eingehende Nachrichten werden automatisch erkannt", "tr": "Örnek: gelen mesajlar otomatik tanınır", "en": "Example: incoming messages are recognised automatically"},
  "feed_today": {"de": "Eingang heute · Beispiele", "tr": "Bugün gelenler · örnekler", "en": "Today's inbox · examples"},
 
@@ -138,8 +138,8 @@ T = {
  "chat_send": {"de": "Senden", "tr": "Gönder", "en": "Send"},
  "fab": {"de": "Fragen?", "tr": "Sorunuz mu var?", "en": "Questions?"},
 
- "cust_h": {"de": "Kunden", "tr": "Müşteriler", "en": "Customers"},
- "cust_th1": {"de": "Kunde", "tr": "Müşteri", "en": "Customer"},
+ "cust_h": {"de": "Referenzprojekte", "tr": "Referans projeler", "en": "Reference projects"},
+ "cust_th1": {"de": "Projekt", "tr": "Proje", "en": "Project"},
  "cust_th2": {"de": "Branche", "tr": "Sektör", "en": "Trade"},
  "cust_th3": {"de": "Was läuft", "tr": "Neler çalışıyor", "en": "What's running"},
  "cust_more": {
@@ -360,11 +360,11 @@ MOD_OWN = {
 }
 
 CUST = {
- "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung an JTL, Belegvorbereitung für die Buchhaltung. Über 60 Fachbetriebe arbeiten mit den Systemen.", "https://www.terrasmarkt.de/", "Ansehen"),
+ "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung an JTL, Belegvorbereitung für die Buchhaltung. Mehr als 60 Fachhändler arbeiten damit. Nach unserer Erfahrung dauert die Erfassung einer Bestellung dort 1–2 statt 10–20 Minuten.", "https://www.terrasmarkt.de/", "Ansehen"),
   ("Premlux", "Überdachungen, NRW", "Website mit Foto-Anfrage, WhatsApp, Projektgalerie und Schneelastzonen-Rechner.", "https://www.premlux.de/", "Ansehen")],
- "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten yapay zekâyla sipariş, üretim ve depo uygulaması, JTL bağlantısı, muhasebe için belge hazırlığı. 60'tan fazla bayi sistemlerle çalışıyor.", "https://www.terrasmarkt.de/", "Gör"),
+ "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten yapay zekâyla sipariş, üretim ve depo uygulaması, JTL bağlantısı, muhasebe için belge hazırlığı. 60'tan fazla bayi bununla çalışıyor. Deneyimimize göre orada bir siparişin girişi 10–20 yerine 1–2 dakika sürüyor.", "https://www.terrasmarkt.de/", "Gör"),
   ("Premlux", "Çatı sistemleri, NRW", "Fotoğraflı talep, WhatsApp, proje galerisi ve kar yükü bölgesi hesaplayıcılı web sitesi.", "https://www.premlux.de/", "Gör")],
- "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Dealer portal, 3D configurator, AI order intake from text, PDF, Excel and voice, production and warehouse app, JTL connection, document preparation for bookkeeping. More than 60 trade partners work with the systems.", "https://www.terrasmarkt.de/", "View"),
+ "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Dealer portal, 3D configurator, AI order intake from text, PDF, Excel and voice, production and warehouse app, JTL connection, document preparation for bookkeeping. More than 60 specialist dealers work with it. In our experience, entering an order there takes 1–2 minutes instead of 10–20.", "https://www.terrasmarkt.de/", "View"),
   ("Premlux", "Patio roofs, NRW", "Website with photo enquiry, WhatsApp, project gallery and snow-load zone calculator.", "https://www.premlux.de/", "View")],
 }
 
@@ -520,9 +520,9 @@ T.update({
  "jtl_eyebrow": {"de": "Im Einsatz beim Großhändler Terrasmarkt", "tr": "Toptancı Terrasmarkt'ta kullanılıyor", "en": "In use at the wholesaler Terrasmarkt"},
  "jtl_h": {"de": "Module aus der Praxis. Mit oder ohne JTL.", "tr": "Sahada çalışan modüller. JTL'li ya da JTL'siz.", "en": "Modules proven in practice. With or without JTL."},
  "jtl_p": {
-  "de": "Was bei Terrasmarkt täglich läuft, bieten wir als acht einzelne Module an. Alle laufen dort heute mit JTL-Wawi: Nutzen Sie JTL, sind wir am schnellsten bei Ihnen. Sie bestellen, lagern und buchen weiter in JTL, Akilly bereitet die Arbeit aus Nachricht, Foto und Sprache vor. Ohne JTL passen wir dieselben Module an Ihre Abläufe an.",
-  "tr": "Terrasmarkt'ta her gün çalışanları sekiz ayrı modül olarak sunuyoruz. Hepsi orada bugün JTL-Wawi ile çalışıyor: JTL kullanıyorsanız en hızlı biz kurarız. Sipariş, stok ve muhasebe JTL'de kalır; Akilly işi mesaj, fotoğraf ve sesten hazırlar. JTL kullanmıyorsanız aynı modülleri sizin düzeninize uyarlarız.",
-  "en": "What runs daily at Terrasmarkt, we offer as eight individual modules. All of them run there today with JTL-Wawi: if you use JTL, we're fastest. You keep ordering, stocking and booking in JTL; Akilly prepares the work from messages, photos and voice. Without JTL we adapt the same modules to your processes."},
+  "de": "Was bei Terrasmarkt täglich läuft, bieten wir als acht einzelne Module an. Alle laufen dort heute mit JTL-Wawi: Nutzen Sie JTL, sind wir am schnellsten bei Ihnen. Sie bestellen, lagern und buchen weiter in JTL, Akilly bereitet die Arbeit aus Nachricht, Foto und Sprache vor. Ohne JTL passen wir dieselben Module an Ihre Abläufe an. Nach unserer Erfahrung sinkt die Erfassung einer Bestellung so von 10–20 auf 1–2 Minuten.",
+  "tr": "Terrasmarkt'ta her gün çalışanları sekiz ayrı modül olarak sunuyoruz. Hepsi orada bugün JTL-Wawi ile çalışıyor: JTL kullanıyorsanız en hızlı biz kurarız. Sipariş, stok ve muhasebe JTL'de kalır; Akilly işi mesaj, fotoğraf ve sesten hazırlar. JTL kullanmıyorsanız aynı modülleri sizin düzeninize uyarlarız. Deneyimimize göre bir siparişin girişi böylece 10–20 dakikadan 1–2 dakikaya iniyor.",
+  "en": "What runs daily at Terrasmarkt, we offer as eight individual modules. All of them run there today with JTL-Wawi: if you use JTL, we're fastest. You keep ordering, stocking and booking in JTL; Akilly prepares the work from messages, photos and voice. Without JTL we adapt the same modules to your processes. In our experience, entering an order drops from 10–20 minutes to 1–2."},
  "jtl_q": {"de": "Nutzen Sie JTL-Wawi?", "tr": "JTL-Wawi kullanıyor musunuz?", "en": "Do you use JTL-Wawi?"},
  "jtl_yes": {"de": "Ja, mit JTL", "tr": "Evet, JTL'li", "en": "Yes, with JTL"},
  "jtl_no": {"de": "Nein, ohne JTL", "tr": "Hayır, JTL'siz", "en": "No, without JTL"},
