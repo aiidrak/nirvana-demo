@@ -22,9 +22,9 @@ T = {
   "tr": "Akilly · Küçük ve orta işletmeler için yapay zekâlı yazılım",
   "en": "Akilly · AI software for small and medium-sized businesses"},
  "meta_desc": {
-  "de": "Bestellungen, Reservierungen und Belege per WhatsApp, Telefon oder Foto: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in Frankfurt.",
-  "tr": "WhatsApp, telefon ya da fotoğrafla gelen sipariş, rezervasyon ve fişler: Akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, geliştirilmekte olan muhasebe. Sunucular Frankfurt'ta.",
-  "en": "Orders, bookings and receipts via WhatsApp, phone or photo: Akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping in development. Servers in Frankfurt."},
+  "de": "Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in Frankfurt.",
+  "tr": "Mesaj, telefon, fotoğraf ya da sesle gelen sipariş, rezervasyon ve fişler: Akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, geliştirilmekte olan muhasebe. Sunucular Frankfurt'ta.",
+  "en": "Orders, bookings and receipts by message, phone, photo or voice: Akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping in development. Servers in Frankfurt."},
  "skip": {"de": "Zum Inhalt", "tr": "İçeriğe geç", "en": "Skip to content"},
  "nav_label": {"de": "Hauptmenü", "tr": "Ana menü", "en": "Main menu"},
  "nav_flow": {"de": "So arbeitet Akilly", "tr": "Nasıl çalışır", "en": "How it works"},
@@ -38,15 +38,15 @@ T = {
 
  "hero_h1": {"de": "Ihr Betrieb. Mit KI im Hintergrund.", "tr": "İşletmeniz. Arka planda yapay zekâ.", "en": "Your business. With AI in the background."},
  "hero_sub": {
-  "de": "Bestellungen, Reservierungen und Anfragen kommen über WhatsApp, Telefon, Foto oder E-Mail. Akilly versteht, prüft und bereitet alles vor. Ihr Team bestätigt nur noch.",
-  "tr": "Siparişler, rezervasyonlar ve talepler WhatsApp, telefon, fotoğraf ya da e-postayla gelir. Akilly anlar, kontrol eder ve her şeyi hazırlar. Ekibiniz sadece onaylar.",
-  "en": "Orders, bookings and requests arrive via WhatsApp, phone, photo or email. Akilly understands, checks and prepares everything. Your team just confirms."},
+  "de": "Bestellungen, Reservierungen und Anfragen kommen als Nachricht, PDF, Excel, Foto, Sprachnachricht oder per Telefon. Akilly versteht, prüft und bereitet alles vor. Ihr Team bestätigt nur noch.",
+  "tr": "Siparişler, rezervasyonlar ve talepler mesaj, PDF, Excel, fotoğraf, sesli mesaj ya da telefonla gelir. Akilly anlar, kontrol eder ve her şeyi hazırlar. Ekibiniz sadece onaylar.",
+  "en": "Orders, bookings and requests arrive as messages, PDFs, Excel files, photos, voice notes or by phone. Akilly understands, checks and prepares everything. Your team just confirms."},
  "hero_cta1": {"de": "Assistent fragen", "tr": "Asistana sor", "en": "Ask the assistant"},
  "hero_cta2": {"de": "So funktioniert es", "tr": "Nasıl çalışır", "en": "How it works"},
  "hero_proof": {
-  "de": "Im täglichen Einsatz bei <b>Terrasmarkt</b>, laut Terrasmarkt mit rund 60 Fachbetrieben, bei <b>Premlux</b> und live in einem Restaurant in Essen.",
-  "tr": "<b>Terrasmarkt</b>'ta (Terrasmarkt'ın verdiği bilgiye göre yaklaşık 60 uzman işletmeyle) ve <b>Premlux</b>'ta her gün kullanılıyor; Essen'de bir restoranda canlı çalışıyor.",
-  "en": "In daily use at <b>Terrasmarkt</b> (around 60 trade partners, according to Terrasmarkt) and <b>Premlux</b>, and live in a restaurant in Essen."},
+  "de": "Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> und live in einem Restaurant in Essen.",
+  "tr": "Toptancı <b>Terrasmarkt</b>'ta her gün kullanılıyor; Essen'de bir restoranda canlı çalışıyor.",
+  "en": "In daily use at the wholesaler <b>Terrasmarkt</b>, and live in a restaurant in Essen."},
  "feed_label": {"de": "Beispiel: eingehende Nachrichten werden automatisch erkannt", "tr": "Örnek: gelen mesajlar otomatik tanınır", "en": "Example: incoming messages are recognised automatically"},
  "feed_today": {"de": "Eingang heute · Beispiele", "tr": "Bugün gelenler · örnekler", "en": "Today's inbox · examples"},
 
@@ -84,9 +84,9 @@ T = {
   "en": "Snap the receipt, done. Akilly turns it into a clean PDF, sends it to your tax adviser and prepares the booking. For every business, from kiosk to trade."},
  "bk_status_h": {"de": "Ehrlicher Stand: Dieses Modul entwickeln wir gerade.", "tr": "Dürüst durum: Bu modül şu anda geliştiriliyor.", "en": "Honest status: we are building this module right now."},
  "bk_status_p": {
-  "de": "Bilder mit KI auswerten tun wir schon heute: Im Live-System entsteht der Saalplan als KI-Entwurf aus Fotos oder Video. Rechnungen lesen zeigen wir bisher als Prototyp in der Demo. Wir suchen Pilotbetriebe, die von Anfang an mitreden.",
-  "tr": "Görüntüleri yapay zekâyla değerlendirmeyi bugün zaten yapıyoruz: canlı sistemde salon planı fotoğraf ya da videodan yapay zekâ taslağı olarak çıkıyor. Fatura okumayı şimdilik demoda prototip olarak gösteriyoruz. En baştan söz sahibi olacak pilot işletmeler arıyoruz.",
-  "en": "We already analyse images with AI today: in the live system, the floor plan is drafted by AI from photos or video. Reading invoices is so far a prototype in the demo. We're looking for pilot businesses who want a say from day one."},
+  "de": "Beim Großhändler Terrasmarkt läuft der Kern schon im Alltag: Eingangsrechnungen lesen, an DATEV übergeben und mit der Bank abgleichen. Neu ist die Version für jeden Betrieb, mit Belegfoto vom Handy. Wir suchen Pilotbetriebe, die von Anfang an mitreden.",
+  "tr": "Çekirdeği toptancı Terrasmarkt'ta günlük işte çalışıyor: gelen faturaları okuma, DATEV'e aktarma ve bankayla eşleştirme. Yeni olan, telefondan fiş fotoğrafıyla her işletmeye uygun sürüm. En baştan söz sahibi olacak pilot işletmeler arıyoruz.",
+  "en": "The core already runs day to day at the wholesaler Terrasmarkt: reading incoming invoices, handing them to DATEV and matching them with the bank. What's new is the version for every business, with a receipt photo from your phone. We're looking for pilot businesses who want a say from day one."},
  "bk_mail_subject": {"de": "Pilotbetrieb%20Buchhaltung", "tr": "Muhasebe%20pilot%20i%C5%9Fletme", "en": "Bookkeeping%20pilot"},
  "bk_cta": {"de": "Als Pilotbetrieb melden", "tr": "Pilot işletme olarak başvur", "en": "Join as a pilot"},
  "bk_anim_title": {"de": "Beleg erfassen", "tr": "Fiş ekle", "en": "Add receipt"},
@@ -162,9 +162,9 @@ UI = {
 }
 
 FLOW_TABS = {
- "de": [("Eingang", "WhatsApp, Telefon, E-Mail, Foto, Web"), ("Verstehen", "KI liest Text, Bild und Sprache"), ("Prüfen", "Regeln, Bestand, Kapazität"), ("Bestätigen", "Ein Fingertipp vom Team"), ("Erledigen", "Auftrag, Kasse, Zahlung, Nachricht")],
- "tr": [("Gelen", "WhatsApp, telefon, e-posta, fotoğraf, web"), ("Anlama", "Yapay zekâ metin, görsel ve sesi okur"), ("Kontrol", "Kurallar, stok, kapasite"), ("Onay", "Ekipten tek dokunuş"), ("Tamamlama", "Sipariş, kasa, ödeme, mesaj")],
- "en": [("Inbox", "WhatsApp, phone, email, photo, web"), ("Understand", "AI reads text, images and voice"), ("Check", "Rules, stock, capacity"), ("Confirm", "One tap from the team"), ("Done", "Order, till, payment, message")],
+ "de": [("Eingang", "E-Mail, PDF, Excel, Foto, Sprache, Telefon"), ("Verstehen", "KI liest Text, Bild und Sprache"), ("Prüfen", "Regeln, Bestand, Kapazität"), ("Bestätigen", "Ein Fingertipp vom Team"), ("Erledigen", "Auftrag, Kasse, Zahlung, Nachricht")],
+ "tr": [("Gelen", "E-posta, PDF, Excel, fotoğraf, ses, telefon"), ("Anlama", "Yapay zekâ metin, görsel ve sesi okur"), ("Kontrol", "Kurallar, stok, kapasite"), ("Onay", "Ekipten tek dokunuş"), ("Tamamlama", "Sipariş, kasa, ödeme, mesaj")],
+ "en": [("Inbox", "Email, PDF, Excel, photo, voice, phone"), ("Understand", "AI reads text, images and voice"), ("Check", "Rules, stock, capacity"), ("Confirm", "One tap from the team"), ("Done", "Order, till, payment, message")],
 }
 
 def chips(*xs, cls=""):
@@ -177,7 +177,7 @@ def msg(x): return f'<div class="msg">{x}</div>'
 STEPS = {
  "de": [
   {"t": "Eingang: Kunden schreiben wie immer", "p": "Niemand muss eine neue App lernen. Nachrichten kommen dort an, wo sie heute schon ankommen.",
-   "a": [msg("Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar, zwei Seitenkeile. Lieferung 46539."), chips("WhatsApp", "Sprachnachricht 0:14")],
+   "a": [msg("Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar, zwei Seitenkeile. Lieferung 46539."), chips("E-Mail", "Sprachnachricht 0:14")],
    "b": [msg("Samstag sechs Personen um 19 Uhr, zwei Kinder, einer hat Geburtstag."), chips("Telefon", "Gäste-Link")]},
   {"t": "Verstehen: die KI liest mit", "p": "Text, Fotos, PDFs und Sprachaufnahmen werden in klare Felder übersetzt, in jeder Sprache.",
    "a": [chips("Breite 620 cm", "Tiefe 350 cm", "3 Felder", "RAL 7016", "VSG 8 mm", "2 Seitenkeile", "PLZ 46539")],
@@ -191,7 +191,7 @@ STEPS = {
    "a": [ok("Auftrag im Lager", "Zuschnitt-PDF", "Lieferdatum nach Anzahlung")], "b": [ok("WhatsApp-Bestätigung, ein Fingertipp", "Erinnerung vorbereitet", "Kerze fürs Dessert notiert")]}],
  "tr": [
   {"t": "Gelen: müşteriler her zamanki gibi yazar", "p": "Kimsenin yeni bir uygulama öğrenmesi gerekmez. Mesajlar bugün nereye geliyorsa oraya gelir.",
-   "a": [msg("Çatı 6,20'ye 3,50, üç bölme, antrasit, VSG şeffaf, iki yan kama. Teslimat 46539."), chips("WhatsApp", "Sesli mesaj 0:14")],
+   "a": [msg("Çatı 6,20'ye 3,50, üç bölme, antrasit, VSG şeffaf, iki yan kama. Teslimat 46539."), chips("E-posta", "Sesli mesaj 0:14")],
    "b": [msg("Cumartesi saat 19'da altı kişi, iki çocuk, birinin doğum günü."), chips("Telefon", "Misafir linki")]},
   {"t": "Anlama: yapay zekâ okur", "p": "Metin, fotoğraf, PDF ve ses kayıtları her dilde net alanlara dönüştürülür.",
    "a": [chips("Genişlik 620 cm", "Derinlik 350 cm", "3 bölme", "RAL 7016", "VSG 8 mm", "2 yan kama", "PK 46539")],
@@ -205,7 +205,7 @@ STEPS = {
    "a": [ok("Sipariş depoda", "Kesim PDF'i", "Kapora sonrası teslim tarihi")], "b": [ok("WhatsApp onayı tek dokunuşla", "Hatırlatma hazır", "Tatlıya mum notu alındı")]}],
  "en": [
   {"t": "Inbox: customers write as usual", "p": "Nobody has to learn a new app. Messages arrive where they already arrive today.",
-   "a": [msg("Roof 6.20 by 3.50, three bays, anthracite, clear laminated glass, two side wedges. Delivery 46539."), chips("WhatsApp", "Voice note 0:14")],
+   "a": [msg("Roof 6.20 by 3.50, three bays, anthracite, clear laminated glass, two side wedges. Delivery 46539."), chips("Email", "Voice note 0:14")],
    "b": [msg("Saturday, six people at 7 pm, two kids, one has a birthday."), chips("Phone", "Guest link")]},
   {"t": "Understand: the AI reads along", "p": "Text, photos, PDFs and voice recordings become clear fields, in any language.",
    "a": [chips("Width 620 cm", "Depth 350 cm", "3 bays", "RAL 7016", "VSG 8 mm", "2 side wedges", "Postcode 46539")],
@@ -220,19 +220,19 @@ STEPS = {
 }
 
 FEED = {
- "de": [["WhatsApp · Fachbetrieb", "Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar", "t1", "Großhandel", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Zuschnitt fertig"]],
+ "de": [["Sprachnachricht · Fachbetrieb", "Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar", "t1", "Großhandel", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Zuschnitt fertig"]],
   ["Telefon · Restaurant", "Samstag sechs Personen um 19 Uhr, zwei Kinder", "t2", "Gastronomie", ["Sa 19:00", "6 Pers.", "Tisch 18", "Bestätigung gesendet"]],
   ["Foto · Rechnung", "Großhändler-Rechnung, 12 Positionen", "t2", "Gastronomie", ["12 Positionen gelesen", "Rezepten zugeordnet"]],
   ["E-Mail · Händler", "Bitte Angebot Lamellendach 4 × 3 m mit LED", "t1", "Großhandel", ["400 × 300 cm", "LED", "Angebot vorbereitet"]],
   ["Google · Bewertung", "2 Sterne: 25 Minuten Wartezeit", "t3", "Gastronomie", ["Antwort entworfen", "zur Freigabe"]],
   ["Sprachnachricht · Gast", "Können wir statt 20 Uhr um 19 Uhr kommen?", "t2", "Gastronomie", ["Umbuchung 19:00", "Tisch frei", "Bestätigung gesendet"]]],
- "tr": [["WhatsApp · Uzman işletme", "Çatı 6,20'ye 3,50, üç bölme, antrasit, VSG şeffaf", "t1", "Toptan", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Kesim hazır"]],
+ "tr": [["Sesli mesaj · Uzman işletme", "Çatı 6,20'ye 3,50, üç bölme, antrasit, VSG şeffaf", "t1", "Toptan", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Kesim hazır"]],
   ["Telefon · Restoran", "Cumartesi saat 19'da altı kişi, iki çocuk", "t2", "Gastronomi", ["Cmt 19:00", "6 kişi", "Masa 18", "Onay gönderildi"]],
   ["Fotoğraf · Fatura", "Toptancı faturası, 12 kalem", "t2", "Gastronomi", ["12 kalem okundu", "Tariflere eşlendi"]],
   ["E-posta · Bayi", "Lütfen LED'li 4 × 3 m lamel çatı teklifi", "t1", "Toptan", ["400 × 300 cm", "LED", "Teklif hazır"]],
   ["Google · Yorum", "2 yıldız: 25 dakika bekleme", "t3", "Gastronomi", ["Yanıt taslağı hazır", "onay bekliyor"]],
   ["Sesli mesaj · Misafir", "Saat 20 yerine 19'da gelebilir miyiz?", "t2", "Gastronomi", ["19:00'a alındı", "Masa boş", "Onay gönderildi"]]],
- "en": [["WhatsApp · Trade partner", "Roof 6.20 by 3.50, three bays, anthracite, clear glass", "t1", "Wholesale", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Cut list ready"]],
+ "en": [["Voice note · Trade partner", "Roof 6.20 by 3.50, three bays, anthracite, clear glass", "t1", "Wholesale", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Cut list ready"]],
   ["Phone · Restaurant", "Saturday, six people at 7 pm, two kids", "t2", "Hospitality", ["Sat 19:00", "6 guests", "Table 18", "Confirmation sent"]],
   ["Photo · Invoice", "Wholesaler invoice, 12 lines", "t2", "Hospitality", ["12 lines read", "Matched to recipes"]],
   ["Email · Dealer", "Please quote a louvred roof 4 × 3 m with LED", "t1", "Wholesale", ["400 × 300 cm", "LED", "Quote prepared"]],
@@ -289,17 +289,17 @@ T3_LEGEND = {
 
 BK_STEPS = {
  "de": [("Foto", "Kassenbon, Rechnung oder Quittung mit dem Handy fotografieren. Auch mehrseitig oder als E-Mail-Anhang.", "Geplant"),
-  ("PDF", "Akilly begradigt das Bild, macht es gut lesbar und legt es als PDF ab. Die KI liest Datum, Betrag, Steuersatz und Lieferant.", "Rechnungen lesen: Prototyp in der Demo"),
-  ("Steuerberatung", "Mit einem Fingertipp an Ihre Steuerberatung, gesammelt pro Monat oder sofort. Export im DATEV-Format ist geplant.", "Geplant"),
-  ("Buchhaltung", "Der Beleg wird als Buchung vorbereitet: Konto-Vorschlag, Steuer, bezahlt oder offen. Erst nach Freigabe gilt er.", "Geplant")],
+  ("PDF", "Akilly begradigt das Bild, macht es gut lesbar und legt es als PDF ab. Die KI liest Datum, Betrag, Steuersatz und Lieferant.", "Rechnungen lesen: läuft beim Großhändler"),
+  ("Steuerberatung", "Mit einem Fingertipp an Ihre Steuerberatung, gesammelt pro Monat oder sofort. Die Übergabe an DATEV läuft beim Großhändler bereits.", "DATEV-Übergabe: läuft beim Großhändler"),
+  ("Buchhaltung", "Der Beleg wird als Buchung vorbereitet: Konto-Vorschlag, Steuer, bezahlt oder offen. Erst nach Freigabe gilt er.", "Bankabgleich: läuft beim Großhändler")],
  "tr": [("Fotoğraf", "Fiş, fatura ya da makbuzu telefonla çekin. Çok sayfalı ya da e-posta eki olarak da olur.", "Planlandı"),
-  ("PDF", "Akilly görüntüyü düzeltir, okunaklı hale getirir ve PDF olarak saklar. Yapay zekâ tarih, tutar, KDV oranı ve satıcıyı okur.", "Fatura okuma: demoda prototip"),
-  ("Mali müşavir", "Tek dokunuşla mali müşavirinize: aylık toplu ya da hemen. DATEV formatında dışa aktarım planlanıyor.", "Planlandı"),
-  ("Muhasebe", "Fiş muhasebe kaydı olarak hazırlanır: hesap önerisi, vergi, ödendi ya da açık. Onaydan sonra geçerli olur.", "Planlandı")],
+  ("PDF", "Akilly görüntüyü düzeltir, okunaklı hale getirir ve PDF olarak saklar. Yapay zekâ tarih, tutar, KDV oranı ve satıcıyı okur.", "Fatura okuma: toptancıda çalışıyor"),
+  ("Mali müşavir", "Tek dokunuşla mali müşavirinize: aylık toplu ya da hemen. DATEV'e aktarım toptancıda zaten çalışıyor.", "DATEV aktarımı: toptancıda çalışıyor"),
+  ("Muhasebe", "Fiş muhasebe kaydı olarak hazırlanır: hesap önerisi, vergi, ödendi ya da açık. Onaydan sonra geçerli olur.", "Banka eşleştirme: toptancıda çalışıyor")],
  "en": [("Photo", "Snap a receipt, invoice or bill with your phone. Multi-page or as an email attachment too.", "Planned"),
-  ("PDF", "Akilly straightens the image, makes it readable and files it as a PDF. The AI reads date, amount, VAT rate and supplier.", "Reading invoices: prototype in the demo"),
-  ("Tax adviser", "One tap sends it to your tax adviser, bundled monthly or right away. Export in DATEV format is planned.", "Planned"),
-  ("Bookkeeping", "The receipt is prepared as a booking: account suggestion, tax, paid or open. It only counts after approval.", "Planned")],
+  ("PDF", "Akilly straightens the image, makes it readable and files it as a PDF. The AI reads date, amount, VAT rate and supplier.", "Reading invoices: live at the wholesaler"),
+  ("Tax adviser", "One tap sends it to your tax adviser, bundled monthly or right away. Handover to DATEV already runs at the wholesaler.", "DATEV handover: live at the wholesaler"),
+  ("Bookkeeping", "The receipt is prepared as a booking: account suggestion, tax, paid or open. It only counts after approval.", "Bank matching: live at the wholesaler")],
 }
 BK_FACTS = {
  "de": [("E-Rechnung im Blick", "Seit 2025 müssen Unternehmen in Deutschland E-Rechnungen empfangen können, ab 2027 und 2028 schrittweise auch ausstellen. Wir planen, XRechnung und ZUGFeRD direkt zu lesen. <a href=\"https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590\" target=\"_blank\" rel=\"noopener\">Quelle: DIHK</a>"),
@@ -314,9 +314,9 @@ BK_FACTS = {
 }
 
 CFG_LIST = {
- "de": ["3D-Planung mit Sonderformen wie Trapez, Erker und L-Form, mit Seitenwänden, Schiebewänden, Markisen und LED", "Automatische Prüfung von Feldbreiten, Pfostenabständen und Durchgangshöhe", "Maßskizze, Material- und Zuschnittliste mit Artikelnummern als PDF", "Bestellung aus E-Mail, WhatsApp, Excel, Foto oder Sprache, auch auf Türkisch, Polnisch und Russisch"],
- "tr": ["Trapez, cumba ve L gibi özel formlarla 3D planlama; yan duvar, sürgülü cam, tente ve LED ile", "Bölme genişliği, direk aralığı ve geçiş yüksekliğinin otomatik kontrolü", "Ölçü çizimi, malzeme ve kesim listesi, ürün numaralarıyla PDF", "E-posta, WhatsApp, Excel, fotoğraf ya da sesle sipariş; Türkçe, Lehçe ve Rusça da"],
- "en": ["3D planning with special shapes like trapezoid, bay and L-shape, with side walls, sliding walls, awnings and LED", "Automatic checks of bay widths, post spacing and clearance height", "Dimensioned sketch, material and cutting list with item numbers as PDF", "Orders from email, WhatsApp, Excel, photo or voice, also in Turkish, Polish and Russian"],
+ "de": ["3D-Planung mit Sonderformen wie Trapez, Erker und L-Form, mit Seitenwänden, Schiebewänden, Markisen und LED", "Automatische Prüfung von Feldbreiten, Pfostenabständen und Durchgangshöhe", "Maßskizze, Material- und Zuschnittliste mit Artikelnummern als PDF", "Bestellung aus Text, PDF, Excel, Bild oder Sprache, auch auf Türkisch, Polnisch und Russisch", "Händlerportal auf Deutsch, Türkisch und Englisch, mit Händler-Chat, Angebots-PDF und AR-Ansicht", "Produktions- und Lager-App mit QR-Arbeitskarte, Anbindung an das ERP (JTL)"],
+ "tr": ["Trapez, cumba ve L gibi özel formlarla 3D planlama; yan duvar, sürgülü cam, tente ve LED ile", "Bölme genişliği, direk aralığı ve geçiş yüksekliğinin otomatik kontrolü", "Ölçü çizimi, malzeme ve kesim listesi, ürün numaralarıyla PDF", "Metin, PDF, Excel, resim ya da sesten sipariş; Türkçe, Lehçe ve Rusça da", "Almanca, Türkçe ve İngilizce bayi portalı; bayi sohbeti, teklif PDF'i ve AR görünümü", "QR iş kartlı üretim ve depo uygulaması, ERP (JTL) bağlantısı"],
+ "en": ["3D planning with special shapes like trapezoid, bay and L-shape, with side walls, sliding walls, awnings and LED", "Automatic checks of bay widths, post spacing and clearance height", "Dimensioned sketch, material and cutting list with item numbers as PDF", "Orders from text, PDF, Excel, image or voice, also in Turkish, Polish and Russian", "Dealer portal in German, Turkish and English, with dealer chat, quote PDF and AR view", "Production and warehouse app with QR job cards, connected to the ERP (JTL)"],
 }
 CFG_CUT = {
  "de": ("Teil", "Länge", "Stk.", [("Rinne, anthrazit", "6200 mm", "1"), ("Sparren", "3500 mm", "4"), ("Pfosten", "2500 mm", "4"), ("VSG 8 mm klar", "2040 × 3450", "3"), ("Seitenkeil", "3500 mm", "2")]),
@@ -333,19 +333,19 @@ SEASON = {
 MODS = {
  "de": [("Restaurant-Software", "Live: Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan. Als Prototyp: Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse und Gewinnauswertung.", "live", "Reservierung live in Essen, Rest Prototyp", True),
   ("Großhandel und Handwerk", "3D-Konfigurator, Prüfregeln, Material- und Zuschnittliste, Händlerportal und KI-Bestellannahme.", "live", "Im Einsatz bei Terrasmarkt", False),
-  ("Websites", "Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie, verbunden mit Ihren Abläufen.", "live", "Im Einsatz bei Premlux", False),
+  ("Websites", "Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie, verbunden mit Ihren Abläufen.", "info", "Auf Anfrage", False),
   ("Buchhaltung für alle", "Beleg fotografieren, PDF an die Steuerberatung, Buchung vorbereitet. <a href=\"#buchhaltung\">Mehr erfahren</a>", "dev", "In Entwicklung, Pilotbetriebe gesucht", False),
   ("Kiosk und Einzelhandel", "Warenwirtschaft am Handy, Anbindung an Ihre Kasse, Nachbestellung aus Regalfoto und Verkaufszahlen.", "dev", "In Entwicklung, Pilotbetriebe gesucht", False),
   ("Friseur und Barbershop", "Online-Termine, Kundenkarte, Erinnerungen gegen leere Stühle.", "dev", "In Entwicklung, Pilotbetriebe gesucht", False)],
  "tr": [("Restoran yazılımı", "Canlı: kaporalı online rezervasyon, misafir linki ve 3D salon planı. Prototip: bekleme listesi, misafir kartı, TSE'li kasanıza bağlantı ve kâr analizi.", "live", "Rezervasyon Essen'de canlı, gerisi prototip", True),
   ("Toptan ve zanaat", "3D konfigüratör, kontrol kuralları, malzeme ve kesim listesi, bayi portalı ve yapay zekâyla sipariş alma.", "live", "Terrasmarkt'ta kullanılıyor", False),
-  ("Web siteleri", "Fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri; iş akışlarınıza bağlı.", "live", "Premlux'ta kullanılıyor", False),
+  ("Web siteleri", "Fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri; iş akışlarınıza bağlı.", "info", "Talep üzerine", False),
   ("Herkes için muhasebe", "Fişi fotoğrafla, PDF mali müşavire, kayıt hazır. <a href=\"#buchhaltung\">Ayrıntılar</a>", "dev", "Geliştiriliyor, pilot işletme aranıyor", False),
   ("Büfe ve perakende", "Telefonda stok yönetimi, kasanıza bağlantı, raf fotoğrafı ve satışlardan yeniden sipariş.", "dev", "Geliştiriliyor, pilot işletme aranıyor", False),
   ("Kuaför ve berber", "Online randevu, müşteri kartı, boş koltuklara karşı hatırlatmalar.", "dev", "Geliştiriliyor, pilot işletme aranıyor", False)],
  "en": [("Restaurant software", "Live: online booking with deposit, guest link and 3D floor plan. Prototype: waitlist, guest file, connection to your TSE till and profit reports.", "live", "Booking live in Essen, rest prototype", True),
   ("Wholesale and trades", "3D configurator, check rules, material and cutting lists, dealer portal and AI order intake.", "live", "In use at Terrasmarkt", False),
-  ("Websites", "Enquiries with photo upload, WhatsApp, calculators and galleries, connected to your workflows.", "live", "In use at Premlux", False),
+  ("Websites", "Enquiries with photo upload, WhatsApp, calculators and galleries, connected to your workflows.", "info", "On request", False),
   ("Bookkeeping for everyone", "Snap the receipt, PDF to your tax adviser, booking prepared. <a href=\"#buchhaltung\">Learn more</a>", "dev", "In development, pilots wanted", False),
   ("Kiosk and retail", "Stock on your phone, connection to your till, reordering from a shelf photo and sales figures.", "dev", "In development, pilots wanted", False),
   ("Hairdresser and barber", "Online appointments, customer card, reminders against empty chairs.", "dev", "In development, pilots wanted", False)],
@@ -357,12 +357,9 @@ MOD_OWN = {
 }
 
 CUST = {
- "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Website, Händlerportal, 3D-Konfigurator mit KI-Bestellannahme. Laut Terrasmarkt nutzen rund 60 Fachbetriebe die Systeme.", "https://www.terrasmarkt.de/", "Ansehen"),
-  ("Premlux", "Überdachungen, NRW", "Website mit Foto-Anfrage, WhatsApp, Projektgalerie und Schneelastzonen-Rechner.", "https://www.premlux.de/", "Ansehen")],
- "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Web sitesi, bayi portalı, yapay zekâyla sipariş alan 3D konfigüratör. Terrasmarkt'ın verdiği bilgiye göre sistemleri yaklaşık 60 uzman işletme kullanıyor.", "https://www.terrasmarkt.de/", "Gör"),
-  ("Premlux", "Çatı sistemleri, NRW", "Fotoğraflı talep, WhatsApp, proje galerisi ve kar yükü bölgesi hesaplayıcılı web sitesi.", "https://www.premlux.de/", "Gör")],
- "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Website, dealer portal, 3D configurator with AI order intake. According to Terrasmarkt, around 60 trade partners use the systems.", "https://www.terrasmarkt.de/", "View"),
-  ("Premlux", "Patio roofs, NRW", "Website with photo enquiry, WhatsApp, project gallery and snow-load zone calculator.", "https://www.premlux.de/", "View")],
+ "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung, Belegvorbereitung für die Buchhaltung.", "https://www.terrasmarkt.de/", "Ansehen"),],
+ "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten yapay zekâyla sipariş, üretim ve depo uygulaması, ERP bağlantısı, muhasebe için belge hazırlığı.", "https://www.terrasmarkt.de/", "Gör"),],
+ "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Dealer portal, 3D configurator, AI order intake from text, PDF, Excel and voice, production and warehouse app, ERP connection, document preparation for bookkeeping.", "https://www.terrasmarkt.de/", "View"),],
 }
 
 PRIN = {
@@ -387,9 +384,9 @@ BRANCHES = [
   "tr": {"l": "Etkinlik ve düğün salonu", "today": [], "adapt": ["Masa atamalı 3D salon planı", "Kaporalı rezervasyon", "Düğün ve davetler için oturma planı"], "dev": ["Herkes için muhasebe"], "note": ""},
   "en": {"l": "Event venue & hall", "today": [], "adapt": ["3D floor plan with table assignment", "Booking with deposit", "Seating plans for weddings and parties"], "dev": ["Bookkeeping for everyone"], "note": ""}},
  {"id": "wholesale", "kw": ["großhandel", "grosshandel", "wholesale", "toptan", "händler", "haendler", "bayi", "dealer", "terrassendach", "überdachung", "ueberdachung", "carport", "lager", "distributor"],
-  "de": {"l": "Großhandel", "today": ["3D-Konfigurator mit Prüfregeln", "Material- und Zuschnittliste als PDF", "Händlerportal", "KI-Bestellannahme aus E-Mail, WhatsApp, Excel, Foto, Sprache"], "adapt": ["Konfigurator für Ihre Produkte und Regeln"], "dev": ["Buchhaltung für alle"], "note": "Läuft bei Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigurator ansehen</a>"},
-  "tr": {"l": "Toptan ticaret", "today": ["Kontrol kurallı 3D konfigüratör", "PDF malzeme ve kesim listesi", "Bayi portalı", "E-posta, WhatsApp, Excel, fotoğraf ve sesten sipariş alma"], "adapt": ["Sizin ürünlerinize ve kurallarınıza göre konfigüratör"], "dev": ["Herkes için muhasebe"], "note": "Terrasmarkt'ta çalışıyor. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigüratörü gör</a>"},
-  "en": {"l": "Wholesale", "today": ["3D configurator with check rules", "Material and cutting lists as PDF", "Dealer portal", "AI order intake from email, WhatsApp, Excel, photo, voice"], "adapt": ["A configurator for your products and rules"], "dev": ["Bookkeeping for everyone"], "note": "Running at Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">See the configurator</a>"}},
+  "de": {"l": "Großhandel", "today": ["3D-Konfigurator mit Prüfregeln", "Material- und Zuschnittliste als PDF", "Händlerportal", "KI-Bestellannahme aus Text, PDF, Excel, Bild, Sprache", "Produktions- und Lager-App, ERP-Anbindung", "Eingangsrechnungen lesen, an DATEV übergeben, mit der Bank abgleichen"], "adapt": ["Konfigurator für Ihre Produkte und Regeln"], "dev": ["Buchhaltung für alle"], "note": "Läuft bei Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigurator ansehen</a>"},
+  "tr": {"l": "Toptan ticaret", "today": ["Kontrol kurallı 3D konfigüratör", "PDF malzeme ve kesim listesi", "Bayi portalı", "Metin, PDF, Excel, resim ve sesten sipariş alma", "Üretim ve depo uygulaması, ERP bağlantısı", "Gelen faturaları okuma, DATEV'e aktarma, bankayla eşleştirme"], "adapt": ["Sizin ürünlerinize ve kurallarınıza göre konfigüratör"], "dev": ["Herkes için muhasebe"], "note": "Terrasmarkt'ta çalışıyor. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigüratörü gör</a>"},
+  "en": {"l": "Wholesale", "today": ["3D configurator with check rules", "Material and cutting lists as PDF", "Dealer portal", "AI order intake from text, PDF, Excel, image, voice", "Production and warehouse app, ERP connection", "Reading incoming invoices, handing over to DATEV, matching with the bank"], "adapt": ["A configurator for your products and rules"], "dev": ["Bookkeeping for everyone"], "note": "Running at Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">See the configurator</a>"}},
  {"id": "trade", "kw": ["handwerk", "handwerker", "montage", "fenster", "tür", "tuer", "zaun", "metallbau", "tischler", "schreiner", "fliesen", "maler", "dachdecker", "elektriker", "sanitär", "sanitaer", "zanaat", "usta", "tadilat", "insaat", "inşaat", "pencere", "kapi", "kapı", "tradesman", "craftsman", "carpenter", "builder", "plumber", "electrician"],
   "de": {"l": "Handwerk & Montage", "today": ["Website mit Foto-Anfrage und WhatsApp"], "adapt": ["Konfigurator und Angebot für Ihre Produkte, z. B. Fenster, Türen, Zäune", "Aufträge aus Sprachnachricht oder Foto vorbereiten", "Prüfregeln für Maße und Machbarkeit"], "dev": ["Buchhaltung für alle"], "note": "Die Technik dafür läuft schon im Großhandel. Für Ihr Gewerk passen wir Regeln und Produkte an."},
   "tr": {"l": "Zanaat ve montaj", "today": ["Fotoğraflı talep ve WhatsApp'lı web sitesi"], "adapt": ["Ürünleriniz için konfigüratör ve teklif, ör. pencere, kapı, çit", "Sesli mesaj ya da fotoğraftan iş hazırlama", "Ölçü ve uygulanabilirlik kuralları"], "dev": ["Herkes için muhasebe"], "note": "Bunun teknolojisi toptan ticarette zaten çalışıyor. Sizin işinize göre kuralları ve ürünleri uyarlarız."},
@@ -423,7 +420,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Andere Branche"}, {"id": "home", "l": "Übersicht"}, {"id": "contact", "l": "Gespräch vereinbaren"}],
   "a": {
    "home": "<p>Was möchten Sie wissen?</p>",
-   "today": "<p>Das läuft heute im echten Betrieb:</p>" + ul(["<b>Großhandel:</b> 3D-Konfigurator, Prüfregeln, Zuschnittliste, Händlerportal, KI-Bestellannahme (Terrasmarkt)", "<b>Websites</b> mit Foto-Anfrage, WhatsApp und Rechnern (Premlux)", "<b>Restaurants:</b> Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan, live in einem Restaurant in Essen", "<b>KI:</b> Nachrichten, Fotos und Sprachnachrichten verstehen; Saalplan-Entwurf aus Fotos oder Video"]),
+   "today": "<p>Das läuft heute im echten Betrieb:</p>" + ul(["<b>Großhandel (Terrasmarkt):</b> Händlerportal, 3D-Konfigurator, Bestellung aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, Belegvorbereitung für die Buchhaltung", "<b>Restaurants:</b> Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan, live in einem Restaurant in Essen", "<b>KI:</b> Nachrichten, Fotos und Sprachnachrichten verstehen; Saalplan-Entwurf aus Fotos oder Video"]),
    "dev": "<p>Daran arbeiten wir gerade, ehrlich als <b>in Entwicklung</b>:</p>" + ul(["<b>Buchhaltung für alle:</b> Beleg-Foto → PDF → Steuerberatung → Buchung. <a href=\"#buchhaltung\">Mehr</a>", "<b>Restaurant-Prototyp:</b> Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse, Gewinnauswertung (<a href=\"/demo/\">Demo</a>)", "<b>Kiosk und Einzelhandel:</b> Warenwirtschaft, Kassenanbindung, Nachbestellung aus Regalfoto", "<b>Arabisch</b> als weitere Sprache", "<b>Friseur und Barbershop:</b> Online-Termine, Kundenkarte, Erinnerungen"]) + "<p>Wir nennen kein Datum und suchen Pilotbetriebe.</p>",
    "branches": "<p>In welcher Branche sind Sie? Tippen Sie oder schreiben Sie es einfach.</p>",
    "contact": "<p>Gern! 30 Minuten, kostenlos und unverbindlich:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Gespr%C3%A4ch%20mit%20Akilly\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">02064 4571335</a>"]),
@@ -437,7 +434,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Başka sektör"}, {"id": "home", "l": "Genel bakış"}, {"id": "contact", "l": "Görüşme ayarla"}],
   "a": {
    "home": "<p>Ne öğrenmek istersiniz?</p>",
-   "today": "<p>Bugün gerçek işletmelerde çalışanlar:</p>" + ul(["<b>Toptan:</b> 3D konfigüratör, kontrol kuralları, kesim listesi, bayi portalı, yapay zekâyla sipariş alma (Terrasmarkt)", "Fotoğraflı talep, WhatsApp ve hesaplayıcılı <b>web siteleri</b> (Premlux)", "<b>Restoranlar:</b> kaporalı online rezervasyon, misafir linki ve 3D salon planı, Essen'de bir restoranda canlı", "<b>Yapay zekâ:</b> mesaj, fotoğraf ve sesli mesajları anlama; fotoğraf ya da videodan salon planı taslağı"]),
+   "today": "<p>Bugün gerçek işletmelerde çalışanlar:</p>" + ul(["<b>Toptan (Terrasmarkt):</b> bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten sipariş, üretim ve depo uygulaması, muhasebe için belge hazırlığı", "<b>Restoranlar:</b> kaporalı online rezervasyon, misafir linki ve 3D salon planı, Essen'de bir restoranda canlı", "<b>Yapay zekâ:</b> mesaj, fotoğraf ve sesli mesajları anlama; fotoğraf ya da videodan salon planı taslağı"]),
    "dev": "<p>Şu anda üzerinde çalıştıklarımız, dürüstçe <b>geliştiriliyor</b>:</p>" + ul(["<b>Herkes için muhasebe:</b> fiş fotoğrafı → PDF → mali müşavir → kayıt. <a href=\"#buchhaltung\">Ayrıntı</a>", "<b>Restoran prototipi:</b> bekleme listesi, misafir kartı, TSE'li kasanıza bağlantı, kâr analizi (<a href=\"/demo/\">demo</a>)", "<b>Büfe ve perakende:</b> stok, kasa bağlantısı, raf fotoğrafından sipariş", "Ek dil olarak <b>Arapça</b>", "<b>Kuaför ve berber:</b> online randevu, müşteri kartı, hatırlatmalar"]) + "<p>Tarih vermiyoruz; pilot işletmeler arıyoruz.</p>",
    "branches": "<p>Hangi sektördesiniz? Dokunun ya da yazın.</p>",
    "contact": "<p>Memnuniyetle! 30 dakika, ücretsiz ve bağlayıcı değil:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Akilly%20ile%20g%C3%B6r%C3%BC%C5%9Fme\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">+49 2064 4571335</a>"]),
@@ -451,7 +448,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Another trade"}, {"id": "home", "l": "Overview"}, {"id": "contact", "l": "Book a call"}],
   "a": {
    "home": "<p>What would you like to know?</p>",
-   "today": "<p>Running in real businesses today:</p>" + ul(["<b>Wholesale:</b> 3D configurator, check rules, cutting lists, dealer portal, AI order intake (Terrasmarkt)", "<b>Websites</b> with photo enquiries, WhatsApp and calculators (Premlux)", "<b>Restaurants:</b> online booking with deposit, guest link and 3D floor plan, live in a restaurant in Essen", "<b>AI:</b> understanding messages, photos and voice notes; floor plan drafts from photos or video"]),
+   "today": "<p>Running in real businesses today:</p>" + ul(["<b>Wholesale (Terrasmarkt):</b> dealer portal, 3D configurator, orders from text, PDF, Excel and voice, production and warehouse app, document preparation for bookkeeping", "<b>Restaurants:</b> online booking with deposit, guest link and 3D floor plan, live in a restaurant in Essen", "<b>AI:</b> understanding messages, photos and voice notes; floor plan drafts from photos or video"]),
    "dev": "<p>What we're working on now, honestly labelled <b>in development</b>:</p>" + ul(["<b>Bookkeeping for everyone:</b> receipt photo → PDF → tax adviser → booking. <a href=\"#buchhaltung\">More</a>", "<b>Restaurant prototype:</b> waitlist, guest file, connection to your TSE till, profit reports (<a href=\"/demo/\">demo</a>)", "<b>Kiosk and retail:</b> stock, till connection, reordering from a shelf photo", "<b>Arabic</b> as another language", "<b>Hairdresser and barber:</b> online appointments, customer card, reminders"]) + "<p>We don't give dates, and we're looking for pilot businesses.</p>",
    "branches": "<p>What's your trade? Tap or just type it.</p>",
    "contact": "<p>Happy to! 30 minutes, free and without obligation:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Call%20with%20Akilly\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">+49 2064 4571335</a>"]),
@@ -486,9 +483,9 @@ TOPICS = [
   "tr": "<p>Arayüz telefonun dilinde açılır: Almanca, Türkçe ve İngilizce; Arapça geliştiriliyor. Yapay zekâ mesajları ve sesli mesajları birçok dilde anlar.</p>",
   "en": "<p>The app opens in your phone's language: German, Turkish and English; Arabic is in development. The AI understands messages and voice notes in many languages.</p>"},
  {"kw": ["whatsapp", "sprachnachricht", "sesli mesaj", "voice", "telefon", "e-mail", "email", "eposta", "e-posta"],
-  "de": "<p>Kunden schreiben wie immer, per WhatsApp, Telefon, E-Mail, Foto oder Sprachnachricht. Akilly liest mit, macht daraus klare Felder, und Ihr Team bestätigt und antwortet mit einem Fingertipp. <a href=\"#ablauf\">So funktioniert es</a></p>",
-  "tr": "<p>Müşteriler her zamanki gibi yazar: WhatsApp, telefon, e-posta, fotoğraf ya da sesli mesaj. Akilly okur, net alanlara çevirir, ekibiniz tek dokunuşla onaylar. <a href=\"#ablauf\">Nasıl çalışır</a></p>",
-  "en": "<p>Customers write as usual: WhatsApp, phone, email, photo or voice note. Akilly reads along, turns it into clear fields and your team confirms with one tap. <a href=\"#ablauf\">How it works</a></p>"},
+  "de": "<p>Kunden schreiben wie immer: als Text, PDF, Excel, Foto oder Sprachnachricht. Fertige WhatsApp-Texte sendet Ihr Team mit einem Fingertipp. Akilly liest mit, macht daraus klare Felder, und Ihr Team bestätigt und antwortet mit einem Fingertipp. <a href=\"#ablauf\">So funktioniert es</a></p>",
+  "tr": "<p>Müşteriler her zamanki gibi yazar: metin, PDF, Excel, fotoğraf ya da sesli mesaj. Hazır WhatsApp metinlerini ekibiniz tek dokunuşla gönderir. Akilly okur, net alanlara çevirir, ekibiniz tek dokunuşla onaylar. <a href=\"#ablauf\">Nasıl çalışır</a></p>",
+  "en": "<p>Customers write as usual: text, PDF, Excel, photo or voice note. Your team sends ready WhatsApp texts with one tap. Akilly reads along, turns it into clear fields and your team confirms with one tap. <a href=\"#ablauf\">How it works</a></p>"},
  {"kw": ["zahlung", "bezahl", "anzahlung", "stripe", "paypal", "überweisung", "ueberweisung", "ödeme", "odeme", "kapora", "payment", "deposit", "transfer"],
   "de": "<p>Zahlungen per Karte (Stripe), PayPal oder Überweisung gehen <b>direkt an Ihren Betrieb</b>. Akilly hält kein Geld. Anzahlungen sind optional und lassen sich abschalten; in der Kasse werden sie als Anzahlung verbucht.</p>",
   "tr": "<p>Kart (Stripe), PayPal ya da havale ile ödemeler <b>doğrudan işletmenize</b> gider. Akilly para tutmaz. Kapora isteğe bağlıdır, kapatılabilir; kasada Anzahlung (kapora) olarak işlenir.</p>",
@@ -498,9 +495,9 @@ TOPICS = [
   "tr": "<p>Akilly kendi kasasını satmaz. Hedef, kullandığınız TSE'li kasaya bağlanmak (bugün demoda prototip); kaporalar kasada Anzahlung olarak işlenir.</p>",
   "en": "<p>Akilly doesn't sell its own till. The goal is to connect your existing TSE till (a prototype in the demo today); deposits are recorded there as deposits.</p>"},
  {"kw": ["website", "webseite", "homepage", "web sitesi", "internet sitesi", "site"],
-  "de": "<p>Wir bauen Websites, die mit Ihren Abläufen verbunden sind: Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie. Beispiel: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>",
-  "tr": "<p>İş akışlarınıza bağlı web siteleri yapıyoruz: fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri. Örnek: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>",
-  "en": "<p>We build websites connected to your workflows: enquiries with photo upload, WhatsApp, calculators and galleries. Example: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>"},
+  "de": "<p>Wir bauen Websites, die mit Ihren Abläufen verbunden sind: Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie.</p>",
+  "tr": "<p>İş akışlarınıza bağlı web siteleri yapıyoruz: fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri.</p>",
+  "en": "<p>We build websites connected to your workflows: enquiries with photo upload, WhatsApp, calculators and galleries.</p>"},
  {"kw": ["konfigurator", "konfigüratör", "konfiguartor", "configurator"],
   "de": "<p>Der 3D-Konfigurator läuft bei Terrasmarkt: Planen in 3D, automatische Prüfung, Zuschnittliste als PDF. <a href=\"#konfigurator\">Mehr</a></p>",
   "tr": "<p>3D konfigüratör Terrasmarkt'ta çalışıyor: 3D planlama, otomatik kontrol, PDF kesim listesi. <a href=\"#konfigurator\">Ayrıntı</a></p>",
