@@ -42,7 +42,7 @@ let L=(navigator.language||'de').slice(0,2);if(!T[L])L='de';
 function r(){const t=T[L];document.documentElement.lang=L;
  document.getElementById('lg').innerHTML=Object.keys(T).map(k=>`<a href="#" data-l="${k}" class="${k===L?'on':''}">${k.toUpperCase()}</a>`).join('');
  document.getElementById('m').innerHTML=`<h1>${t.h}</h1><p class="lead">${t.l}</p><a class="btn" href="/demo/">${t.cta}</a><div class="grid">${t.c.map(([i,b,s,g,u])=>`<${u?'a href="'+u+'"':'div'} class="c"><i>${i}</i><b>${b}</b><span>${s}</span><br><span class="tag">${g}</span></${u?'a':'div'}>`).join('')}</div>`;
- document.getElementById('f').textContent='© 2026 Akilly · '+t.f;}
+ document.getElementById('f').innerHTML='© 2026 Akilly · '+t.f+' · <a href="mailto:info@terrasmarkt.de">info@terrasmarkt.de</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>';}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-l]');if(a){e.preventDefault();L=a.dataset.l;r()}});r();
 </script>
 </body>
