@@ -1,373 +1,412 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Akilly – KI-Software für Betriebe ohne Zeit für Software</title>
-<meta name="description" content="Akilly baut KI-Software für Großhandel, Handwerk, Gastronomie und Einzelhandel: Bestellung per Sprachnachricht, Reservierung mit Anzahlung, 3D-Planung. Fertig eingerichtet, mehrsprachig, Server in Frankfurt.">
-<meta name="theme-color" content="#16233A">
-<meta property="og:title" content="Akilly – Sie schreiben wie immer. Akilly macht daraus den Auftrag.">
-<meta property="og:description" content="KI-Komplettlösungen für kleine und mittlere Betriebe. Im Einsatz bei Terrasmarkt, Premlux und Nirvana Essen.">
-<meta property="og:url" content="https://akilly.de/">
-<meta property="og:image" content="https://akilly.de/img/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316233A'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23E9A23B' font-family='Georgia,serif' font-weight='bold'%3Ea%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/bitter.woff" as="font" type="font/woff" crossorigin>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Diese Datei wird aus _src/ erzeugt: python3 _src/build.py -->
+<title>Akilly · KI-Software für kleine und mittlere Betriebe</title>
+<meta name="description" content="Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in Frankfurt.">
+<link rel="canonical" href="https://akilly.de/">
+<link rel="alternate" hreflang="de" href="https://akilly.de/"><link rel="alternate" hreflang="tr" href="https://akilly.de/tr/"><link rel="alternate" hreflang="en" href="https://akilly.de/en/"><link rel="alternate" hreflang="x-default" href="https://akilly.de/">
+<meta property="og:title" content="Akilly · KI-Software für kleine und mittlere Betriebe"><meta property="og:description" content="Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in Frankfurt."><meta property="og:url" content="https://akilly.de/"><meta property="og:image" content="https://akilly.de/img/og.png"><meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0A1530">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A1530'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%237CF2C6' font-family='Arial Black,sans-serif' font-weight='bold'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<script>
+/* Sprache: nur die Startseite (DE) leitet einmalig nach Handysprache weiter. Eigene Wahl wird gemerkt. Suchmaschinen werden nie umgeleitet. */
+(function(){var cur="de",P={de:"/",tr:"/tr/",en:"/en/"};try{
+ var s=localStorage.getItem("akilly-lang");
+ if(cur==="de"&&!s&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)&&!/[?&]lang=de/.test(location.search)){
+  var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"de"],t=null;
+  for(var i=0;i<ls.length;i++){var c=String(ls[i]).slice(0,2).toLowerCase();if(P[c]){t=c;break}}
+  if(!t)t="en";if(t!==cur)location.replace(P[t]+location.hash)}
+ var th=localStorage.getItem("akilly-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}})();
+</script>
 <style>
-@font-face{font-family:"Bitter";src:url(/fonts/bitter.woff) format("woff");font-weight:100 900;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(/fonts/dmsans.woff) format("woff");font-weight:100 1000;font-display:swap}
-:root{color-scheme:light dark;
- --ink:light-dark(#16233A,#E9EEF0);--paper:light-dark(#F2F4F1,#101A2B);--surface:light-dark(#FFFFFF,#17243A);--line:light-dark(#D5DCD8,#2A3A52);
- --mist:light-dark(#5B6776,#9DAAB8);--teal:light-dark(#1F6F63,#5FC2AE);--saffron:#E9A23B;--saffron-ink:#3A2606;--night:light-dark(#16233A,#1C2B44);--night-ink:#F2F4F1;
- --serif:"Bitter",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
- --w:1120px;--r:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
-.w{max-width:var(--w);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0}
-h1{font-size:clamp(40px,6.2vw,76px);font-weight:800}
-h2{font-size:clamp(30px,4vw,48px)}
-h3{font-size:23px;line-height:1.2}
+@font-face{font-family:"Archivo Black";src:url(/fonts/archivo.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/fira-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(/fonts/fira-600.woff) format("woff");font-weight:600;font-display:swap}
+:root{--night:#0A1530;--panel:#111F42;--nline:#22325C;--nmut:#9DA9C8;--volt:#7CF2C6;--volt-d:#0B7F5D;--sun:#FFC857;--blue:#3D6FE8;
+ --bg:#F5F7FB;--card:#FFFFFF;--ink:#0A1530;--mut:#55617A;--line:#DFE4EE;--soft:#EEF2FA;--ok-bg:#E3F8EF;--ok-bd:#BDEBD8;--ok-tx:#0B6B4F;--wa-bg:#FFF4DA;--wa-bd:#F4DC9E;--wa-tx:#6B4900;--msg:#E8FBEF;--shadow:0 10px 30px -14px rgba(10,21,48,.45);--ic:#0A1530}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
+ --ok-bg:rgba(124,242,198,.12);--ok-bd:rgba(124,242,198,.3);--ok-tx:#7CF2C6;--wa-bg:rgba(255,200,87,.12);--wa-bd:rgba(255,200,87,.35);--wa-tx:#FFD27A;--msg:rgba(124,242,198,.12);--shadow:0 14px 34px -16px rgba(0,0,0,.7);--ic:#22325C}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
+ --ok-bg:rgba(124,242,198,.12);--ok-bd:rgba(124,242,198,.3);--ok-tx:#7CF2C6;--wa-bg:rgba(255,200,87,.12);--wa-bd:rgba(255,200,87,.35);--wa-tx:#FFD27A;--msg:rgba(124,242,198,.12);--shadow:0 14px 34px -16px rgba(0,0,0,.7);--ic:#22325C}}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Fira Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.w{max-width:1180px;margin:0 auto;padding:0 20px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--volt);color:#06261C;padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{left:8px}
+h1,h2{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0;overflow-wrap:break-word;hyphens:manual}
+h1{font-size:clamp(36px,5.6vw,76px)}h2{font-size:clamp(30px,4.4vw,52px)}h3{font:600 21px/1.25 "Fira Sans",sans-serif;margin:0}
 p{margin:0 0 14px;max-width:64ch}
-.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mist);max-width:56ch}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font:600 16px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
-.btn.pri{background:var(--saffron);color:var(--saffron-ink)}.btn.pri:hover{background:#F2B455}
-.btn.sec{border-color:var(--line);color:var(--ink);background:transparent}.btn.sec:hover{border-color:var(--ink)}
-
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;padding:12px 20px;font:600 16px "Fira Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.p{background:var(--volt);color:#06261C}.btn.p:hover{background:#A3F7D8}.btn.s{border-color:var(--nline);color:#F3F6FF;background:transparent}.btn.s:hover{border-color:var(--nmut)}
+.btn.o{border-color:var(--line);color:var(--ink);background:var(--card)}.btn.o:hover{border-color:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 13px "Fira Sans",sans-serif;border-radius:999px;padding:5px 11px}
+.badge.dev{background:var(--wa-bg);color:var(--wa-tx);border:1px solid var(--wa-bd)}.badge.live{background:var(--ok-bg);color:var(--ok-tx);border:1px solid var(--ok-bd)}
+.badge.info{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.badge.dev::before,.badge.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 /* Kopf */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-header.s{border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;gap:22px;height:68px}
-.mark{font:800 26px var(--serif);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:baseline}
-.mark .ki{color:var(--saffron)}
-.nav nav{display:flex;gap:22px;margin-left:auto}.nav nav a{text-decoration:none;font-size:15px;color:var(--mist);font-weight:500}.nav nav a:hover{color:var(--ink)}
-.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;font:600 13px var(--sans);color:var(--mist);padding:5px 9px;border-radius:999px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.nav .btn{padding:10px 18px;font-size:15px}
-@media (max-width:900px){.nav nav{display:none}.nav .lang{margin-left:auto}}
-@media (max-width:520px){.nav .btn{display:none}}
-
+.dark{background:var(--night);color:#F3F6FF}
+header{position:sticky;top:0;z-index:40;background:rgba(10,21,48,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(34,50,92,.6);color:#F3F6FF}
+header .w{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font:400 24px "Archivo Black",sans-serif;text-decoration:none}.logo span{color:var(--volt)}
+header nav.main{margin-left:auto;display:flex;gap:20px;font-size:15px;color:var(--nmut)}header nav.main a{text-decoration:none;padding:6px 0}header nav.main a:hover{color:#fff}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--nline);border-radius:10px;overflow:hidden}.lang a{font:600 13px "Fira Sans",sans-serif;padding:0 9px;min-height:36px;display:grid;place-items:center;text-decoration:none;color:var(--nmut)}.lang a[aria-current]{background:var(--volt);color:#06261C}
+.theme{width:38px;height:38px;border-radius:10px;border:1px solid var(--nline);background:transparent;color:#F3F6FF;display:grid;place-items:center;cursor:pointer}
+.theme svg{width:18px;height:18px}.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+header .btn{min-height:38px;padding:8px 14px;font-size:15px}
+@media(max-width:980px){header nav.main{display:none}.tools{margin-left:auto}}
+@media(max-width:520px){header .btn.p{display:none}.logo{font-size:21px}}
 /* Hero */
-.hero{padding:64px 0 88px}
-.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{margin-bottom:22px}
-.hero .lead{margin-bottom:30px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14.5px;color:var(--mist)}
-.facts span{display:flex;align-items:center;gap:8px}.facts i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
-@media (max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}.hero{padding-top:36px}}
-
-/* Demo: Nachricht wird Auftrag */
-.demo{border:1px solid light-dark(transparent,#2A3A52);background:var(--night);color:var(--night-ink);border-radius:26px;padding:22px;position:relative;box-shadow:0 30px 60px -30px rgba(22,35,58,.55)}
-.demo .bar{display:flex;align-items:center;gap:8px;font-size:13px;color:#9DAAB8;margin-bottom:16px}
-.demo .bar b{color:#F2F4F1;font-weight:600}
-.bubble{background:#25D36633;border:1px solid #25D36655;color:#EAF7EE;border-radius:18px 18px 18px 4px;padding:13px 15px;font-size:15.5px;line-height:1.45;min-height:74px;max-width:92%}
-.bubble .meta{display:flex;justify-content:space-between;font-size:12px;color:#9FC9AE;margin-top:6px}
-.cursor{display:inline-block;width:2px;height:1em;background:#EAF7EE;vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.ins{display:flex;gap:8px;margin:12px 0 18px}.ins span{font-size:12.5px;border:1px solid #2A3A52;border-radius:999px;padding:4px 10px;color:#9DAAB8}.ins span.on{border-color:var(--saffron);color:var(--saffron)}
-.result{background:#F2F4F1;color:#16233A;border-radius:16px;padding:16px 18px}
-.result h4{margin:0 0 10px;font:700 15px var(--sans);display:flex;justify-content:space-between;align-items:center}
-.result h4 small{font-weight:600;color:#1F6F63;font-size:12.5px}
-.row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-top:1px solid #D5DCD8;font-size:14.5px}
-.row b{font-weight:600}.row span{color:#5B6776;font-variant-numeric:tabular-nums}
-.result .go{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5B6776}
-.result .go em{font-style:normal;background:#16233A;color:#F2F4F1;border-radius:999px;padding:8px 14px;font-weight:600}
-.js .row,.js .result .go{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}.row.in,.result .go.in{opacity:1!important;transform:none!important}
-.demo .src{font-size:12px;color:#9DAAB8;margin-top:12px}
-.demo .again{margin-left:auto;background:none;border:1px solid #2A3A52;color:#9DAAB8;border-radius:999px;font:600 12px var(--sans);padding:4px 10px;cursor:pointer}
-
-/* Abschnitte */
-section{padding:96px 0}
-.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
-.sh p{color:var(--mist);margin:0}
-@media (max-width:800px){.sh{grid-template-columns:1fr;gap:16px}section{padding:72px 0}}
-
-/* KI-Lücke */
-.gap{background:var(--night);color:var(--night-ink)}
-.gap .w{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-.gap p{color:#B8C3CF}
-.bars{display:grid;gap:26px}
-.bars .lb{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px;color:#B8C3CF}
-.bars .lb b{font:800 34px var(--serif);color:#F2F4F1}
-.track{height:14px;background:#22324B;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:#5B6776}.fill.small{background:var(--saffron)}
-.bars small{color:#8796A7;font-size:13px}
-@media (max-width:800px){.gap .w{grid-template-columns:1fr;gap:36px}}
-
-/* Lösungen */
-.sol{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.s{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
-.s h3{margin-bottom:10px}.s p{color:var(--mist);font-size:16px}
-.s ul{margin:6px 0 18px;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
-.s li{padding-left:22px;position:relative}.s li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--teal)}
-.state{margin-top:auto;font-size:13.5px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:8px}
-.state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.state.dev{color:var(--mist)}
-.s.big{grid-column:span 7;display:grid;grid-template-columns:1fr 250px;gap:26px}
-.s.big .shots{display:flex;gap:10px;align-self:center}
-.s.tall{grid-column:span 5}
-.s.third{grid-column:span 4}
-.phone{border:6px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:390/780}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-@media (max-width:980px){.s.big,.s.tall,.s.third{grid-column:span 12}.s.big{grid-template-columns:1fr}.s.big .shots{max-width:360px}}
-.s.big .shots .phone{flex:1}
-
-/* Referenzen */
-.refs{border-top:2px solid var(--ink)}
-.ref{display:grid;grid-template-columns:260px 1fr 180px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
-.ref h3{font-size:28px}.ref .who{color:var(--mist);font-size:15px;margin-top:6px}
-.ref p{margin:0 0 8px}.ref .built{font-size:15px;color:var(--mist)}
-.ref a.link{justify-self:end;font-weight:600;text-decoration:none;border-bottom:2px solid var(--saffron);padding-bottom:2px}
-@media (max-width:800px){.ref{grid-template-columns:1fr;gap:10px}.ref a.link{justify-self:start}}
-
-/* Vorteile */
-.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
-.b{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:20px}
-.b h3{font-size:20px}.b p{margin:0;color:var(--mist);font-size:16px}
-@media (max-width:800px){.ben{grid-template-columns:1fr}.b{grid-template-columns:1fr;gap:6px}}
-
+.hero{padding:44px 0 84px;background:radial-gradient(1100px 520px at 75% -10%,rgba(91,140,255,.24),transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1.15fr .9fr;gap:56px;align-items:center}
+.hero .sub{color:var(--nmut);font-size:19px;margin:22px 0 28px}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proof{margin-top:24px;font-size:15px;color:var(--nmut)}.proof b{color:#fff;font-weight:600}
+.feed{background:var(--panel);border:1px solid var(--nline);border-radius:22px;padding:18px;height:470px;overflow:hidden;position:relative}
+.feed .top{display:flex;justify-content:space-between;font-size:13.5px;color:var(--nmut);margin-bottom:12px}.feed .top b{color:var(--volt);font-weight:600}
+.items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:6px 12px;background:#0C1836;border:1px solid var(--nline);border-radius:14px;padding:12px 14px;animation:inq .5s ease-out}
+.it .src{font-size:12.5px;color:var(--nmut)}.it .txt{grid-column:1/-1;font-size:14.5px;color:#D4DCF2}
+.it .res{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.it .res span{font-size:12.5px;border-radius:999px;padding:3px 9px;background:rgba(124,242,198,.12);color:var(--volt)}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;align-self:start}.t1{background:rgba(91,140,255,.2);color:#AFC6FF}.t2{background:rgba(255,200,87,.16);color:var(--sun)}.t3{background:rgba(124,242,198,.14);color:var(--volt)}
+.feed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--panel))}
+@keyframes inq{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.it{animation:none}}
+@media(max-width:900px){.hero{padding:28px 0 64px}.hero .w{grid-template-columns:1fr;gap:36px}.feed{height:380px}}
+section{padding:96px 0;scroll-margin-top:64px}.head{max-width:740px;margin-bottom:40px}.head p{color:var(--mut);font-size:18px;margin-top:14px}
+.eyebrow{font:600 14px "Fira Sans",sans-serif;color:var(--volt-d);letter-spacing:.02em;margin-bottom:10px;display:block}
+@media(max-width:800px){section{padding:64px 0}}
 /* Ablauf */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:st;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:st;border-top:3px solid var(--ink);padding-top:18px}
-.steps li::before{content:counter(st);font:800 44px/1 var(--serif);color:var(--saffron);display:block;margin-bottom:12px}
-.steps h3{font-size:20px;margin-bottom:8px}.steps p{font-size:15.5px;color:var(--mist);margin:0}
-@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:480px){.steps{grid-template-columns:1fr}}
-
-/* Name */
-.name{padding:72px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.name .w{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
-.name .big{font:800 clamp(64px,11vw,150px)/1 var(--serif);letter-spacing:-.03em}
-.name .big .ki{color:var(--saffron)}
-.name p{color:var(--mist);font-size:18px}
-@media (max-width:800px){.name .w{grid-template-columns:1fr;gap:16px}}
-
-/* FAQ */
-.faq{max-width:820px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:600 19px var(--sans);position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-details p{color:var(--mist);margin:0 0 20px}
-
-/* Kontakt */
-.contact{background:var(--saffron);color:var(--saffron-ink)}
-.contact h2{max-width:18ch;margin-bottom:18px}
-.contact p{max-width:52ch;font-size:19px}
-.contact .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.contact .btn.pri{background:var(--night);color:var(--night-ink)}.contact .btn.pri{background:#16233A;color:#F2F4F1}.contact .btn.pri:hover{background:#22324B}
-.contact .btn.sec{border-color:var(--saffron-ink);color:var(--saffron-ink)}
-
-footer{padding:40px 0 60px;font-size:14.5px;color:var(--mist)}
-footer .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
-</head>
-<body>
-<header id="top"><div class="w nav">
-  <a class="mark" href="/" aria-label="Akilly"><span>a</span><span class="ki">ki</span><span>lly</span></a>
-  <nav aria-label="Hauptmenü"><a href="#loesungen" data-k="nav1">Lösungen</a><a href="#referenzen" data-k="nav2">Referenzen</a><a href="#vorteile" data-k="nav3">Vorteile</a><a href="#ablauf" data-k="nav4">Ablauf</a><a href="#faq" data-k="nav5">Fragen</a></nav>
-  <div class="lang" role="group" aria-label="Sprache"><button data-l="de" aria-pressed="true">DE</button><button data-l="tr" aria-pressed="false">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
-  <a class="btn pri" href="#kontakt" data-k="cta">Gespräch vereinbaren</a>
-</div></header>
-
-<main>
+.flow{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:600 17px "Fira Sans",sans-serif;color:var(--ink);cursor:pointer}
+.steps button small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.steps button i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:400 16px "Archivo Black",sans-serif;color:var(--mut)}
+.steps button[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.steps button[aria-selected=true] i{background:var(--ic);color:var(--volt)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:400px}
+.stage h3{font-size:24px;margin-bottom:8px}.stage>p{color:var(--mut)}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.ex .bx{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.ex .bx b{display:block;font-size:13.5px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.chip{display:inline-block;font-size:13.5px;border-radius:999px;padding:4px 11px;margin:0 6px 6px 0;background:var(--card);border:1px solid var(--line)}
+.chip.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx)}.chip.warn{background:var(--wa-bg);border-color:var(--wa-bd);color:var(--wa-tx)}
+.msg{background:var(--msg);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:15px;margin-bottom:8px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.steps{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x mandatory}.steps li{flex:0 0 74%;scroll-snap-align:start}.ex{grid-template-columns:1fr}.stage{padding:20px;min-height:0}}
+/* KI in den Apps */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ai{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ai .shot{background:linear-gradient(180deg,var(--soft),var(--line));padding:18px 18px 0;height:300px;overflow:hidden}
+.ai .shot img{border-radius:14px 14px 0 0;box-shadow:var(--shadow);width:100%}
+.ai .tx{padding:18px 20px 22px}.ai p{color:var(--mut);font-size:15.5px;margin:6px 0 0}
+.ai .kind{font-size:13px;font-weight:600;color:var(--volt-d);margin-bottom:4px}
+@media(max-width:980px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:620px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.ai{flex:0 0 84%;scroll-snap-align:start}}
+/* 3D-Tischplan */
+.t3d{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.phones{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:end}
+.phone{margin:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px;box-shadow:var(--shadow)}
+.phone .scr{border-radius:20px;overflow:hidden;aspect-ratio:780/1180;background:var(--soft)}.phone .scr img{width:100%}
+.phone figcaption{font-size:13.5px;color:var(--mut);padding:10px 6px 4px;line-height:1.4}
+.phone.b{margin-bottom:38px}
+.feat{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--ic);color:var(--volt);display:grid;place-items:center}.feat .ic svg{width:20px;height:20px}
+.feat b{display:block;font-weight:600}.feat span{color:var(--mut);font-size:15.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--mut);margin-bottom:22px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.cta-row small{color:var(--mut);font-size:14px}
+@media(max-width:980px){.t3d{grid-template-columns:1fr;gap:36px}.t3d .vis{order:-1}}
+/* Buchhaltung */
+.bk{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:56px;position:relative;overflow:hidden}
+.bk::before{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,242,198,.28),transparent);pointer-events:none}
+.bk .top{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+.bk h2{font-size:clamp(36px,5.6vw,68px)}
+.bk .lead{font-size:19px;color:var(--mut);margin:18px 0 18px}
+.status{border:1px dashed var(--wa-bd);background:var(--wa-bg);color:var(--wa-tx);border-radius:16px;padding:14px 16px;font-size:15.5px;margin:0 0 22px;max-width:62ch}.status b{display:block;margin-bottom:2px}
+.pipe{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:p;position:relative}
+.pipe li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.pipe li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ic);color:var(--volt);font:400 15px "Archivo Black",sans-serif;margin-bottom:12px}
+.pipe h3{font-size:18px;margin-bottom:6px}.pipe p{font-size:15px;color:var(--mut);margin:0}
+.pipe .st{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--wa-tx)}.pipe .st.ok{color:var(--ok-tx)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.facts div{border:1px solid var(--line);border-radius:18px;padding:18px 20px}.facts h3{font-size:17px;margin-bottom:6px}.facts p{font-size:15px;color:var(--mut);margin:0}.facts a{color:var(--blue)}
+.bk .note{font-size:13.5px;color:var(--mut);margin:18px 0 0}
+/* Beleg-Animation */
+.rcpt{position:relative;margin:0 auto;width:min(320px,100%);background:var(--night);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(10,21,48,.6)}
+.rcpt .sc{background:#0E1B3D;border-radius:24px;height:420px;position:relative;overflow:hidden;color:#E9EEF8}
+.rcpt .bar{display:flex;justify-content:space-between;padding:14px 16px 0;font-size:12.5px;color:var(--nmut)}
+.paper{position:absolute;left:50%;top:56px;width:190px;transform:translateX(-50%) rotate(-4deg);background:#FBFAF6;color:#333;border-radius:4px;padding:14px 14px 18px;font:400 11.5px/1.55 ui-monospace,Menlo,monospace;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);transition:transform .6s,top .6s,width .6s}
+.paper b{display:block;text-align:center;font-size:12.5px;margin-bottom:6px}.paper .ln{display:flex;justify-content:space-between}.paper hr{border:0;border-top:1px dashed #999;margin:6px 0}
+.frame{position:absolute;left:50%;top:46px;width:214px;height:250px;transform:translateX(-50%);border:2px solid var(--volt);border-radius:12px;opacity:0;transition:opacity .4s}
+.read{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:6px;opacity:0;transform:translateY(10px);transition:.5s}
+.read span{background:rgba(124,242,198,.12);color:var(--volt);border-radius:10px;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between}
+.send{position:absolute;left:16px;right:16px;bottom:16px;background:var(--volt);color:#06261C;border-radius:14px;padding:13px;font-weight:600;text-align:center;opacity:0;transform:translateY(10px);transition:.5s}
+.pdf{position:absolute;right:22px;top:70px;background:#E5484D;color:#fff;font:600 12px "Fira Sans",sans-serif;border-radius:6px;padding:4px 8px;opacity:0;transition:.4s}
+.rcpt[data-s="1"] .frame{opacity:1}
+.rcpt[data-s="2"] .paper,.rcpt[data-s="3"] .paper{transform:translateX(-50%) rotate(0);top:50px}.rcpt[data-s="2"] .pdf,.rcpt[data-s="3"] .pdf{opacity:1}.rcpt[data-s="2"] .read{opacity:1;transform:none}
+.rcpt[data-s="3"] .send{opacity:1;transform:none}
+.rcap{text-align:center;font-size:13px;color:var(--mut);margin-top:12px}
+@media(prefers-reduced-motion:reduce){.paper,.read,.send,.pdf,.frame{transition:none}}
+@media(max-width:980px){.bk{padding:28px 20px;border-radius:24px}.bk .top{grid-template-columns:1fr;gap:30px}.pipe{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
+@media(max-width:560px){.pipe{grid-template-columns:1fr}}
+/* Konfigurator */
+.cfg{background:var(--night);color:#F3F6FF;border:1px solid var(--nline);border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.cfg p{color:var(--nmut)}.cfg ul{margin:14px 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.cfg li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:#D4DCF2;font-size:16px}.cfg li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--volt);margin-top:8px}
+.cfgv{background:#0C1836;border:1px solid var(--nline);border-radius:20px;padding:16px}
+.cfgv svg{width:100%;height:auto;display:block}
+.cut{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:13.5px;margin-top:12px;color:#C9D3EC}.cut b{color:var(--nmut);font-weight:600}.cut span:nth-child(3n){text-align:right}
+.cfgv .note{font-size:12px;color:var(--nmut);margin-top:10px}
+@media(max-width:900px){.cfg{grid-template-columns:1fr;padding:24px 20px}}
+/* JTL */
+.jtl .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:-12px 0 26px}.jtl .bar b{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}
+.seg button{font:600 15px "Fira Sans",sans-serif;border:0;background:none;color:var(--mut);border-radius:9px;padding:0 16px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ic);color:var(--volt)}
+.jm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.jm article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.jm h3{font-size:18px}.jm p{font-size:15px;color:var(--mut);margin:0}
+.jm .via{margin-top:auto;align-self:stretch;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.jm .wi{background:var(--ok-bg);color:var(--ok-tx);border:1px solid var(--ok-bd)}.jm .wo{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.jm .via small{display:block;font-weight:600;font-size:12px;letter-spacing:.02em;margin-bottom:2px}
+.jtl[data-jtl=yes] .wo,.jtl[data-jtl=no] .wi{display:none}
+.jtl .note{font-size:13px;color:var(--mut);margin-top:16px}
+@media(max-width:1100px){.jm{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.jm{grid-template-columns:1fr}}
+/* Module */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}.mo p{color:var(--mut);font-size:15.5px;margin:8px 0 14px;flex:1}
+.season{font-size:14px;border-radius:12px;padding:10px 14px;margin-top:12px;background:var(--wa-bg);color:var(--wa-tx)}.season a{font-weight:600}
+.mo.own{grid-column:1/-1;flex-direction:row;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}.mo.own p{margin:4px 0 0}
+@media(max-width:900px){.mods{grid-template-columns:1fr}}
+/* Assistent */
+.chatw{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;height:600px;max-height:82vh;overflow:hidden;box-shadow:var(--shadow)}
+.chat .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat .av{width:38px;height:38px;border-radius:12px;background:var(--night);color:var(--volt);display:grid;place-items:center;font:400 18px "Archivo Black",sans-serif}
+.chat .hd b{display:block;font-size:16px}.chat .hd small{color:var(--mut);font-size:13px}
+.chat .hd button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 10px;font:600 13px "Fira Sans",sans-serif;cursor:pointer;min-height:36px}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.b{max-width:88%;padding:11px 14px;border-radius:16px;font-size:15.5px;line-height:1.5}
+.b.bot{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.b.me{background:var(--ink);color:var(--bg);border-bottom-right-radius:4px;align-self:flex-end}
+.b ul{margin:6px 0 2px;padding-left:18px}.b li{margin:2px 0}.b p{margin:0 0 6px}.b p:last-child{margin:0}.b a{color:var(--blue);font-weight:600}
+.b h4{margin:8px 0 2px;font:600 14px "Fira Sans",sans-serif}.b h4:first-child{margin-top:0}
+.b .k1{color:var(--ok-tx)}.b .k2{color:var(--blue)}.b .k3{color:var(--wa-tx)}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.qr button{font:600 14px "Fira Sans",sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;min-height:40px;cursor:pointer}
+.qr button:hover{border-color:var(--ink)}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat input{flex:1;min-width:0;font:400 16px "Fira Sans",sans-serif;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;background:var(--bg);color:var(--ink)}
+.chat form button{min-height:48px;width:52px;border-radius:12px;border:0;background:var(--volt);color:#06261C;cursor:pointer;display:grid;place-items:center}.chat form button svg{width:20px;height:20px}
+.chat .disc{font-size:12px;color:var(--mut);padding:0 18px 10px;margin:0}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.groups span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mut);background:var(--card)}
+@media(max-width:980px){.chatw{grid-template-columns:1fr;gap:28px}.chat{height:580px}.qr{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.qr button{flex:0 0 auto}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;background:var(--volt);color:#06261C;border-radius:999px;padding:0 18px 0 14px;min-height:52px;font:600 15px "Fira Sans",sans-serif;text-decoration:none;box-shadow:0 12px 28px -10px rgba(10,21,48,.55);transition:opacity .25s,transform .25s}
+.fab svg{width:22px;height:22px}.fab[hidden]{display:flex;opacity:0;transform:translateY(20px);pointer-events:none}
+/* Kunden */
+.tbl{width:100%;border-collapse:collapse;font-size:16px}.tbl th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}.tbl td:first-child{font:400 20px "Archivo Black",sans-serif;white-space:nowrap}.tbl a{color:var(--blue);text-decoration:none;font-weight:600}
+.more{margin-top:20px;color:var(--mut);font-size:16.5px}.more a{color:var(--blue);font-weight:600;text-decoration:none}
+@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0}}
+.prin{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}.prin h3{font-size:18px;margin-bottom:8px}.prin p{color:var(--mut);font-size:15.5px;margin:0}
+@media(max-width:1100px){.prin{grid-template-columns:repeat(3,1fr)}}@media(max-width:900px){.prin{grid-template-columns:1fr 1fr}}@media(max-width:520px){.prin{grid-template-columns:1fr}}
+.end{text-align:center;padding:96px 0}.end p{color:var(--nmut);font-size:19px;margin:18px auto 28px}.end .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:24px 0 90px;font-size:14px;color:var(--nmut)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{text-decoration:none;margin-right:16px}
+</style></head><body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="w"><a class="logo" href="/" aria-label="Akilly">a<span>ki</span>lly</a>
+ <nav class="main" aria-label="Hauptmenü"><a href="#ablauf">So arbeitet Akilly</a><a href="#tischplan">3D-Tischplan</a><a href="#jtl">Für JTL</a><a href="#buchhaltung">Buchhaltung</a><a href="#assistent">Assistent</a><a href="#module">Module</a></nav>
+ <div class="tools"><nav class="lang" aria-label="Sprache"><a href="/?lang=de" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="/tr/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a></nav>
+ <button class="theme" id="theme" type="button" aria-label="Hell oder dunkel" title="Hell oder dunkel"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+ <a class="btn p" href="#kontakt">Gespräch anfragen</a></div></div></header>
+<div class="dark">
 <section class="hero"><div class="w">
-  <div>
-    <h1 data-k="h1">Sie schreiben wie immer. Akilly macht daraus den Auftrag.</h1>
-    <p class="lead" data-k="lead">Wir bauen KI-Software für Betriebe, die keine Zeit für Software haben: Großhandel, Handwerk, Gastronomie und Einzelhandel. Eine Sprachnachricht, ein Foto oder ein Satz auf WhatsApp wird zur Bestellung, Reservierung oder zum Angebot.</p>
-    <div class="ctas"><a class="btn pri" href="#kontakt" data-k="cta">Gespräch vereinbaren</a><a class="btn sec" href="#referenzen" data-k="cta2">Referenzen ansehen</a></div>
-    <div class="facts"><span><i></i><b data-k="f1">Server in Frankfurt</b></span><span><i></i><b data-k="f2">Deutsch, Türkisch, Englisch</b></span><span><i></i><b data-k="f3">Fertig eingerichtet</b></span></div>
+  <div><h1>Ihr Betrieb. Mit KI im Hintergrund.</h1>
+  <p class="sub">Bestellungen, Reservierungen und Anfragen kommen als Nachricht, PDF, Excel, Foto, Sprachnachricht oder per Telefon. Akilly versteht, prüft und bereitet alles vor. Ihr Team bestätigt nur noch.</p>
+  <div class="ctas"><a class="btn p" href="#assistent">Assistent fragen</a><a class="btn s" href="#ablauf">So funktioniert es</a></div>
+  <p class="proof">Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> mit mehr als 60 Fachhändlern, bei <b>Premlux</b> und live in einem Restaurant in Essen.</p></div>
+  <div class="feed" aria-label="Beispiel: eingehende Nachrichten werden automatisch erkannt"><div class="top"><span>Eingang heute · Beispiele</span><b id="cnt"></b></div><div class="items" id="items"></div></div>
+</div></section>
+</div>
+
+<main id="main">
+<section id="ablauf"><div class="w">
+  <div class="head"><h2>So arbeitet Akilly</h2><p>Fünf Schritte, immer gleich, egal ob Dachbestellung oder Tischreservierung. Die KI übernimmt das Lesen und Rechnen, Ihr Team behält die Entscheidung.</p></div>
+  <div class="flow">
+    <ol class="steps" role="tablist" aria-label="So arbeitet Akilly"><li><button role="tab" aria-selected="true" data-s="0"><i>1</i><span>Eingang<small>E-Mail, PDF, Excel, Foto, Sprache, Telefon</small></span></button></li><li><button role="tab" aria-selected="false" data-s="1"><i>2</i><span>Verstehen<small>KI liest Text, Bild und Sprache</small></span></button></li><li><button role="tab" aria-selected="false" data-s="2"><i>3</i><span>Prüfen<small>Regeln, Bestand, Kapazität</small></span></button></li><li><button role="tab" aria-selected="false" data-s="3"><i>4</i><span>Bestätigen<small>Ein Fingertipp vom Team</small></span></button></li><li><button role="tab" aria-selected="false" data-s="4"><i>5</i><span>Erledigen<small>Auftrag, Kasse, Zahlung, Nachricht</small></span></button></li></ol>
+    <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
   </div>
-  <figure class="demo" aria-label="Beispiel: Aus einer WhatsApp-Nachricht wird eine Materialliste" style="margin:0">
-    <div class="bar"><b data-k="dWho">Fachbetrieb Yılmaz</b><span data-k="dVia">per WhatsApp, 21:47 Uhr</span><button class="again" type="button" id="again" data-k="again">Nochmal</button></div>
-    <div class="bubble"><span id="typed"></span><span class="cursor" aria-hidden="true"></span><div class="meta"><span data-k="dVoice">🎤 Sprachnachricht 0:14</span><span>21:47 ✓✓</span></div></div>
-    <div class="ins" aria-hidden="true"><span data-k="i1">Text</span><span class="on" data-k="i2">Sprache</span><span data-k="i3">Foto</span><span data-k="i4">PDF</span></div>
-    <div class="result">
-      <h4><span data-k="rT">Erkannt und vorbereitet</span><small data-k="rS">zur Prüfung</small></h4>
-      <div class="row"><b data-k="r1">Terrassendach 6,20 × 3,50 m</b><span>3 <span data-k="r1u">Felder</span></span></div>
-      <div class="row"><b data-k="r2">Farbe Anthrazit</b><span>RAL 7016</span></div>
-      <div class="row"><b data-k="r3">Glas VSG klar</b><span>8 mm</span></div>
-      <div class="row"><b data-k="r4">Seitenkeile</b><span>2 ×</span></div>
-      <div class="row"><b data-k="r5">Lieferung</b><span>PLZ 46539</span></div>
-      <div class="go"><span data-k="rGo">Material- und Zuschnittliste fertig</span><em data-k="rBtn">Prüfen und bestellen</em></div>
+</div></section>
+
+<section id="ki" style="padding-top:0"><div class="w">
+  <div class="head"><h2>KI in unseren Apps</h2><p>Bildschirme aus unserem Restaurant-Prototyp mit Beispieldaten. Diese Funktionen sind in Entwicklung; live ist heute die Reservierung mit Anzahlung und 3D-Saalplan.</p></div>
+  <div class="gal"><article class="ai"><div class="shot"><img src="/img/ai_ai.webp" width="780" height="910" alt="KI-Tagesbrief für den Inhaber" loading="lazy"></div><div class="tx"><div class="kind">Assistent</div><h3>Der Tagesbrief am Morgen</h3><p>Was heute ansteht: volle Zeiten, unbestätigte Reservierungen, Geburtstage, Verluste von gestern. Mit Vorschlag, was zu tun ist.</p></div></article><article class="ai"><div class="shot"><img src="/img/ai_scan.webp" width="780" height="910" alt="Rechnung fotografieren" loading="lazy"></div><div class="tx"><div class="kind">Bilderkennung</div><h3>Rechnung fotografieren</h3><p>Lieferantenrechnung als Foto oder PDF. Die KI liest jede Position und ordnet sie den Rezepten zu.</p></div></article><article class="ai"><div class="shot"><img src="/img/ai_rev.webp" width="780" height="910" alt="Antwort auf Google-Bewertung" loading="lazy"></div><div class="tx"><div class="kind">Texte</div><h3>Bewertungen beantworten</h3><p>Für jede neue Google-Bewertung liegt ein passender Antwortentwurf bereit. Freigeben mit einem Fingertipp.</p></div></article><article class="ai"><div class="shot"><img src="/img/ai_leak.webp" width="780" height="910" alt="Wo Geld verloren geht" loading="lazy"></div><div class="tx"><div class="kind">Auswertung</div><h3>Wo Geld verloren geht</h3><p>Weggeworfene Ware, No-Shows, Kassendifferenzen, Personalessen: als Euro-Betrag pro Monat, nicht als Gefühl.</p></div></article><article class="ai"><div class="shot"><img src="/img/ai_profit.webp" width="780" height="910" alt="Echter Gewinn" loading="lazy"></div><div class="tx"><div class="kind">Auswertung</div><h3>Der echte Gewinn</h3><p>Was am Monatsende wirklich bleibt, und was das pro Arbeitsstunde für Sie heißt.</p></div></article><article class="ai"><div class="shot"><img src="/img/ai_tables.webp" width="780" height="910" alt="Tische und Auslastung" loading="lazy"></div><div class="tx"><div class="kind">Planung</div><h3>Tische und Warteliste</h3><p>Wer kommt wann, wo ist Platz, wer wartet. Mehr dazu im <a href="#tischplan">3D-Tischplan</a>.</p></div></article></div>
+</div></section>
+
+<section id="tischplan" style="padding-top:0"><div class="w">
+  <div class="t3d">
+    <div>
+      <span class="eyebrow">Live in einem Restaurant in Essen</span>
+      <h2>Der 3D-Tischplan</h2>
+      <p style="margin-top:16px;color:var(--mut);font-size:18px">Ihr Gastraum als 3D-Modell, direkt im Browser. Team und Gäste sehen auf einen Blick, welcher Tisch frei ist, und vergeben ihn mit einem Fingertipp.</p>
+      <ul class="feat"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></span><div><b>Echtes 3D im Browser</b><span>Drehen, von oben ansehen, zoomen. Läuft auf jedem aktuellen Handy, ohne App-Installation.</span></div></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span><div><b>Farben statt Listen</b><span>Frei, belegt, passt nicht zur Personenzahl, Anzahlung offen oder bezahlt: sofort sichtbar.</span></div></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 3 13.5V12a2 2 0 0 1 4 0"/></svg></span><div><b>Gäste wählen selbst</b><span>Uhrzeit wählen, passende Tische leuchten auf, Wunschtisch antippen. Oder den Vorschlag übernehmen.</span></div></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Walk-in und Telefon</b><span>Das Team trägt Telefonreservierungen ein und vergibt Tische direkt im Plan.</span></div></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><div><b>Bereiche einzeln</b><span>Terrasse, Fensterreihe oder Familienbereich einzeln zeigen und saisonal schließen.</span></div></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><div><b>Ihr Raum, nachgebaut</b><span>Aus Fotos oder einem Video erstellt die KI einen Entwurf Ihres Gastraums. Sie prüfen, korrigieren und speichern.</span></div></li></ul>
+      <div class="legend" aria-label="Farben im Plan"><span><i style="background:#3FB37F"></i>frei</span><span><i style="background:#9AA3B5"></i>belegt</span><span><i style="background:#E5B53A"></i>Anzahlung offen</span><span><i style="background:#E5484D"></i>bezahlt</span><span><i style="background:#5B8CFF"></i>gewählt</span></div>
+      <div class="cta-row"><a class="btn o" href="/demo/">Demo mit Beispieldaten öffnen</a><small>Ohne Anmeldung, im Browser</small></div>
     </div>
-    <figcaption class="src" data-k="dSrc">Ablauf wie im Terrasmarkt-Konfigurator. Die KI füllt aus, der Mensch bestellt.</figcaption>
-  </figure>
-</div></section>
-
-<section class="gap" aria-labelledby="gapT"><div class="w">
-  <div>
-    <h2 id="gapT" data-k="gT">Große Firmen nutzen KI. Kleine Betriebe noch kaum.</h2>
-    <p style="margin-top:20px" data-k="gP">Nicht weil KI dort nichts bringt, sondern weil passende Software fehlt. Die meisten KI-Werkzeuge sind für Büros mit IT-Abteilung gebaut. Wir bauen für die Theke, das Lager und die Baustelle: fertig eingerichtet, in Ihrer Sprache, auf dem Handy.</p>
-  </div>
-  <div class="bars" role="img" aria-label="KI-Nutzung 2026: Großunternehmen 73 Prozent, kleine Unternehmen 33 Prozent">
-    <div><div class="lb"><span data-k="gL1">Großunternehmen (ab 250 Beschäftigte)</span><b>73 %</b></div><div class="track"><div class="fill" style="width:73%"></div></div></div>
-    <div><div class="lb"><span data-k="gL2">Kleine Unternehmen (10 bis 49 Beschäftigte)</span><b>33 %</b></div><div class="track"><div class="fill small" style="width:33%"></div></div></div>
-    <small data-k="gSrc">Anteil der Unternehmen, die 2026 KI nutzen. Quelle: Statistisches Bundesamt (Destatis).</small>
+    <div class="vis"><div class="phones">
+      <figure class="phone"><div class="scr"><img src="/img/salon.webp" width="780" height="1560" alt="Team-Ansicht: Gastraum in 3D, Tische nach Zahlungsstatus eingefärbt" loading="lazy" style="object-fit:cover;object-position:top"></div><figcaption>Team: ganzer Saal in 3D, mit Bereichen und Zahlungsstatus</figcaption></figure>
+      <figure class="phone b"><div class="scr"><img src="/img/r_guest.webp" width="780" height="1560" alt="Gäste-Ansicht: Uhrzeit gewählt, bester Tisch vorgeschlagen, Wahl in 3D möglich" loading="lazy"></div><figcaption>Gäste: Tisch wird vorgeschlagen, auf Wunsch in 3D wählen</figcaption></figure>
+    </div></div>
   </div>
 </div></section>
 
-<section id="loesungen" aria-labelledby="solT"><div class="w">
-  <div class="sh"><h2 id="solT" data-k="sT">Komplettpakete statt Einzeltools</h2><p data-k="sP">Website, App, KI, Zahlungen und Kassen-Anbindung aus einer Hand. Wir richten alles ein, schulen Ihr Team und bleiben Ihr Ansprechpartner.</p></div>
-  <div class="sol">
-    <article class="s big">
+<section id="buchhaltung" style="padding-top:0"><div class="w">
+  <div class="bk">
+    <div class="top">
       <div>
-        <h3 data-k="s1T">Gastronomie: Reservierung, Anzahlung, Tischplan in 3D</h3>
-        <p data-k="s1P">Gäste buchen online oder per Telefon, bestätigen über ihren persönlichen Link und zahlen eine Anzahlung. Das Team sieht jeden Abend live.</p>
-        <ul><li data-k="s1a">Anzahlung per Karte, PayPal oder Überweisung, direkt an das Restaurant</li><li data-k="s1b">Saalplan in 3D, Tische per Fingertipp zuweisen</li><li data-k="s1c">Bestätigung und Erinnerung per WhatsApp in der Sprache des Gastes</li><li data-k="s1d">Saalplan aus Foto oder Video mit KI</li></ul>
-        <span class="state" data-k="s1S">Im Einsatz: Ramadan 2027 bei Nirvana, Essen</span>
+        <span class="badge dev">In Entwicklung</span>
+        <h2 style="margin-top:16px">Buchhaltung für alle</h2>
+        <p class="lead">Beleg fotografieren, fertig. Akilly macht daraus ein sauberes PDF, schickt es an Ihre Steuerberatung und bereitet die Buchung vor. Für jeden Betrieb, vom Kiosk bis zum Handwerk.</p>
+        <div class="status"><b>Ehrlicher Stand: Dieses Modul entwickeln wir gerade.</b>Beim Großhändler Terrasmarkt läuft der Kern schon im Alltag: Eingangsrechnungen lesen, an DATEV übergeben und mit der Bank abgleichen. Der Monatsabschluss in der Buchhaltung dauert dort mit JTL einen Tag statt zwei bis vier. Das geht mit oder ohne JTL. Neu ist die Version für jeden Betrieb, mit Belegfoto vom Handy. Wir suchen Pilotbetriebe, die von Anfang an mitreden.</div>
+        <div class="cta-row"><a class="btn p" href="mailto:info@akilly.de?subject=Pilotbetrieb%20Buchhaltung">Als Pilotbetrieb melden</a></div>
       </div>
-      <div class="shots"><div class="phone"><img src="/img/guest.webp" alt="Gästeseite: Nächte wählen" loading="lazy" width="390" height="780"></div><div class="phone"><img src="/img/salon.webp" alt="Personal-App: Saal in 3D" loading="lazy" width="390" height="780"></div></div>
-    </article>
-    <article class="s tall">
-      <h3 data-k="s2T">Großhandel und Handwerk: Konfigurator mit KI-Bestellannahme</h3>
-      <p data-k="s2P">Ihre Händler planen im Browser in 3D und bestellen rund um die Uhr. Oder sie schicken wie gewohnt eine Nachricht.</p>
-      <ul><li data-k="s2a">Material- und Zuschnittliste mit Artikelnummern als PDF</li><li data-k="s2b">Automatische Prüfung von Feldbreiten und Pfostenabständen</li><li data-k="s2c">Bestellung als Text, Foto, PDF oder Sprachnachricht, auch auf Türkisch, Polnisch und Russisch</li></ul>
-      <span class="state" data-k="s2S">Im Einsatz bei Terrasmarkt</span>
-    </article>
-    <article class="s third">
-      <h3 data-k="s3T">Websites, die Anfragen bringen</h3>
-      <p data-k="s3P">Angebotsanfrage mit Foto-Upload, WhatsApp-Kontakt, Rechner und Projektgalerie: Ihre Website arbeitet mit, statt nur gut auszusehen.</p>
-      <span class="state" data-k="s3S">Im Einsatz bei Premlux</span>
-    </article>
-    <article class="s third">
-      <h3 data-k="s4T">Kiosk und Einzelhandel</h3>
-      <p data-k="s4P">Warenwirtschaft am Handy, Kasse mit TSE, Nachbestell-Vorschläge aus den Verkaufszahlen.</p>
-      <span class="state dev" data-k="s4S">In Entwicklung, Pilotbetriebe gesucht</span>
-    </article>
-    <article class="s third">
-      <h3 data-k="s5T">Friseur und Barbershop</h3>
-      <p data-k="s5P">Online-Termine, Kundenkarte mit Verlauf, Erinnerungen per WhatsApp gegen leere Stühle.</p>
-      <span class="state dev" data-k="s5S">In Entwicklung, Pilotbetriebe gesucht</span>
-    </article>
+      <div>
+        <div class="rcpt" id="rcpt" data-s="0" aria-hidden="true"><div class="sc">
+          <div class="bar"><span>Beleg erfassen</span><span id="rcptStep">1/4</span></div>
+          <div class="paper"><b>BÜROBEDARF MUSTER</b><div class="ln"><span>Druckerpapier</span><span>12,90</span></div><div class="ln"><span>Kugelschreiber</span><span>4,20</span></div><div class="ln"><span>Toner</span><span>23,40</span></div><hr><div class="ln"><span>SUMME</span><span>40,50</span></div><div class="ln"><span>darin MwSt 19 %</span><span>6,47</span></div><div class="ln"><span>12.12.2026</span><span>14:32</span></div></div>
+          <div class="frame"></div><div class="pdf">PDF</div>
+          <div class="read"><span><em>Datum</em><b>12.12.2026</b></span><span><em>Betrag</em><b>40,50 €</b></span><span><em>Steuersatz</em><b>19 %</b></span></div>
+          <div class="send">An Steuerberatung senden</div>
+        </div></div>
+        <p class="rcap">Konzeptansicht mit Beispieldaten, kein fertiges Produkt</p>
+      </div>
+    </div>
+    <ol class="pipe"><li><h3>Foto</h3><p>Kassenbon, Rechnung oder Quittung mit dem Handy fotografieren. Auch mehrseitig oder als E-Mail-Anhang.</p><span class="st">Geplant</span></li><li><h3>PDF</h3><p>Akilly begradigt das Bild, macht es gut lesbar und legt es als PDF ab. Die KI liest Datum, Betrag, Steuersatz und Lieferant.</p><span class="st ok">Rechnungen lesen: läuft beim Großhändler</span></li><li><h3>Steuerberatung</h3><p>Mit einem Fingertipp an Ihre Steuerberatung, gesammelt pro Monat oder sofort. Die Übergabe an DATEV läuft beim Großhändler bereits.</p><span class="st ok">DATEV-Übergabe: läuft beim Großhändler</span></li><li><h3>Buchhaltung</h3><p>Der Beleg wird als Buchung vorbereitet: Konto-Vorschlag, Steuer, bezahlt oder offen. Erst nach Freigabe gilt er.</p><span class="st ok">Bankabgleich: läuft beim Großhändler</span></li></ol>
+    <div class="facts"><div><h3>E-Rechnung im Blick</h3><p>Seit 2025 müssen Unternehmen in Deutschland E-Rechnungen empfangen können, ab 2027 und 2028 schrittweise auch ausstellen. Wir planen, XRechnung und ZUGFeRD direkt zu lesen. <a href="https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590" target="_blank" rel="noopener">Quelle: DIHK</a></p></div><div><h3>Mensch entscheidet</h3><p>Die KI schlägt vor. Gebucht und gesendet wird erst, wenn Sie oder Ihre Steuerberatung freigeben.</p></div><div><h3>Für jede Branche</h3><p>Ob Kiosk, Friseur, Handwerk oder Restaurant: Belege sind überall gleich. Die Oberfläche öffnet sich in der Sprache Ihres Handys.</p></div></div>
+    <p class="note">Akilly ersetzt keine Steuerberatung. Die Software bereitet vor, Ihre Steuerberatung oder Sie prüfen und geben frei.</p>
   </div>
 </div></section>
 
-<section id="referenzen" aria-labelledby="refT" style="padding-top:24px"><div class="w">
-  <div class="sh"><h2 id="refT" data-k="rfT">Läuft schon. Bei echten Betrieben.</h2><p data-k="rfP">Keine Präsentationsfolien: Diese Systeme sind im täglichen Einsatz. Schauen Sie sie sich an.</p></div>
-  <div class="refs">
-    <div class="ref"><div><h3>Terrasmarkt</h3><div class="who" data-k="t1w">Großhandel für Aluminium-Terrassendächer, Dinslaken</div></div>
-      <div><p data-k="t1p">Website, Händlerportal und Online-Konfigurator für Fachbetriebe. Nach Angaben von Terrasmarkt arbeiten rund 60 Fachbetriebe mit den Systemen.</p><p class="built" data-k="t1b">Gebaut: Website, Händler-Login, technische Datenblätter, Wettbewerbsvergleich</p></div>
-      <a class="link" href="https://www.terrasmarkt.de/" target="_blank" rel="noopener">terrasmarkt.de</a></div>
-    <div class="ref"><div><h3 data-k="t2h">Terrasmarkt Konfigurator</h3><div class="who" data-k="t2w">3D-Planung und KI-Bestellannahme für Händler</div></div>
-      <div><p data-k="t2p">Händler planen Terrassendächer im Browser in 3D, auch als Sonderform, und erhalten Maßskizze, Material- und Zuschnittliste. Bestellungen aus E-Mail, WhatsApp, Excel, Foto oder Sprache füllt die KI vor; bestellt wird erst nach Prüfung.</p><p class="built" data-k="t2b">Gebaut: 3D-Planer, Prüfregeln, PDF-Ausgaben, KI-Eingabe in mehreren Sprachen</p></div>
-      <a class="link" href="https://terrasmarkt.de/planen/konfigurator/" target="_blank" rel="noopener" data-k="t2l">Konfigurator ansehen</a></div>
-    <div class="ref"><div><h3>Premlux</h3><div class="who" data-k="t3w">Überdachungen nach Maß, Showrooms in Delbrück und Gelsenkirchen</div></div>
-      <div><p data-k="t3p">Website für Terrassendächer, Lamellendächer, Wintergärten und Carports mit kostenloser Angebotsanfrage samt Foto-Upload, WhatsApp-Kontakt, Projektgalerie und Schneelastzonen-Rechner.</p><p class="built" data-k="t3b">Gebaut: Website, Anfragestrecke, Rechner, Galerie</p></div>
-      <a class="link" href="https://www.premlux.de/" target="_blank" rel="noopener">premlux.de</a></div>
-    <div class="ref"><div><h3>Nirvana</h3><div class="who" data-k="t4w">Restaurant und Café, Essen</div></div>
-      <div><p data-k="t4p">Iftar-Reservierung für Ramadan 2027: 29 Nächte, Vorbestellung der Menüs, Anzahlung, persönlicher Gast-Link, Personal-App mit 3D-Saal und Küchenübersicht.</p><p class="built" data-k="t4b">Gebaut: Gästeseite, Personal-App, Zahlungen, Saalplan-Editor</p></div>
-      <a class="link" href="/iftar/" data-k="t4l">Gästeseite ansehen</a></div>
+<section id="konfigurator" style="padding-top:0"><div class="w">
+  <div class="cfg">
+    <div><h2>Der Konfigurator für Terrassendächer</h2>
+      <p style="margin-top:16px">Gebaut für Terrasmarkt und seine Händler. Planen im Browser in 3D, Bestellen rund um die Uhr, auch per Nachricht.</p>
+      <ul><li>3D-Planung mit Sonderformen wie Trapez, Erker und L-Form, mit Seitenwänden, Schiebewänden, Markisen und LED</li><li>Automatische Prüfung von Feldbreiten, Pfostenabständen und Durchgangshöhe</li><li>Maßskizze, Material- und Zuschnittliste mit Artikelnummern als PDF</li><li>Bestellung aus Text, PDF, Excel, Bild oder Sprache, auch auf Türkisch, Polnisch und Russisch</li><li>Händlerportal auf Deutsch, Türkisch und Englisch, mit Händler-Chat, Angebots-PDF und AR-Ansicht</li><li>Produktions- und Lager-App mit QR-Arbeitskarte, Anbindung an das ERP (JTL)</li></ul>
+      <a class="btn p" href="https://terrasmarkt.de/planen/konfigurator/" target="_blank" rel="noopener">Konfigurator ansehen</a></div>
+    <div class="cfgv" role="img" aria-label="Darstellung: Terrassendach mit drei Feldern und Zuschnittliste">
+      <svg viewBox="0 0 520 300" aria-hidden="true">
+        <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9EC5FF" stop-opacity=".55"/><stop offset="1" stop-color="#5B8CFF" stop-opacity=".25"/></linearGradient></defs>
+        <polygon points="40,210 300,270 480,190 220,140" fill="#16264D" stroke="#22325C"/>
+        <polygon points="60,110 300,160 470,95 230,60" fill="url(#gl)" stroke="#7CF2C6" stroke-width="2"/>
+        <line x1="140" y1="127" x2="310" y2="73" stroke="#7CF2C6" stroke-width="2"/><line x1="220" y1="143" x2="390" y2="85" stroke="#7CF2C6" stroke-width="2"/>
+        <g stroke="#C9D3EC" stroke-width="7" stroke-linecap="round"><line x1="62" y1="112" x2="62" y2="215"/><line x1="140" y1="128" x2="140" y2="232"/><line x1="220" y1="144" x2="220" y2="250"/><line x1="300" y1="161" x2="300" y2="268"/></g>
+        <line x1="60" y1="110" x2="300" y2="160" stroke="#E9EEF8" stroke-width="5"/>
+        <g font-family="Fira Sans" font-size="13" fill="#9DA9C8"><text x="150" y="290">620 cm</text><text x="400" y="250">350 cm</text><text x="20" y="165">250 cm</text></g>
+        <g font-family="Fira Sans" font-size="12" fill="#06261C"><rect x="350" y="20" width="150" height="26" rx="13" fill="#7CF2C6"/><text x="364" y="37">Abstände geprüft ✓</text></g>
+      </svg>
+      <div class="cut"><b>Teil</b><b>Länge</b><b>Stk.</b><span>Rinne, anthrazit</span><span>6200 mm</span><span>1</span><span>Sparren</span><span>3500 mm</span><span>4</span><span>Pfosten</span><span>2500 mm</span><span>4</span><span>VSG 8 mm klar</span><span>2040 × 3450</span><span>3</span><span>Seitenkeil</span><span>3500 mm</span><span>2</span></div>
+      <div class="note">Vereinfachte Darstellung. Im Konfigurator drehen Sie das Dach in 3D.</div>
+    </div>
   </div>
 </div></section>
 
-<section id="vorteile" aria-labelledby="benT" style="padding-top:24px"><div class="w">
-  <div class="sh"><h2 id="benT" data-k="bT">Was unsere Kunden davon haben</h2><p data-k="bP">Gemessen an dem, was im Alltag zählt: weniger Abtippen, weniger Fehler, weniger leere Tische.</p></div>
-  <div class="ben">
-    <div class="b"><h3 data-k="b1T">Zeit</h3><p data-k="b1P">Bestellungen und Reservierungen kommen strukturiert an. Niemand tippt mehr WhatsApp-Nachrichten in Formulare ab, auch nicht abends um zehn.</p></div>
-    <div class="b"><h3 data-k="b2T">Weniger Fehler</h3><p data-k="b2P">Maße, Abstände und Mengen werden geprüft, bevor etwas bestellt wird. Was die KI erkennt, sehen Sie zur Kontrolle, bevor es zählt.</p></div>
-    <div class="b"><h3 data-k="b3T">Mehr Umsatz</h3><p data-k="b3P">Annahme rund um die Uhr, Anzahlungen gegen Nicht-Erscheinen, Erinnerungen per WhatsApp und Kunden, die in ihrer eigenen Sprache bestellen.</p></div>
-    <div class="b"><h3 data-k="b4T">Einfachheit</h3><p data-k="b4P">Läuft auf dem Handy, ohne Installation. Jede häufige Aufgabe ist in drei Fingertipps erledigt. Wir richten ein und schulen Ihr Team.</p></div>
-    <div class="b"><h3 data-k="b5T">Datenschutz</h3><p data-k="b5P">Daten liegen in Frankfurt am Main. Wir arbeiten als Auftragsverarbeiter nach DSGVO, mit Vertrag. Zahlungen gehen direkt an Sie, nie über uns.</p></div>
-    <div class="b"><h3 data-k="b6T">Ein Ansprechpartner</h3><p data-k="b6P">Website, App, KI, Zahlungen und Kasse aus einer Hand, statt fünf Anbieter, die sich gegenseitig die Schuld geben.</p></div>
+<section id="jtl" class="jtl" data-jtl="yes" style="padding-top:0"><div class="w">
+  <div class="head"><span class="eyebrow">Im Einsatz beim Großhändler Terrasmarkt</span><h2>Module aus der Praxis. Mit oder ohne JTL.</h2><p>Was bei Terrasmarkt täglich läuft, bieten wir als acht einzelne Module an. Alle laufen dort heute mit JTL-Wawi: Nutzen Sie JTL, sind wir am schnellsten bei Ihnen. Sie bestellen, lagern und buchen weiter in JTL, Akilly bereitet die Arbeit aus Nachricht, Foto und Sprache vor. Ohne JTL passen wir dieselben Module an Ihre Abläufe an. Bei Terrasmarkt sank die Erfassung einer Bestellung von 10–20 auf 1–2 Minuten.</p></div>
+  <div class="bar"><b>Nutzen Sie JTL-Wawi?</b><div class="seg" role="group" aria-label="Nutzen Sie JTL-Wawi?"><button type="button" data-j="yes" aria-pressed="true">Ja, mit JTL</button><button type="button" data-j="no" aria-pressed="false">Nein, ohne JTL</button></div></div>
+  <div class="jm" aria-live="polite"><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>Händler- und Kundenportal</h3><p>Login, Schnellbestellung, Händlerpreise, Bestell- und Angebotsverfolgung, Lieferung und Versand, mehrsprachig.</p><div class="via wi"><small>Mit JTL</small>Artikel, Konditionen, Bestand und Belege kommen aus JTL; Bestellungen landen in JTL.</div><div class="via wo"><small>Ohne JTL</small>Artikel und Preise aus Excel oder von Hand; Bestellungen kommen als E-Mail oder PDF. Wird angepasst.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>3D-Konfigurator</h3><p>3D-Planung nach Produktregeln, Prüfregeln, Teile- und Zuschnittliste, Angebot und Montageplan als PDF, Teilen-Link, AR.</p><div class="via wi"><small>Mit JTL</small>Preise und Teile mit JTL-Artikelnummern.</div><div class="via wo"><small>Ohne JTL</small>Preise und Teile aus Ihrer eigenen Liste; Einrichtung je Produktfamilie.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>KI-Bestellung und Chat</h3><p>Bestellentwurf aus Text, PDF, Excel, Bild und Sprache; Kunden-Chat; Postfach sortieren und Antwortentwürfe. Ein Mensch gibt frei.</p><div class="via wi"><small>Mit JTL</small>Der Entwurf wird mit JTL-Artikeln abgeglichen und geht nach Freigabe nach JTL.</div><div class="via wo"><small>Ohne JTL</small>Der Entwurf bleibt in Akilly und geht als PDF oder E-Mail raus.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>CRM und Büro</h3><p>Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board, KI-Assistent, Kundenprofil aus E-Mails, Vorlagen, Bestellzentrale, Händlerverwaltung, Newsletter.</p><div class="via wi"><small>Mit JTL</small>Kunden, Aufträge, Rechnungen und Zahlungen werden aus JTL gelesen.</div><div class="via wo"><small>Ohne JTL</small>Mit Ihren eigenen Kunden- und Auftragsdaten. Wird angepasst.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>Produktion und Lager</h3><p>QR-Arbeitskarten, Zeiterfassung für Produktion und Fahrt, Kommissionierliste, Etikettendruck.</p><div class="via wi"><small>Mit JTL</small>Bestandskorrekturen gehen automatisch nach JTL.</div><div class="via wo"><small>Ohne JTL</small>Ohne oder mit einfachem Bestand. Wird angepasst.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>Beschaffung</h3><p>Bestellung beim Lieferanten, Auftragsbestätigung und Lieferschein aus dem Foto lesen, Wareneingang freigeben.</p><div class="via wi"><small>Mit JTL</small>Wareneingang mit Preis und Bestand nach JTL.</div><div class="via wo"><small>Ohne JTL</small>Belege lesen und abgleichen wie mit JTL; der Wareneingang bleibt in Akilly.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>Buchhaltung vorbereiten</h3><p>Eingangsrechnungen lesen (E-Rechnung und PDF), Preis-, Steuer- und Dublettenprüfung, Bankabgleich, Kassenbuch und Kartenzahlungen, Übergabe an DATEV und Steuerberatung.</p><div class="via wi"><small>Mit JTL</small>Rechnungen, Bar- und Kartenzahlungen werden mit JTL-Belegen abgeglichen.</div><div class="via wo"><small>Ohne JTL</small>Beleg, Bank und DATEV brauchen kein JTL. Daraus entsteht „Buchhaltung für alle“.</div></article><article><span class="badge live">Mit JTL live bei Terrasmarkt</span><h3>Website und Anfragen</h3><p>Produktseiten, Händlerbewerbung, Endkunden-Anfrage, Anfrage mit Foto, Ratgeber (Terrasmarkt, Premlux).</p><div class="via wi"><small>Mit JTL</small>Anfragen lassen sich mit der Büro-App verbinden.</div><div class="via wo"><small>Ohne JTL</small>Läuft eigenständig.</div></article></div>
+  <div class="cta-row" style="margin-top:24px"><a class="btn p" href="mailto:info@akilly.de?subject=Module%20mit%20JTL">Passende Kombination besprechen</a></div>
+  <p class="note">JTL und JTL-Wawi sind Marken der JTL-Software-GmbH. Akilly ist ein eigenständiges Angebot.</p>
+</div></section>
+
+<section id="module" style="padding-top:0"><div class="w">
+  <div class="head"><h2>Module für jede Branche</h2><p>Einzeln oder als Komplettpaket. Wir richten alles ein und schulen Ihr Team.</p></div>
+  <div class="mods"><article class="mo"><h3>Restaurant-Software</h3><p>Live: Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan. Als Prototyp: Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse und Gewinnauswertung.</p><span class="badge live">Reservierung live in Essen, Rest Prototyp</span><p class="season" data-until="2027-03-10">🌙 Saisonmodul bis Ramadan-Ende: Iftar-Reservierung mit Anzahlung. <a href="/nirvana/">Ansehen</a></p></article><article class="mo"><h3>Großhandel und Handwerk</h3><p>3D-Konfigurator, Prüfregeln, Material- und Zuschnittliste, Händlerportal und KI-Bestellannahme.</p><span class="badge live">Im Einsatz bei Terrasmarkt</span></article><article class="mo"><h3>Websites</h3><p>Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie, verbunden mit Ihren Abläufen.</p><span class="badge live">Im Einsatz bei Premlux</span></article><article class="mo"><h3>CRM</h3><p>Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board und KI-Assistent. <a href="#jtl">Mehr</a></p><span class="badge live">Im Einsatz bei Terrasmarkt</span></article><article class="mo"><h3>Buchhaltung für alle</h3><p>Beleg fotografieren, PDF an die Steuerberatung, Buchung vorbereitet. <a href="#buchhaltung">Mehr erfahren</a></p><span class="badge dev">In Entwicklung, Pilotbetriebe gesucht</span></article><article class="mo"><h3>Kiosk und Einzelhandel</h3><p>Warenwirtschaft am Handy, Anbindung an Ihre Kasse, Nachbestellung aus Regalfoto und Verkaufszahlen.</p><span class="badge dev">In Entwicklung, Pilotbetriebe gesucht</span></article><article class="mo"><h3>Friseur und Barbershop</h3><p>Online-Termine, Kundenkarte, Erinnerungen gegen leere Stühle.</p><span class="badge dev">In Entwicklung, Pilotbetriebe gesucht</span></article><article class="mo own"><div><h3>Ihr Ablauf</h3><p>Etwas, das in Ihrem Betrieb jeden Tag von Hand läuft? Wir bauen das passende Modul.</p></div><a class="btn o" href="#kontakt">Anfragen</a></article></div>
+</div></section>
+
+<section id="assistent" style="padding-top:0"><div class="w">
+  <div class="chatw">
+    <div>
+      <span class="eyebrow">Fragen Sie uns</span>
+      <h2>Was kann Akilly für Ihren Betrieb tun?</h2>
+      <p style="margin-top:16px;color:var(--mut);font-size:18px">Unser Assistent zeigt, was heute schon läuft, was wir für Ihre Branche anpassen können und was gerade entsteht. Antippen genügt, Sie können auch frei schreiben.</p>
+      <div class="groups" aria-label="Branchen"><span>Restaurant & Café</span><span>Imbiss & Bäckerei</span><span>Eventlocation & Festsaal</span><span>Großhandel</span><span>Handwerk & Montage</span><span>Friseur, Barbershop & Kosmetik</span><span>Kiosk & Einzelhandel</span><span>Dienstleister & Büro</span></div>
+    </div>
+    <div class="chat" id="chat">
+      <div class="hd"><div class="av" aria-hidden="true">a</div><div><b>Akilly-Assistent</b><small>Antwortet sofort, aus geprüften Angaben</small></div><button type="button" id="chatReset">Neu starten</button></div>
+      <div class="log" id="log" role="log" aria-live="polite" aria-label="Akilly-Assistent"></div>
+      <div class="qr" id="qr"></div>
+      <p class="disc">Automatischer Assistent: Antworten kommen aus unseren geprüften Angaben, nicht aus einem frei schreibenden KI-Modell. Ihre Eingaben bleiben in Ihrem Browser und werden nicht gespeichert.</p>
+      <form id="chatForm" autocomplete="off"><label for="chatIn" class="skip">Ihre Frage</label><input id="chatIn" maxlength="300" placeholder="z. B. Ich habe eine Bäckerei" enterkeyhint="send"><button type="submit" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    </div>
   </div>
 </div></section>
 
-<section id="ablauf" aria-labelledby="stT" style="padding-top:24px"><div class="w">
-  <div class="sh"><h2 id="stT" data-k="stT">So starten wir</h2><p data-k="stP">Vom ersten Gespräch bis zum Live-Betrieb meist in wenigen Tagen.</p></div>
-  <ol class="steps">
-    <li><h3 data-k="st1T">Gespräch</h3><p data-k="st1P">30 Minuten vor Ort oder per Video. Wir schauen uns an, was Sie heute von Hand machen.</p></li>
-    <li><h3 data-k="st2T">Einrichtung</h3><p data-k="st2P">Wir übernehmen Ihre Daten, Artikel oder Menüs, Tischplan und Zugänge. Sie müssen nichts einrichten.</p></li>
-    <li><h3 data-k="st3T">Start</h3><p data-k="st3P">Schulung für Ihr Team in Ihrer Sprache. In der ersten Woche sind wir besonders eng dabei.</p></li>
-    <li><h3 data-k="st4T">Betreuung</h3><p data-k="st4P">Updates, neue Funktionen und Hilfe sind im Jahresvertrag enthalten.</p></li>
-  </ol>
+<section id="kunden" style="padding-top:0"><div class="w">
+  <div class="head"><h2>Referenzprojekte</h2></div>
+  <table class="tbl"><thead><tr><th>Projekt</th><th>Branche</th><th>Was läuft</th><th></th></tr></thead><tbody><tr><td>Terrasmarkt</td><td>Großhandel, Dinslaken</td><td>Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung an JTL, Belegvorbereitung für die Buchhaltung. Mehr als 60 Fachhändler arbeiten damit. Die Erfassung einer Bestellung sank dort von 10–20 auf 1–2 Minuten, und dank Chat und Konfigurator rufen die Händler seltener an.</td><td><a href="https://www.terrasmarkt.de/" target="_blank" rel="noopener">Ansehen</a></td></tr><tr><td>Premlux</td><td>Überdachungen, NRW</td><td>Website mit Foto-Anfrage, WhatsApp, Projektgalerie und Schneelastzonen-Rechner.</td><td><a href="https://www.premlux.de/" target="_blank" rel="noopener">Ansehen</a></td></tr></tbody></table>
+  <p class="more">Dazu läuft unsere Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan live in einem Restaurant in Essen. Weitere Restaurant-Funktionen zeigen wir als Prototyp: <a href="/demo/">Demo mit Beispieldaten ansehen</a></p>
 </div></section>
 
-
-
-<section id="faq" aria-labelledby="faqT"><div class="w">
-  <div class="sh"><h2 id="faqT" data-k="qT">Häufige Fragen</h2><p></p></div>
-  <div class="faq">
-    <details><summary data-k="q1">Brauche ich neue Geräte?</summary><p data-k="a1">Nein. Alles läuft im Browser auf Handy, Tablet und Computer. Für das Personal reicht ein Smartphone.</p></details>
-    <details><summary data-k="q2">Wo liegen meine Daten?</summary><p data-k="a2">In einem Rechenzentrum in Frankfurt am Main. Wir schließen mit Ihnen einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p></details>
-    <details><summary data-k="q3">Was genau macht die KI?</summary><p data-k="a3">Sie liest Nachrichten, Fotos, Dokumente und Sprachaufnahmen und füllt daraus Bestellungen, Formulare oder Pläne vor. Sie entscheidet nichts allein: Sie oder Ihr Team prüfen und bestätigen.</p></details>
-    <details><summary data-k="q4">Funktioniert das mit meiner Kasse?</summary><p data-k="a4">Ihre Kasse mit TSE bleibt führend. Anzahlungen und Bestellungen werden so vorbereitet, dass sie in der Kasse korrekt gebucht werden.</p></details>
-    <details><summary data-k="q5">Wie lange läuft der Vertrag?</summary><p data-k="a5">Zwölf Monate. Die Einrichtung wird einmalig berechnet, danach zahlen Sie einen festen Monatsbeitrag für die Module, die Sie nutzen. Das Vertragsende sehen Sie jederzeit in Ihren Einstellungen.</p></details>
-    <details><summary data-k="q6">In welchen Sprachen?</summary><p data-k="a6">Die Oberflächen gibt es auf Deutsch, Türkisch und Englisch. Spracheingaben verstehen wir auch in weiteren Sprachen, zum Beispiel Polnisch und Russisch.</p></details>
-  </div>
-</div></section>
-
-<section class="contact" id="kontakt" aria-labelledby="ctT"><div class="w">
-  <h2 id="ctT" data-k="cT">Erzählen Sie uns, was Sie heute noch abtippen.</h2>
-  <p data-k="cP">Ein kurzes Gespräch genügt, um zu sehen, ob Akilly zu Ihrem Betrieb passt. Kostenlos und unverbindlich, auf Deutsch, Türkisch oder Englisch.</p>
-  <div class="ctas"><a class="btn pri" href="mailto:info@akilly.de?subject=Gespr%C3%A4ch%20mit%20Akilly" data-k="cMail">E-Mail an info@akilly.de</a><a class="btn sec" href="tel:+4920644571335" data-k="cTel">Anrufen: 02064 4571335</a></div>
+<section style="padding-top:0"><div class="w">
+  <div class="head"><h2>Wie wir KI einsetzen</h2></div>
+  <div class="prin"><div><h3>Ergänzt statt ersetzt</h3><p>Akilly ist kein ERP. Es macht aus Nachrichten, Fotos und Sprache freigabefertige Arbeit und gibt die Daten an Kasse, Bank und DATEV weiter.</p></div><div><h3>Mensch entscheidet</h3><p>Die KI füllt aus und schlägt vor. Bestellt, gebucht und bezahlt wird erst nach Bestätigung.</p></div><div><h3>Daten in Frankfurt</h3><p>Server in der EU, Vertrag zur Auftragsverarbeitung nach DSGVO.</p></div><div><h3>Ohne IT-Abteilung</h3><p>Läuft im Browser auf dem Handy. Wir richten ein und schulen.</p></div><div><h3>In Ihrer Sprache</h3><p>Die Oberfläche öffnet sich in der Sprache des Handys: Deutsch, Türkisch, Englisch, weitere folgen.</p></div></div>
 </div></section>
 </main>
-
-<footer><div class="w">
-  <span>© 2026 Akilly · <span data-k="fBy">ein Angebot der Terras Vertriebs- und Marketing GmbH</span></span>
-  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html" data-k="fDs">Datenschutz</a><a href="/demo/" data-k="fDemo">Restaurant-Demo</a></nav>
-</div></footer>
-
+<div class="dark"><section class="end" id="kontakt"><div class="w"><h2>Was soll Akilly für Sie erledigen?</h2><p>30 Minuten Gespräch, kostenlos und unverbindlich.</p><div class="ctas"><a class="btn p" href="mailto:info@akilly.de?subject=Gespr%C3%A4ch%20mit%20Akilly">info@akilly.de</a><a class="btn s" href="tel:+4920644571335">02064 4571335</a></div></div></section>
+<footer><div class="w"><span>© 2026 Akilly, ein Angebot der Terras Vertriebs- und Marketing GmbH · Dieselstraße 25, 46539 Dinslaken</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></span></div></footer></div>
+<a class="fab" id="fab" href="#assistent" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Fragen?</a>
 <script>
-document.documentElement.classList.add('js');
-const I18N={
-tr:{nav1:'Çözümler',nav2:'Referanslar',nav3:'Avantajlar',nav4:'Süreç',nav5:'Sorular',cta:'Görüşme ayarla',
-h1:'Siz her zamanki gibi yazın. Akilly onu siparişe çevirsin.',lead:'Yazılıma vakti olmayan işletmeler için yapay zekâ yazılımı yapıyoruz: toptan ticaret, zanaat, gastronomi ve perakende. Bir sesli mesaj, bir fotoğraf ya da WhatsApp’ta tek bir cümle; sipariş, rezervasyon ya da teklif olur.',cta2:'Referanslara bak',
-f1:'Sunucular Frankfurt’ta',f2:'Almanca, Türkçe, İngilizce',f3:'Kurulumu bizden',again:'Tekrar',dWho:'Yılmaz Usta',dVia:'WhatsApp’tan, saat 21:47',dVoice:'🎤 Sesli mesaj 0:14',i1:'Metin',i2:'Ses',i3:'Fotoğraf',i4:'PDF',
-rT:'Anlaşıldı ve hazırlandı',rS:'kontrol için',r1:'Teras çatısı 6,20 × 3,50 m',r1u:'alan',r2:'Renk antrasit',r3:'Cam VSG şeffaf',r4:'Yan kamalar',r5:'Teslimat',rGo:'Malzeme ve kesim listesi hazır',rBtn:'Kontrol et ve sipariş ver',dSrc:'Terrasmarkt Konfigurator’daki akış: yapay zekâ doldurur, sipariş veren insandır.',
-gT:'Büyük firmalar yapay zekâ kullanıyor. Küçük işletmeler henüz pek kullanmıyor.',gP:'Yapay zekâ işe yaramadığı için değil, uygun yazılım olmadığı için. Çoğu araç IT departmanı olan ofisler için yapılmış. Biz tezgâh, depo ve şantiye için yapıyoruz: kurulu, kendi dilinizde, telefonunuzda.',gL1:'Büyük işletmeler (250+ çalışan)',gL2:'Küçük işletmeler (10–49 çalışan)',gSrc:'2026’da yapay zekâ kullanan işletmelerin oranı. Kaynak: Almanya İstatistik Ofisi (Destatis).',
-sT:'Tek tek araçlar yerine komple paketler',sP:'Web sitesi, uygulama, yapay zekâ, ödemeler ve kasa bağlantısı tek elden. Her şeyi biz kurar, ekibinizi eğitir ve muhatabınız oluruz.',
-s1T:'Gastronomi: rezervasyon, ön ödeme, 3D masa planı',s1P:'Misafirler online ya da telefonla rezervasyon yapar, kişisel bağlantılarından onaylar ve ön ödeme yapar. Ekip her akşamı canlı görür.',s1a:'Kart, PayPal ya da havale ile ön ödeme, doğrudan restorana',s1b:'3D salon planı, masa ataması tek dokunuşla',s1c:'Misafirin dilinde WhatsApp onayı ve hatırlatma',s1d:'Fotoğraf veya videodan yapay zekâ ile salon planı',s1S:'Kullanımda: Ramazan 2027, Nirvana Essen',
-s2T:'Toptan ve zanaat: yapay zekâ ile sipariş alan konfigüratör',s2P:'Bayileriniz tarayıcıda 3D planlar ve 7/24 sipariş verir. Ya da her zamanki gibi bir mesaj gönderir.',s2a:'Ürün numaralı malzeme ve kesim listesi PDF olarak',s2b:'Alan genişliği ve dikme aralıklarının otomatik kontrolü',s2c:'Metin, fotoğraf, PDF ya da sesli mesajla sipariş; Türkçe, Lehçe ve Rusça da',s2S:'Kullanımda: Terrasmarkt',
-s3T:'Talep getiren web siteleri',s3P:'Fotoğraf yüklemeli teklif talebi, WhatsApp, hesaplayıcı ve proje galerisi: siteniz sadece güzel görünmez, çalışır.',s3S:'Kullanımda: Premlux',
-s4T:'Büfe ve perakende',s4P:'Telefondan stok yönetimi, TSE’li kasa, satışlardan sipariş önerisi.',s4S:'Geliştiriliyor, pilot işletme arıyoruz',s5T:'Berber ve kuaför',s5P:'Online randevu, geçmişli müşteri kartı, boş koltuklara karşı WhatsApp hatırlatması.',s5S:'Geliştiriliyor, pilot işletme arıyoruz',
-rfT:'Çalışıyor. Gerçek işletmelerde.',rfP:'Sunum slaytı değil: bu sistemler her gün kullanılıyor. Kendiniz bakın.',t1w:'Alüminyum teras çatısı toptancısı, Dinslaken',t1p:'Uzman firmalar için web sitesi, bayi portalı ve online konfigüratör. Terrasmarkt’ın verdiği bilgiye göre yaklaşık 60 uzman firma bu sistemlerle çalışıyor.',t1b:'Yaptıklarımız: web sitesi, bayi girişi, teknik föyler, rakip karşılaştırması',
-t2h:'Terrasmarkt Konfigurator',t2w:'Bayiler için 3D planlama ve yapay zekâ ile sipariş',t2p:'Bayiler teras çatısını tarayıcıda 3D planlar, özel şekiller dahil; ölçü çizimi, malzeme ve kesim listesi alır. E-posta, WhatsApp, Excel, fotoğraf ya da sesle gelen siparişleri yapay zekâ doldurur; sipariş kontrolden sonra verilir.',t2b:'Yaptıklarımız: 3D planlayıcı, kontrol kuralları, PDF çıktıları, çok dilli yapay zekâ girişi',t2l:'Konfigüratöre bak',
-t3w:'Ölçüye özel çatı sistemleri, Delbrück ve Gelsenkirchen showroomları',t3p:'Teras çatısı, lamel çatı, kış bahçesi ve carport için; fotoğraf yüklemeli ücretsiz teklif talebi, WhatsApp, proje galerisi ve kar yükü bölgesi hesaplayıcısı olan web sitesi.',t3b:'Yaptıklarımız: web sitesi, talep akışı, hesaplayıcı, galeri',
-t4w:'Restoran ve kafe, Essen',t4p:'Ramazan 2027 iftar rezervasyonu: 29 gece, menü ön siparişi, ön ödeme, misafire özel bağlantı, 3D salonlu ve mutfak özetli personel uygulaması.',t4b:'Yaptıklarımız: misafir sayfası, personel uygulaması, ödemeler, salon düzenleyici',t4l:'Misafir sayfasına bak',
-bT:'Müşterilerimizin kazancı',bP:'Günlük işte önemli olanla ölçülür: daha az yazma, daha az hata, daha az boş masa.',b1T:'Zaman',b1P:'Siparişler ve rezervasyonlar düzenli gelir. Kimse WhatsApp mesajlarını forma geçirmek zorunda kalmaz, akşam onda bile.',b2T:'Daha az hata',b2P:'Ölçüler, aralıklar ve miktarlar sipariş öncesi kontrol edilir. Yapay zekânın anladığını, geçerli olmadan önce siz görürsünüz.',b3T:'Daha çok ciro',b3P:'7/24 sipariş, gelmeyen misafire karşı ön ödeme, WhatsApp hatırlatmaları ve kendi dilinde sipariş veren müşteriler.',b4T:'Kolaylık',b4P:'Telefonda çalışır, kurulum gerekmez. Sık yapılan her iş üç dokunuşta. Kurulumu biz yapar, ekibinizi biz eğitiriz.',b5T:'Veri koruma',b5P:'Veriler Frankfurt’ta. DSGVO’ya uygun, sözleşmeli veri işleyiciyiz. Ödemeler doğrudan size gider, asla bizden geçmez.',b6T:'Tek muhatap',b6P:'Web sitesi, uygulama, yapay zekâ, ödemeler ve kasa tek elden; birbirini suçlayan beş firma yerine.',
-stT:'Nasıl başlıyoruz',stP:'İlk görüşmeden canlı kullanıma genelde birkaç gün.',st1T:'Görüşme',st1P:'Yerinde ya da görüntülü 30 dakika. Bugün elle yaptığınız işlere bakarız.',st2T:'Kurulum',st2P:'Verilerinizi, ürün ya da menülerinizi, masa planını ve girişleri biz kurarız. Sizin bir şey ayarlamanız gerekmez.',st3T:'Başlangıç',st3P:'Ekibinize kendi dilinde eğitim. İlk hafta yakından yanınızdayız.',st4T:'Destek',st4P:'Güncellemeler, yeni özellikler ve yardım yıllık sözleşmeye dahil.',
-nP1:'Akıl Türkçede akıl demek. Skill İngilizcede beceri. Ortasında KI duruyor.',nP2:'İşimizi böyle görüyoruz: düşünen teknoloji ve işini bilen insanlar. Yapay zekâ önerir, siz karar verirsiniz.',
-qT:'Sık sorulan sorular',q1:'Yeni cihaz gerekir mi?',a1:'Hayır. Her şey telefon, tablet ve bilgisayarda tarayıcıda çalışır. Personel için akıllı telefon yeterli.',q2:'Verilerim nerede?',a2:'Frankfurt am Main’daki bir veri merkezinde. Sizinle DSGVO md. 28’e göre veri işleme sözleşmesi yaparız.',q3:'Yapay zekâ tam olarak ne yapar?',a3:'Mesajları, fotoğrafları, belgeleri ve ses kayıtlarını okur; siparişleri, formları ya da planları önceden doldurur. Tek başına karar vermez: siz ya da ekibiniz kontrol edip onaylarsınız.',q4:'Kasamla çalışır mı?',a4:'TSE’li kasanız esas kalır. Ön ödemeler ve siparişler kasada doğru kaydedilecek şekilde hazırlanır.',q5:'Sözleşme ne kadar sürer?',a5:'On iki ay. Kurulum bir kez ücretlendirilir, sonra kullandığınız modüller için sabit aylık ücret ödersiniz. Sözleşme bitişini ayarlarınızda her zaman görürsünüz.',q6:'Hangi dillerde?',a6:'Ekranlar Almanca, Türkçe ve İngilizce. Sesli girişte Lehçe ve Rusça gibi başka dilleri de anlarız.',
-cT:'Bugün hâlâ elle yazdığınız işleri anlatın.',cP:'Akilly’nin işletmenize uyup uymadığını görmek için kısa bir görüşme yeter. Ücretsiz ve bağlayıcı değil; Almanca, Türkçe ya da İngilizce.',cMail:'info@akilly.de adresine yaz',cTel:'Ara: 02064 4571335',fBy:'Terras Vertriebs- und Marketing GmbH’nin bir hizmetidir',fDs:'Gizlilik',fDemo:'Restoran demosu'},
-en:{nav1:'Solutions',nav2:'References',nav3:'Benefits',nav4:'How we start',nav5:'FAQ',cta:'Book a call',
-h1:'You write the way you always do. Akilly turns it into the order.',lead:'We build AI software for businesses that have no time for software: wholesale, trades, restaurants and retail. A voice message, a photo or one line on WhatsApp becomes an order, a booking or a quote.',cta2:'See references',
-f1:'Servers in Frankfurt',f2:'German, Turkish, English',f3:'Set up for you',again:'Replay',dWho:'Yılmaz Roofing',dVia:'via WhatsApp, 9:47 pm',dVoice:'🎤 Voice message 0:14',i1:'Text',i2:'Voice',i3:'Photo',i4:'PDF',
-rT:'Understood and prepared',rS:'for review',r1:'Terrace roof 6.20 × 3.50 m',r1u:'bays',r2:'Colour anthracite',r3:'Laminated glass, clear',r4:'Side wedges',r5:'Delivery',rGo:'Material and cutting list ready',rBtn:'Review and order',dSrc:'The flow of the Terrasmarkt configurator: AI fills in, a person orders.',
-gT:'Big companies use AI. Small businesses hardly do yet.',gP:'Not because AI does not help them, but because the right software is missing. Most AI tools are built for offices with an IT department. We build for the counter, the warehouse and the site: set up, in your language, on your phone.',gL1:'Large companies (250+ employees)',gL2:'Small companies (10–49 employees)',gSrc:'Share of companies using AI in 2026. Source: Federal Statistical Office of Germany (Destatis).',
-sT:'Complete packages, not single tools',sP:'Website, app, AI, payments and till integration from one place. We set everything up, train your team and stay your contact.',
-s1T:'Restaurants: bookings, deposits, 3D floor plan',s1P:'Guests book online or by phone, confirm through their personal link and pay a deposit. The team sees every evening live.',s1a:'Deposit by card, PayPal or bank transfer, straight to the restaurant',s1b:'3D floor plan, assign tables with one tap',s1c:'WhatsApp confirmation and reminder in the guest’s language',s1d:'Floor plan from a photo or video with AI',s1S:'In use: Ramadan 2027 at Nirvana, Essen',
-s2T:'Wholesale and trades: configurator with AI order intake',s2P:'Your dealers plan in 3D in the browser and order around the clock. Or they send a message as usual.',s2a:'Material and cutting list with item numbers as PDF',s2b:'Automatic checks of bay widths and post spacing',s2c:'Orders as text, photo, PDF or voice, also in Turkish, Polish and Russian',s2S:'In use at Terrasmarkt',
-s3T:'Websites that bring enquiries',s3P:'Quote requests with photo upload, WhatsApp contact, calculators and a project gallery: your website works instead of just looking good.',s3S:'In use at Premlux',
-s4T:'Kiosk and retail',s4P:'Stock on your phone, till with TSE, reorder suggestions from your sales.',s4S:'In development, pilot businesses wanted',s5T:'Barbers and hairdressers',s5P:'Online appointments, customer card with history, WhatsApp reminders against empty chairs.',s5S:'In development, pilot businesses wanted',
-rfT:'Already running. At real businesses.',rfP:'No slide decks: these systems are in daily use. Take a look.',t1w:'Wholesaler of aluminium terrace roofs, Dinslaken',t1p:'Website, dealer portal and online configurator for trade businesses. According to Terrasmarkt, about 60 trade businesses work with the systems.',t1b:'Built: website, dealer login, technical data sheets, competitor comparison',
-t2h:'Terrasmarkt configurator',t2w:'3D planning and AI order intake for dealers',t2p:'Dealers plan terrace roofs in 3D in the browser, special shapes included, and get a dimension sketch, material and cutting list. Orders from email, WhatsApp, Excel, photo or voice are filled in by AI; nothing is ordered before review.',t2b:'Built: 3D planner, check rules, PDF outputs, multilingual AI input',t2l:'See the configurator',
-t3w:'Made-to-measure roofing, showrooms in Delbrück and Gelsenkirchen',t3p:'Website for terrace roofs, louvred roofs, conservatories and carports with free quote requests including photo upload, WhatsApp contact, a project gallery and a snow-load zone calculator.',t3b:'Built: website, enquiry flow, calculator, gallery',
-t4w:'Restaurant and café, Essen',t4p:'Iftar booking for Ramadan 2027: 29 nights, menu pre-orders, deposits, a personal guest link, a staff app with 3D room and kitchen overview.',t4b:'Built: guest page, staff app, payments, floor plan editor',t4l:'See the guest page',
-bT:'What our customers get out of it',bP:'Measured by what counts day to day: less retyping, fewer mistakes, fewer empty tables.',b1T:'Time',b1P:'Orders and bookings arrive structured. Nobody copies WhatsApp messages into forms any more, not even at ten at night.',b2T:'Fewer mistakes',b2P:'Dimensions, spacing and quantities are checked before anything is ordered. You see what the AI understood before it counts.',b3T:'More revenue',b3P:'Orders around the clock, deposits against no-shows, WhatsApp reminders and customers who order in their own language.',b4T:'Simplicity',b4P:'Runs on the phone, nothing to install. Every frequent task takes three taps. We set up and train your team.',b5T:'Data protection',b5P:'Data stays in Frankfurt. We act as a GDPR processor under contract. Payments go straight to you, never through us.',b6T:'One contact',b6P:'Website, app, AI, payments and till from one place, instead of five vendors blaming each other.',
-stT:'How we start',stP:'From the first call to going live, usually within a few days.',st1T:'Call',st1P:'30 minutes on site or by video. We look at what you still do by hand.',st2T:'Setup',st2P:'We take over your data, items or menus, floor plan and logins. You set up nothing.',st3T:'Launch',st3P:'Training for your team in your language. We stay close during the first week.',st4T:'Support',st4P:'Updates, new features and help are included in the yearly contract.',
-nP1:'Akıl means mind in Turkish. Skill means ability in English. In the middle sits KI, German for AI.',nP2:'That is how we see our work: technology that thinks along, and people who know their craft. The AI suggests, you decide.',
-qT:'Frequently asked questions',q1:'Do I need new devices?',a1:'No. Everything runs in the browser on phone, tablet and computer. Staff only need a smartphone.',q2:'Where is my data?',a2:'In a data centre in Frankfurt am Main. We sign a data processing agreement with you under Art. 28 GDPR.',q3:'What exactly does the AI do?',a3:'It reads messages, photos, documents and voice recordings and pre-fills orders, forms or plans. It decides nothing alone: you or your team review and confirm.',q4:'Does it work with my till?',a4:'Your till with TSE stays in charge. Deposits and orders are prepared so they are booked correctly in the till.',q5:'How long is the contract?',a5:'Twelve months. Setup is charged once, then you pay a fixed monthly fee for the modules you use. You can always see the contract end in your settings.',q6:'Which languages?',a6:'The screens are in German, Turkish and English. Voice input also understands other languages such as Polish and Russian.',
-cT:'Tell us what you still type up by hand.',cP:'A short call is enough to see whether Akilly fits your business. Free and without obligation, in German, Turkish or English.',cMail:'Email info@akilly.de',cTel:'Call: 02064 4571335',fBy:'a service of Terras Vertriebs- und Marketing GmbH',fDs:'Privacy',fDemo:'Restaurant demo'}};
-const DE={};document.querySelectorAll('[data-k]').forEach(e=>{DE[e.dataset.k]=e.textContent});
-const MSG={de:'Hallo, brauche Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar, mit zwei Seitenkeilen. Lieferung nach 46539, danke!',tr:'Selam, 6,20’ye 3,50 çatı lazım, üç alan, antrasit, VSG şeffaf, iki yan kama. Teslimat 46539, teşekkürler!',en:'Hi, need a roof 6.20 by 3.50, three bays, anthracite, clear VSG, two side wedges. Delivery to 46539, thanks!'};
-let L=(()=>{try{const s=localStorage.getItem('akLang');if(s)return s}catch(e){}const n=(navigator.language||'de').slice(0,2);return ['de','tr','en'].includes(n)?n:'de'})();
-function setLang(l){L=l;try{localStorage.setItem('akLang',l)}catch(e){}document.documentElement.lang=l;const d=I18N[l]||{};
- document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;e.textContent=(l==='de'?DE[k]:d[k])??DE[k]});
- document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));play()}
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-// Tek hareket: mesaj yazılır, sonra satırlar tek tek gelir
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=[];
-function play(){tm.forEach(clearTimeout);tm=[];const t=document.getElementById('typed'),rows=[...document.querySelectorAll('.result .row,.result .go')],m=MSG[L]||MSG.de;
- rows.forEach(r=>r.classList.remove('in'));if(reduce){t.textContent=m;rows.forEach(r=>r.classList.add('in'));return}
- t.textContent='';let i=0;const step=()=>{t.textContent=m.slice(0,++i);if(i<m.length)tm.push(setTimeout(step,22+Math.random()*30));else rows.forEach((r,j)=>tm.push(setTimeout(()=>r.classList.add('in'),350+j*260)))};tm.push(setTimeout(step,500))}
-document.getElementById('again').onclick=play;
-const hd=document.getElementById('top');addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>8),{passive:true});
-setLang(L);
+const LANG="de",F=[["Sprachnachricht · Fachbetrieb", "Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar", "t1", "Großhandel", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Zuschnitt fertig"]], ["Telefon · Restaurant", "Samstag sechs Personen um 19 Uhr, zwei Kinder", "t2", "Gastronomie", ["Sa 19:00", "6 Pers.", "Tisch 18", "Bestätigung gesendet"]], ["Foto · Rechnung", "Großhändler-Rechnung, 12 Positionen", "t2", "Gastronomie", ["12 Positionen gelesen", "Rezepten zugeordnet"]], ["E-Mail · Händler", "Bitte Angebot Lamellendach 4 × 3 m mit LED", "t1", "Großhandel", ["400 × 300 cm", "LED", "Angebot vorbereitet"]], ["Google · Bewertung", "2 Sterne: 25 Minuten Wartezeit", "t3", "Gastronomie", ["Antwort entworfen", "zur Freigabe"]], ["Sprachnachricht · Gast", "Können wir statt 20 Uhr um 19 Uhr kommen?", "t2", "Gastronomie", ["Umbuchung 19:00", "Tisch frei", "Bestätigung gesendet"]]],S=[{"t": "Eingang: Kunden schreiben wie immer", "p": "Niemand muss eine neue App lernen. Nachrichten kommen dort an, wo sie heute schon ankommen.", "a": ["<div class=\"msg\">Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar, zwei Seitenkeile. Lieferung 46539.<\/div>", "<span class=\"chip\">E-Mail<\/span><span class=\"chip\">Sprachnachricht 0:14<\/span>"], "b": ["<div class=\"msg\">Samstag sechs Personen um 19 Uhr, zwei Kinder, einer hat Geburtstag.<\/div>", "<span class=\"chip\">Telefon<\/span><span class=\"chip\">Gäste-Link<\/span>"]}, {"t": "Verstehen: die KI liest mit", "p": "Text, Fotos, PDFs und Sprachaufnahmen werden in klare Felder übersetzt, in jeder Sprache.", "a": ["<span class=\"chip\">Breite 620 cm<\/span><span class=\"chip\">Tiefe 350 cm<\/span><span class=\"chip\">3 Felder<\/span><span class=\"chip\">RAL 7016<\/span><span class=\"chip\">VSG 8 mm<\/span><span class=\"chip\">2 Seitenkeile<\/span><span class=\"chip\">PLZ 46539<\/span>"], "b": ["<span class=\"chip\">Samstag 19:00<\/span><span class=\"chip\">6 Personen<\/span><span class=\"chip\">2 Kinder<\/span><span class=\"chip\">Anlass Geburtstag<\/span>"]}, {"t": "Prüfen: Regeln statt Bauchgefühl", "p": "Bevor etwas zählt, prüft Akilly die Regeln Ihres Betriebs.", "a": ["<span class=\"chip ok\">Pfostenabstand zulässig<\/span><span class=\"chip ok\">Durchgangshöhe 2,20 m<\/span><span class=\"chip warn\">Feldbreite nahe Grenze<\/span><span class=\"chip ok\">Lieferkosten berechnet<\/span>"], "b": ["<span class=\"chip ok\">Tisch 18 frei<\/span><span class=\"chip ok\">2 Kinderstühle verfügbar<\/span><span class=\"chip warn\">Gast hat 1 No-Show<\/span>"]}, {"t": "Bestätigen: ein Fingertipp vom Team", "p": "Die KI entscheidet nichts allein. Ihr Team sieht alles auf einen Blick und gibt frei.", "a": ["<span class=\"chip\">Händler prüft Zuschnittliste<\/span><span class=\"chip ok\">Bestellen<\/span>"], "b": ["<span class=\"chip\">Service sieht Vorschlag<\/span><span class=\"chip ok\">Tisch 18 vergeben<\/span>"]}, {"t": "Erledigen: der Rest ist vorbereitet", "p": "Auftrag, Zahlung und Nachricht liegen fertig bereit. Was nach außen geht, schickt Ihr Team mit einem Fingertipp.", "a": ["<span class=\"chip ok\">Auftrag im Lager<\/span><span class=\"chip ok\">Zuschnitt-PDF<\/span><span class=\"chip ok\">Lieferdatum nach Anzahlung<\/span>"], "b": ["<span class=\"chip ok\">WhatsApp-Bestätigung, ein Fingertipp<\/span><span class=\"chip ok\">Erinnerung vorbereitet<\/span><span class=\"chip ok\">Kerze fürs Dessert notiert<\/span>"]}],K={"hello": "<p>Hallo, ich bin der automatische Assistent von Akilly: kein Mensch und kein frei schreibendes KI-Modell. Ich antworte nur mit geprüften Angaben. Womit fangen wir an?<\/p>", "back": "← Zurück", "lbl": {"today": "Heute nutzbar", "adapt": "Für Sie anpassbar", "dev": "In Entwicklung"}, "start": [{"id": "today", "l": "Was kann Akilly heute?"}, {"id": "branches", "l": "Was gibt es für meine Branche?"}, {"id": "dev", "l": "Was ist in Entwicklung?"}, {"id": "contact", "l": "Gespräch vereinbaren"}], "after": [{"id": "branches", "l": "Andere Branche"}, {"id": "home", "l": "Übersicht"}, {"id": "contact", "l": "Gespräch vereinbaren"}], "a": {"home": "<p>Was möchten Sie wissen?<\/p>", "today": "<p>Das läuft heute im echten Betrieb:<\/p><ul><li><b>Großhandel (Terrasmarkt):<\/b> Händlerportal, 3D-Konfigurator, Bestellung aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, Belegvorbereitung für die Buchhaltung, Anbindung an JTL<\/li><li><b>Websites<\/b> mit Foto-Anfrage, WhatsApp und Rechnern (Premlux)<\/li><li><b>Restaurants:<\/b> Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan, live in einem Restaurant in Essen<\/li><li><b>KI:<\/b> Nachrichten, Fotos und Sprachnachrichten verstehen; Saalplan-Entwurf aus Fotos oder Video<\/li><\/ul>", "dev": "<p>Daran arbeiten wir gerade, ehrlich als <b>in Entwicklung<\/b>:<\/p><ul><li><b>Buchhaltung für alle:<\/b> Beleg-Foto → PDF → Steuerberatung → Buchung. <a href=\"#buchhaltung\">Mehr<\/a><\/li><li><b>Restaurant-Prototyp:<\/b> Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse, Gewinnauswertung (<a href=\"/demo/\">Demo<\/a>)<\/li><li><b>Kiosk und Einzelhandel:<\/b> Warenwirtschaft, Kassenanbindung, Nachbestellung aus Regalfoto<\/li><li><b>Arabisch<\/b> als weitere Sprache<\/li><li><b>Friseur und Barbershop:<\/b> Online-Termine, Kundenkarte, Erinnerungen<\/li><\/ul><p>Wir nennen kein Datum und suchen Pilotbetriebe.<\/p>", "branches": "<p>In welcher Branche sind Sie? Tippen Sie oder schreiben Sie es einfach.<\/p>", "contact": "<p>Gern! 30 Minuten, kostenlos und unverbindlich:<\/p><ul><li><a href=\"mailto:info@akilly.de?subject=Gespr%C3%A4ch%20mit%20Akilly\">info@akilly.de<\/a><\/li><li><a href=\"tel:+4920644571335\">02064 4571335<\/a><\/li><\/ul>", "fallback": "<p>Dazu habe ich keine geprüfte Antwort. Schreiben Sie uns kurz an <a href=\"mailto:info@akilly.de\">info@akilly.de<\/a>, oder wählen Sie ein Thema:<\/p>"}, "branches": [{"id": "gastro", "kw": ["restaurant", "cafe", "café", "kafe", "lokanta", "gastronomie", "gastronomi", "bar ", "kneipe", "bistro", "pizzeria", "reservierung", "rezervasyon", "booking", "tisch", "masa", "table"], "l": "Restaurant & Café", "today": ["Online-Reservierung mit Anzahlung (Karte, PayPal, Überweisung)", "Persönlicher Gäste-Link: bestätigen, Tisch wählen, stornieren", "3D-Saalplan mit Tischvergabe und Telefonreservierung", "WhatsApp-Texte, die Ihr Team mit einem Fingertipp sendet"], "adapt": ["Reservierung auch außerhalb des Ramadan"], "dev": ["Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse, Gewinnauswertung (Prototyp)", "Buchhaltung für alle"], "note": "Die Reservierung läuft live in einem Restaurant in Essen. <a href=\"/demo/\">Demo mit Beispieldaten<\/a>"}, {"id": "imbiss", "kw": ["imbiss", "döner", "doner", "bäckerei", "baeckerei", "backerei", "bakery", "firin", "fırın", "pastane", "konditorei", "takeaway", "lieferdienst", "paket servis", "food truck"], "l": "Imbiss & Bäckerei", "today": ["Website mit Bestellanfrage und WhatsApp"], "adapt": ["Vorbestellung mit Anzahlung, wie bei der Reservierung"], "dev": ["QR-Bestellung, Anbindung an Ihre Kasse (Prototyp)", "Buchhaltung für alle"], "note": "Für Abholung und Theke passen wir die Restaurant-Software an. Ein fertiges Imbiss-Paket gibt es noch nicht."}, {"id": "event", "kw": ["event", "saal", "festsaal", "hochzeit", "dugun", "düğün", "salon", "catering", "venue", "wedding", "veranstaltung", "organizasyon"], "l": "Eventlocation & Festsaal", "today": [], "adapt": ["3D-Saalplan mit Tischvergabe", "Reservierung mit Anzahlung", "Sitzplan für Hochzeiten und Feiern"], "dev": ["Buchhaltung für alle"], "note": ""}, {"id": "wholesale", "kw": ["großhandel", "grosshandel", "wholesale", "toptan", "händler", "haendler", "bayi", "dealer", "terrassendach", "überdachung", "ueberdachung", "carport", "lager", "distributor"], "l": "Großhandel", "today": ["3D-Konfigurator mit Prüfregeln", "Material- und Zuschnittliste als PDF", "Händlerportal", "KI-Bestellannahme aus Text, PDF, Excel, Bild, Sprache", "Produktions- und Lager-App, ERP-Anbindung", "Eingangsrechnungen lesen, an DATEV übergeben, mit der Bank abgleichen"], "adapt": ["Konfigurator für Ihre Produkte und Regeln", "Direkte Anbindung an Ihre JTL-Wawi", "CRM für Anfragen und Angebote"], "dev": ["Buchhaltung für alle"], "note": "Läuft bei Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigurator ansehen<\/a>"}, {"id": "trade", "kw": ["handwerk", "handwerker", "montage", "fenster", "tür", "tuer", "zaun", "metallbau", "tischler", "schreiner", "fliesen", "maler", "dachdecker", "elektriker", "sanitär", "sanitaer", "zanaat", "usta", "tadilat", "insaat", "inşaat", "pencere", "kapi", "kapı", "tradesman", "craftsman", "carpenter", "builder", "plumber", "electrician"], "l": "Handwerk & Montage", "today": ["Website mit Foto-Anfrage und WhatsApp"], "adapt": ["Konfigurator und Angebot für Ihre Produkte, z. B. Fenster, Türen, Zäune", "Aufträge aus Sprachnachricht oder Foto vorbereiten", "Prüfregeln für Maße und Machbarkeit"], "dev": ["Buchhaltung für alle"], "note": "Die Technik dafür läuft schon im Großhandel. Für Ihr Gewerk passen wir Regeln und Produkte an."}, {"id": "beauty", "kw": ["friseur", "barber", "barbershop", "kosmetik", "nagel", "beauty", "kuafor", "kuaför", "berber", "guzellik", "güzellik", "hairdresser", "salon de", "termin", "randevu", "appointment", "massage", "spa"], "l": "Friseur, Barbershop & Kosmetik", "today": ["Website mit WhatsApp und Galerie"], "adapt": [], "dev": ["Online-Termine", "Kundenkarte", "Erinnerungen gegen leere Stühle", "Buchhaltung für alle"], "note": "Dafür suchen wir Pilotbetriebe."}, {"id": "retail", "kw": ["kiosk", "spati", "späti", "einzelhandel", "laden", "geschäft", "geschaeft", "shop", "büfe", "bufe", "market", "bakkal", "magaza", "mağaza", "retail", "store", "tekel"], "l": "Kiosk & Einzelhandel", "today": ["Website mit WhatsApp"], "adapt": [], "dev": ["Warenwirtschaft am Handy", "Anbindung an Ihre Kasse", "Nachbestellung aus Regalfoto", "Buchhaltung für alle"], "note": "Dafür suchen wir Pilotbetriebe."}, {"id": "service", "kw": ["dienstleist", "reinigung", "hausmeister", "büro", "buero", "agentur", "umzug", "temizlik", "nakliyat", "ofis", "ajans", "cleaning", "office", "agency", "removal"], "l": "Dienstleister & Büro", "today": ["Website mit Anfrage, Foto-Upload und WhatsApp"], "adapt": ["Anfragen aus Nachrichten automatisch erfassen und vorbereiten"], "dev": ["Buchhaltung für alle"], "note": ""}, {"id": "other", "kw": ["werkstatt", "kfz", "auto", "praxis", "arzt", "hotel", "pension", "oto", "tamirci", "doktor", "otel", "garage", "doctor", "clinic"], "l": "Andere Branche", "today": ["Website mit Anfrage und WhatsApp"], "adapt": ["Ein eigenes Modul für Ihren täglichen Ablauf"], "dev": ["Buchhaltung für alle"], "note": "Für Ihre Branche gibt es noch kein fertiges Modul. Schreiben Sie uns, was bei Ihnen jeden Tag von Hand läuft: <a href=\"mailto:info@akilly.de\">info@akilly.de<\/a>"}], "topics": [{"kw": ["jtl", "wawi", "warenwirtschaft"], "a": "<p>Nutzen Sie <b>JTL-Wawi<\/b>? Dann verbinden wir unsere Module direkt damit: KI-Bestellannahme, Händlerportal, 3D-Konfigurator, Produktions- und Lager-App und Buchhaltung (Eingangsrechnungen → DATEV → Bankabgleich). Das läuft so bei Terrasmarkt. Ohne JTL passen wir dieselben Module an Ihre Abläufe an. <a href=\"#jtl\">Kombinationen ansehen<\/a><\/p>"}, {"kw": ["crm", "kundenverwaltung", "müşteri yönetimi", "musteri yonetimi", "customer management", "nachfassen", "follow-up", "takip"], "a": "<p>Ja. Unser <b>CRM<\/b> läuft bei Terrasmarkt mit JTL: Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board, KI-Assistent und Kundenprofil aus E-Mails. Ohne JTL passen wir es an Ihre Daten an. Was Sie brauchen, besprechen wir im Gespräch. <a href=\"#kontakt\">Kontakt<\/a><\/p>"}, {"kw": ["3d", "tischplan", "saalplan", "masa plan", "salon plan", "floor plan", "table plan"], "a": "<p>Der <b>3D-Tischplan<\/b> zeigt Ihren Gastraum im Browser: drehen, zoomen, freie Tische leuchten auf. Gäste wählen selbst, das Team vergibt Walk-ins und Telefonreservierungen direkt im Plan. <a href=\"#tischplan\">Mehr<\/a> · <a href=\"/demo/\">Demo<\/a><\/p>"}, {"kw": ["buchhaltung", "beleg", "steuerberat", "quittung", "kassenbon", "rechnung", "datev", "muhasebe", "fiş", "fis ", "fatura", "mali müşavir", "mali musavir", "vergi", "bookkeeping", "accounting", "receipt", "invoice", "tax"], "a": "<p><b>Buchhaltung für alle<\/b> ist <b>in Entwicklung<\/b>: Beleg fotografieren, Akilly macht ein PDF, schickt es an Ihre Steuerberatung und bereitet die Buchung vor. Akilly ersetzt keine Steuerberatung. <a href=\"#buchhaltung\">Mehr<\/a><\/p>"}, {"kw": ["preis", "kosten", "kostet", "teuer", "fiyat", "ücret", "ucret", "kaç para", "kac para", "price", "cost", "how much"], "a": "<p>Was Akilly kostet, hängt davon ab, welche Abläufe wir für Sie umsetzen. Das besprechen wir im persönlichen Gespräch und Sie bekommen ein klares Angebot. <a href=\"mailto:info@akilly.de?subject=Angebot\">Angebot anfragen<\/a><\/p>"}, {"kw": ["erp", "datev", "bank", "ersetzt", "ersetzen", "warenwirtschaft", "yerine", "muhasebe programı", "replace", "integration", "schnittstelle", "entegrasyon"], "a": "<p>Akilly ist bewusst <b>kein ERP<\/b>, das alles ersetzt. Seine Stärke: verstreute Anfragen aus Nachrichten, Fotos und Sprache in Arbeit verwandeln, die Ihr Team mit einem Fingertipp freigibt. Die Daten gibt Akilly an Ihre vorhandene Kasse, Bank und DATEV weiter.<\/p>"}, {"kw": ["datenschutz", "dsgvo", "gdpr", "daten", "server", "sicher", "gizlilik", "veri", "güvenli", "guvenli", "privacy", "data", "secure"], "a": "<p>Server in der EU (Frankfurt), Vertrag zur Auftragsverarbeitung nach DSGVO. Die KI schlägt nur vor, entschieden wird von Menschen. <a href=\"/datenschutz.html\">Datenschutz<\/a><\/p>"}, {"kw": ["sprache", "türkisch", "tuerkisch", "englisch", "dil", "türkçe", "turkce", "ingilizce", "language", "turkish", "english", "polnisch", "russisch"], "a": "<p>Die Oberfläche öffnet sich in der Sprache des Handys: Deutsch, Türkisch und Englisch; Arabisch ist in Entwicklung. Nachrichten und Sprachnachrichten versteht die KI in vielen Sprachen.<\/p>"}, {"kw": ["whatsapp", "sprachnachricht", "sesli mesaj", "voice", "telefon", "e-mail", "email", "eposta", "e-posta"], "a": "<p>Kunden schreiben wie immer: als Text, PDF, Excel, Foto oder Sprachnachricht. Fertige WhatsApp-Texte sendet Ihr Team mit einem Fingertipp. Akilly liest mit, macht daraus klare Felder, und Ihr Team bestätigt und antwortet mit einem Fingertipp. <a href=\"#ablauf\">So funktioniert es<\/a><\/p>"}, {"kw": ["zahlung", "bezahl", "anzahlung", "stripe", "paypal", "überweisung", "ueberweisung", "ödeme", "odeme", "kapora", "payment", "deposit", "transfer"], "a": "<p>Zahlungen per Karte (Stripe), PayPal oder Überweisung gehen <b>direkt an Ihren Betrieb<\/b>. Akilly hält kein Geld. Anzahlungen sind optional und lassen sich abschalten; in der Kasse werden sie als Anzahlung verbucht.<\/p>"}, {"kw": ["kasse", "tse", "kasa", "till", "pos"], "a": "<p>Akilly verkauft keine eigene Kasse. Ziel ist die Anbindung Ihrer vorhandenen TSE-Kasse (heute als Prototyp in der Demo); Anzahlungen werden dort als Anzahlung erfasst.<\/p>"}, {"kw": ["website", "webseite", "homepage", "web sitesi", "internet sitesi", "site"], "a": "<p>Wir bauen Websites, die mit Ihren Abläufen verbunden sind: Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie Beispiel: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux<\/a><\/p>"}, {"kw": ["konfigurator", "konfigüratör", "konfiguartor", "configurator"], "a": "<p>Der 3D-Konfigurator läuft bei Terrasmarkt: Planen in 3D, automatische Prüfung, Zuschnittliste als PDF. <a href=\"#konfigurator\">Mehr<\/a><\/p>"}, {"kw": ["kontakt", "gespräch", "gespraech", "termin vereinbaren", "anrufen", "iletisim", "iletişim", "görüşme", "gorusme", "ara ", "contact", "call", "meeting"], "id": "contact"}, {"kw": ["entwicklung", "geplant", "bald", "geliştir", "gelistir", "planlan", "yakında", "yakinda", "development", "planned", "soon", "roadmap"], "id": "dev"}, {"kw": ["was kann", "funktionen", "neler yap", "ne yapabil", "özellik", "ozellik", "what can", "features"], "id": "today"}, {"kw": ["hallo", "hi ", "hey", "merhaba", "selam", "hello", "guten tag"], "id": "home"}]},U={"found": "{n} erkannt", "exA": "Großhandel: Dachbestellung", "exB": "Restaurant: Reservierung"};
+/* Theme */
+document.getElementById('theme').onclick=()=>{const r=document.documentElement,cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('akilly-theme',n)}catch(e){}};
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('akilly-lang',a.hreflang)}catch(e){}}));
+/* Eingang */
+const box=document.getElementById('items'),cnt=document.getElementById('cnt');let n=0,i=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function add(){const f=F[i++%F.length];n++;const el=document.createElement('div');el.className='it';el.innerHTML=`<span class="src">${f[0]}</span><span class="tag ${f[2]}">${f[3]}</span><span class="txt">${f[1]}</span><span class="res">${f[4].map(x=>`<span>${x}</span>`).join('')}</span>`;box.prepend(el);while(box.children.length>5)box.lastChild.remove();cnt.textContent=U.found.replace('{n}',n)}
+if(reduce){for(let k=0;k<4;k++)add()}else{add();add();let tm=setInterval(add,2800);document.addEventListener('visibilitychange',()=>{clearInterval(tm);if(!document.hidden)tm=setInterval(add,2800)})}
+/* Ablauf */
+function step(k){const s=S[k];document.getElementById('stage').innerHTML=`<h3>${s.t}</h3><p>${s.p}</p><div class="ex"><div class="bx"><b>${U.exA}</b>${s.a.join('')}</div><div class="bx"><b>${U.exB}</b>${s.b.join('')}</div></div>`;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s==k))}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>step(+b.dataset.s));step(0);
+document.querySelectorAll('[data-until]').forEach(e=>{if(new Date()>=new Date(e.dataset.until))e.remove()});
+/* JTL umschalten */
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{document.getElementById('jtl').dataset.jtl=b.dataset.j;document.querySelectorAll('[data-j]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+/* Beleg-Animation */
+(()=>{const r=document.getElementById('rcpt'),st=document.getElementById('rcptStep');let s=0;const show=k=>{r.dataset.s=k;st.textContent=(k+1)+'/4'};
+ if(reduce){show(2);return}const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!r._t){r._t=setInterval(()=>{s=(s+1)%4;show(s)},1800)}else if(!e.isIntersecting&&r._t){clearInterval(r._t);r._t=null}})});io.observe(r)})();
+/* Assistent: antwortet aus geprüften Angaben (K), ohne externes KI-Modell und ohne Datenübertragung */
+(()=>{const log=document.getElementById('log'),qr=document.getElementById('qr'),form=document.getElementById('chatForm'),inp=document.getElementById('chatIn');
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/ß/g,'ss');
+ const scroll=()=>{log.scrollTop=log.scrollHeight};
+ const bub=(html,me)=>{const d=document.createElement('div');d.className='b '+(me?'me':'bot');d.innerHTML=html;log.appendChild(d);scroll();return d};
+ function chips(list){qr.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.l;b.onclick=()=>ask(c.id,c.l);qr.appendChild(b)})}
+ const home=()=>chips(K.start);
+ function reply(html,next){const t=bub('<span class="typing" aria-label="…"><i></i><i></i><i></i></span>');setTimeout(()=>{t.innerHTML=html;scroll();chips(next||K.after)},reduce?0:450)}
+ const list=(h,c,a)=>a&&a.length?`<h4 class="${c}">${h}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+ function branch(b){return `<p><b>${b.l}</b></p>${list(K.lbl.today,'k1',b.today)}${list(K.lbl.adapt,'k2',b.adapt)}${list(K.lbl.dev,'k3',b.dev)}${b.note?`<p>${b.note}</p>`:''}`}
+ function ask(id,label){if(label)bub(esc(label),true);
+  if(id==='branches'){reply(K.a.branches,K.branches.map(b=>({id:'b:'+b.id,l:b.l})).concat([{id:'home',l:K.back}]));return}
+  if(id==='home'){reply(K.a.home,K.start);return}
+  if(id.startsWith('b:')){const b=K.branches.find(x=>x.id===id.slice(2));reply(branch(b),K.after);return}
+  reply(K.a[id]||K.a.fallback,K.after)}
+ function free(q){const t=' '+norm(q)+' ';let best=null,score=0;
+  const test=(kw)=>kw.reduce((s,k)=>s+(t.includes(norm(k))?k.length:0),0);
+  K.branches.forEach(b=>{const s=test(b.kw);if(s>score){score=s;best={b}}});
+  K.topics.forEach(o=>{const s=test(o.kw);if(s>score){score=s;best={o}}});
+  bub(esc(q),true);
+  if(!best){reply(K.a.fallback,K.after);return}
+  if(best.b)reply(branch(best.b),K.after);else if(best.o.id)ask(best.o.id);else reply(best.o.a,K.after)}
+ form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();if(!q)return;inp.value='';free(q)};
+ function start(){log.innerHTML='';bub(K.hello);home()}
+ document.getElementById('chatReset').onclick=start;start();
+ const fab=document.getElementById('fab'),sec=document.getElementById('assistent'),hero=document.querySelector('.hero');let pastHero=false,inChat=false;const upd=()=>{fab.hidden=!(pastHero&&!inChat)};
+ new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===hero)pastHero=!e.isIntersecting;else inChat=e.isIntersecting});upd()}).observe(hero);
+ new IntersectionObserver(es=>{es.forEach(e=>{inChat=e.isIntersecting});upd()},{threshold:.15}).observe(sec);
+ fab.addEventListener('click',()=>setTimeout(()=>inp.focus({preventScroll:true}),500));
+})();
 </script>
-</body>
-</html>
+</body></html>
