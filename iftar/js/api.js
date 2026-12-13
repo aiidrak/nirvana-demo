@@ -39,12 +39,12 @@ const clean = m => String(m || 'gen').replace(/^.*?:\s*/, '').trim() || 'gen';
 
 // ───── Deneme modu (veritabanı kurallarının aynısı, tarayıcıda) ─────
 const Mock = (() => {
-  const KEY = 'nvIftarMock1';
+  const KEY = 'nvIftarMock2';
   let D;
   const load = () => {
     try { D = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
     if (!D || !D.v) {
-      D = JSON.parse(JSON.stringify({ v: 1, ...SEED, guests: [], bookings: [], payments: [], audit: [], staff: [{ email: 'demo@nirvana.de', name: 'Demo', role: 'owner' }] }));
+      D = JSON.parse(JSON.stringify({ v: 1, ...SEED, guests: [], bookings: [], payments: [], audit: [], staff: [{ id: 'me', login: 'demo', name: 'Demo', role: 'owner' }] }));
       Object.assign(D.settings.dep, { card: true, paypal: true, iban: true, holder: 'Nirvana Gastro GmbH (Demo)', iban_no: 'DE00 0000 0000 0000 0000 00' });
       Object.assign(D.settings.restaurant, { phone: '0201 0000000' });
       demoData();
@@ -182,12 +182,15 @@ const Mock = (() => {
       if ('party' in p) b.party = +p.party;
       save();
     },
-    staff_settings() { return { data: S(), menus: D.menus, iftar: D.iftar, zones: D.zones, staff: role() === 'owner' ? D.staff : null } },
+    staff_settings() { return { data: S(), menus: D.menus, iftar: D.iftar, zones: D.zones, me: 'me', staff: role() === 'owner' ? D.staff : null } },
     staff_save_settings({ p }) { for (const k in p) S()[k] = p[k]; save() },
     staff_save_menu({ p }) { if (p.id) { const i = D.menus.findIndex(m => m.id === p.id); if (p.delete) { D.menus.splice(i, 1); save(); return p.id } Object.assign(D.menus[i], p); save(); return p.id } const m = { id: uid(), descr: {}, active: true, kids: false, sort: 99, ...p }; D.menus.push(m); save(); return m.id },
     staff_save_iftar({ p }) { Object.assign(D.iftar, p); save() },
     staff_zone({ p_code, p_open }) { D.zones.find(z => z.code === p_code).open = p_open; save() },
     staff_block({ p_guest, p_level, p_reason, p_note }) { const g = D.guests.find(x => x.id === p_guest); g.blocked = p_level; g.block_reason = p_reason; g.block_note = p_note; save() },
+    staff_create({ p_user, p_pass, p_name, p_role }) { const u = String(p_user || '').toLowerCase(); if (!/^[a-z0-9._-]{3,30}$/.test(u)) err('username'); if (String(p_pass || '').length < 6) err('password'); if (D.staff.some(x => x.login === u)) err('exists'); D.staff.push({ id: uid(), login: u, name: p_name, role: p_role }); save() },
+    staff_set_pass() {},
+    staff_update({ p_id, p_role }) { const i = D.staff.findIndex(x => x.id === p_id); if (i <= 0) err('self'); if (!p_role) D.staff.splice(i, 1); else D.staff[i].role = p_role; save() },
     staff_set_role({ p_email, p_role, p_name }) { const s = D.staff.find(x => x.email === p_email); if (!p_role) { D.staff = D.staff.filter(x => x !== s || x === D.staff[0]); } else if (s) Object.assign(s, { role: p_role, name: p_name }); else D.staff.push({ email: p_email, role: p_role, name: p_name }); save() },
     // Deneme ödemesi (gerçekte Stripe/PayPal webhooks yapar)
     _demo_pay({ p_ref, p_method }) { return markPaid(p_ref, p_method, 'demo', 'demo-' + p_ref, 0) },

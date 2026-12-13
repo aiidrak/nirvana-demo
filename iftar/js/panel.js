@@ -9,16 +9,17 @@ const run = (b, f) => busyBtn(b, async () => { try { await f() } catch (e) { toa
 // ───── Giriş ─────
 function loginView(msg) {
   app().innerHTML = `<div class="wrap" style="max-width:420px"><div class="hd" style="padding-top:40px"><div class="logo">N</div><div class="sp"><h1>Nirvana · Iftar</h1><div class="sub">${esc(T('login'))}</div></div>${langSw()}</div>
-   <div class="card"><div class="fld"><label for="le">${esc(T('email'))}</label><input id="le" class="inp" type="email" autocomplete="username"></div>
+   <div class="card"><div class="fld"><label for="le">${esc(T('loginUser'))}</label><input id="le" class="inp" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
    <div class="fld"><label for="lp">${esc(T('pass'))}</label><input id="lp" class="inp" type="password" autocomplete="current-password"></div>
    ${msg ? `<p class="sm" style="color:var(--bad);margin-bottom:10px">${esc(msg)}</p>` : ''}<button class="btn w" id="lb">${esc(T('login'))}</button></div></div>`;
   $('#lb').onclick = e => busyBtn(e.currentTarget, async () => {
-    const { error } = await API.client().auth.signInWithPassword({ email: $('#le').value.trim(), password: $('#lp').value });
-    if (error) return loginView(error.message);
+    const { error } = await API.client().auth.signInWithPassword({ email: loginEmail($('#le').value), password: $('#lp').value });
+    if (error) return loginView(T('loginBad'));
     start();
   });
   $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click() };
 }
+const loginEmail = v => { v = v.trim().toLowerCase(); return v.includes('@') ? v : v + '@personel.invalid' };
 const langSw = () => `<div class="langs">${LANGS.map(l => `<button data-lang="${l}" class="${l === L ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>`;
 
 // ───── Kabuk ─────
@@ -210,8 +211,13 @@ async function setView() {
    <div class="sec">${esc(T('setZones'))}</div><div class="card">${s.zones.map(z => tg('z_' + z.code, z.open, pick(z.name))).join('')}</div>
    <div class="sec">${esc(T('setTimes'))}</div><p class="sm mut" style="margin-bottom:8px">${esc(T('setTimesS'))}</p><div class="times">${Object.keys(s.iftar).sort().map(n => `<label><span>${esc(fDay(n))}</span><input type="time" class="inp" data-it="${n}" value="${esc(s.iftar[n])}"></label>`).join('')}</div>
    <button class="btn sm g" id="sTimes" style="margin-top:8px">${esc(T('save'))}</button>
-   ${s.staff ? `<div class="sec">${esc(T('setStaff'))}</div><div class="card">${s.staff.map(x => `<div class="tg"><span class="tx">${esc(x.name || x.email)}<small>${esc(x.email)}</small></span><span class="pill p-none">${esc(T('role_' + x.role))}</span></div>`).join('')}
-    <div class="row wrapr" style="margin-top:10px"><input id="stE" class="inp" type="email" placeholder="${esc(T('email'))}" style="flex:2"><input id="stN" class="inp" placeholder="${esc(T('name'))}" style="flex:1"><select id="stR" class="inp" style="flex:1">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}">${esc(T('role_' + r))}</option>`).join('')}</select><button class="btn sm" id="stGo">${esc(T('addStaff'))}</button></div></div>` : ''}
+   ${s.staff ? `<div class="sec">${esc(T('setStaff'))}</div><div class="card" id="stL">${s.staff.map(x => `<div class="tg"><span class="tx">${esc(x.name)}<small>👤 ${esc(x.login)}</small></span>
+     ${x.id === s.me ? `<span class="pill p-none">${esc(T('role_' + x.role))}</span>` : `<select class="inp" style="width:auto;padding:6px" data-srole="${x.id}">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}" ${r === x.role ? 'selected' : ''}>${esc(T('role_' + r))}</option>`).join('')}</select><button class="btn sm g" data-spass="${x.id}" data-sl="${esc(x.login)}" aria-label="${esc(T('resetPass'))}">🔑</button><button class="btn sm d" data-sdel="${x.id}" aria-label="${esc(T('remove'))}">✕</button>`}</div>`).join('')}
+    <div class="sec" style="margin-top:14px">${esc(T('addStaff'))}</div>
+    <div class="fld"><label for="stU">${esc(T('user'))}</label><input id="stU" class="inp" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ahmet"><span class="h">${esc(T('userH'))}</span></div>
+    <div class="row"><div class="fld sp"><label for="stN">${esc(T('name'))}</label><input id="stN" class="inp"></div><div class="fld"><label for="stR">${esc(T('role'))}</label><select id="stR" class="inp">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}">${esc(T('role_' + r))}</option>`).join('')}</select></div></div>
+    <div class="fld"><label for="stP">${esc(T('pass'))}</label><div class="row"><input id="stP" class="inp" type="text" autocomplete="new-password" value="${genPass()}"><button class="btn sm g" id="stGen" aria-label="↻">↻</button></div><span class="h">${esc(T('passMin'))}</span></div>
+    <button class="btn w" id="stGo">${esc(T('addStaffB'))}</button></div>` : ''}
    <p style="margin-top:24px"><button class="btn sm o" data-logout>${esc(T('logout'))}</button> ${langSw()}</p>`);
   $('#sSave').onclick = e => run(e.currentTarget, async () => {
     const v = id => $('#' + id).value.trim(), c = id => $('#' + id).checked;
@@ -222,7 +228,26 @@ async function setView() {
   });
   $$('[id^=z_]').forEach(x => x.onchange = () => API.rpc('staff_zone', { p_code: x.id.slice(2), p_open: x.checked }).then(() => toast(T('saved'))).catch(e => toast(errText(e))));
   $('#sTimes').onclick = e => run(e.currentTarget, async () => { const p = {}; $$('[data-it]').forEach(i => p[i.dataset.it] = i.value); await API.rpc('staff_save_iftar', { p }); toast(T('saved')) });
-  if ($('#stGo')) $('#stGo').onclick = e => run(e.currentTarget, async () => { await API.rpc('staff_set_role', { p_email: $('#stE').value.trim(), p_role: $('#stR').value, p_name: $('#stN').value.trim() }); toast(T('saved')); setView() });
+  if ($('#stGo')) {
+    $('#stGen').onclick = () => $('#stP').value = genPass();
+    $('#stGo').onclick = e => run(e.currentTarget, async () => {
+      const u = $('#stU').value.trim().toLowerCase(), pw = $('#stP').value.trim(), n = $('#stN').value.trim() || u;
+      await API.rpc('staff_create', { p_user: u, p_pass: pw, p_name: n, p_role: $('#stR').value });
+      await setView(); loginCard(n, u, pw);
+    });
+    $$('[data-srole]').forEach(x => x.onchange = () => API.rpc('staff_update', { p_id: x.dataset.srole, p_role: x.value }).then(() => toast(T('saved'))).catch(er => toast(errText(er))));
+    $$('[data-spass]').forEach(x => x.onclick = () => run(x, async () => { const pw = genPass(); if (!confirm(T('resetPass') + '?')) return; await API.rpc('staff_set_pass', { p_id: x.dataset.spass, p_pass: pw }); loginCard('', x.dataset.sl, pw) }));
+    $$('[data-sdel]').forEach(x => x.onclick = () => run(x, async () => { if (!confirm(T('remove') + '?')) return; await API.rpc('staff_update', { p_id: x.dataset.sdel, p_role: null }); toast(T('saved')); setView() }));
+  }
+}
+// Kolay okunur şifre: 3 harf + 4 rakam (ör. kar-4821)
+function genPass() { const a = 'abcdefghjkmnpqrstuvwxyz', r = n => crypto.getRandomValues(new Uint32Array(1))[0] % n; return a[r(23)] + a[r(23)] + a[r(23)] + '-' + String(1000 + r(9000)) }
+function loginCard(n, u, pw) {
+  const url = SITE + 'panel/', txt = T('loginMsg', { n: n || u, url, u, p: pw });
+  sheet(`<div class="done"><div class="big">🔑</div><h2>${esc(T('staffCreated'))}</h2></div>
+   <div class="iban"><span>${esc(T('user'))}</span><b>${esc(u)}</b><button data-copy="${esc(u)}">⧉</button><span>${esc(T('pass'))}</span><b>${esc(pw)}</b><button data-copy="${esc(pw)}">⧉</button><span>Link</span><b>${esc(url)}</b><button data-copy="${esc(url)}">⧉</button></div>
+   <p class="sm mut" style="margin:10px 0">${esc(T('shareLoginS'))}</p>
+   <a class="btn w ok" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 ${esc(T('shareLogin'))}</a>`);
 }
 const menuRow = m => `<div class="menu" data-mid="${m.id}"><div class="tx"><b>${esc(pick(m.name))}</b><small>${esc(pick(m.descr))}</small></div><span class="pr">${eur(m.price_cents)}</span>${m.active ? '' : '<span class="pill p-none">off</span>'}<button class="btn sm g" data-medit="${m.id}">✎</button></div>`;
 function menuSheet(id) {
