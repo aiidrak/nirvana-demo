@@ -78,7 +78,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gstep{display:flex;gap:8px;align-items:center}.gstep b{min-width:22px;text-align:center}
 .gbr{background:linear-gradient(140deg,#fff6e0,#f3e2bf);color:#3b2a10;border:0}.gbr h3{font-size:24px}
 .gseg{display:flex;background:var(--gbg);border-radius:14px;padding:4px;margin:10px 0}.gseg button{flex:1;border:0;background:none;border-radius:10px;min-height:42px;font-weight:600;cursor:pointer;color:var(--gsoft)}.gseg button[aria-pressed=true]{background:var(--gcard);color:var(--gink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.golist{display:grid;gap:6px;margin-top:10px;max-height:none}.goi{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--gline);font-size:14px}.goi small{display:block;color:var(--gsoft)}
+.golist{display:grid;gap:6px;margin-top:10px;max-height:none}.goi{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--gline);font-size:14px}
+.goi .oadd{min-width:44px;min-height:44px;font-size:22px;line-height:1;padding:0;border-radius:999px}
+.ocbar{width:100%;border:0;font:inherit;cursor:pointer;position:sticky;bottom:76px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 0;min-height:52px;padding:0 18px;border-radius:999px;background:var(--gink,#1d1b18);color:var(--gbg,#fff);font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}.goi small{display:block;color:var(--gsoft)}
 .gimgS{width:54px;height:41px;border-radius:8px;display:block;object-fit:cover}
 .gcmp{background:#fbf0dc;color:#4a3410;border-radius:14px;padding:12px;font-size:14px;margin-top:10px;font-weight:600}.gok{margin:4px 0;font-weight:600}
 .gcat{font-size:17px;margin:18px 2px 8px}.gmenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -2636,7 +2638,7 @@ const gDayL=d=>dayDate(d).toLocaleDateString(gloc(),{weekday:'long',day:'numeric
 const gTb=u=>{const c=typeof tCommOf==='function'&&tCommOf(u);return c?c.n:u.map(id=>g('tb',{n:(TBy(id)&&TBy(id).lab)||id})).join(' + ')};
 const zName=z=>ZN[z][gl];
 const MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('Musterstraße 1, 45127 Essen');
-Object.assign(S,{gp:'book',mine:[],gCons:null,qr:null,ocart:{},omode:'del',ocat:'all',mcat:'all',mf:{},mq:'',gchat:[],cctx:{},br:{a:2,c:0,b:0,d:0,s:null},iso:{z:'all',r:0,flat:0},rvSent:null,wlMine:null,ownOrd:0,ownSum:0});
+Object.assign(S,{gp:'book',mine:[],gCons:null,qr:null,ocart:{},omode:'del',ocat:'top',mcat:'all',mf:{},mq:'',gchat:[],cctx:{},br:{a:2,c:0,b:0,d:0,s:null},iso:{z:'all',r:0,flat:0},rvSent:null,wlMine:null,ownOrd:0,ownSum:0});
 let feedN=0;
 function pushFeed(kind,txt,o={}){feedN++;S.feed.unshift({id:'f'+feedN,t:fm(NOW+feedN),kind,txt,...o});S.seen.own++;S.seen.wait++;
  const el=$('gLive');if(el){el.textContent='✓ '+g('live');el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
@@ -2811,13 +2813,14 @@ function dishSheetG(k){const d=ITEM(k),c=CATS.find(x=>x[0]===d.cat);
 const closeBtnG=()=>`<div class="btns"><button class="btn" data-x="close" type="button">${esc({tr:'Kapat',de:'Schließen',en:'Close'}[gl])}</button></div>`;
 function pgOrder(){const C=S.ocart,lines=Object.entries(C).filter(([,q])=>q>0),sum=lines.reduce((a,[k,q])=>a+q*ITEM(k).p,0),fee=S.omode==='del'?2.5:0;
  if(S.oDone)return (S.myOrd.find(x=>x.id===S.oDone.id)?trkHtml(S.myOrd.find(x=>x.id===S.oDone.id)):'')+`<div class="gconf"><h3>${esc(g('oOk'))}</h3><p>${esc(g('oSum',{x:geur(S.oDone.sum)}))} · ${esc(S.oDone.mode==='del'?g('oDel'):g('oPick'))}</p></div><div class="gcmp">${esc(g('oCmp',{x:geur(S.oDone.food*.3)}))}</div><p class="gnote">${esc(g('oPay'))}</p><div class="gacts"><button class="gb" data-onew="1">${esc(g('newRes').split(' ')[0])} · ${esc(g('nav').order)}</button></div>`;
- const oq=(S.oq||'').trim().toLowerCase(),all=[...D,...DR].filter(d=>!['kahv','kahvK'].includes(d.k)&&(oq?dn(d,gl).toLowerCase().includes(oq):(S.ocat==='all'||d.cat===S.ocat)));
+ const oq=(S.oq||'').trim().toLowerCase(),all=[...D,...DR].filter(d=>!['kahv','kahvK'].includes(d.k)&&(oq?dn(d,gl).toLowerCase().includes(oq):(S.ocat==='all'||d.cat===S.ocat))),list=!oq&&S.ocat==='top'?[...D,...DR].filter(d=>!['kahv','kahvK'].includes(d.k)).sort((a,b)=>b.q-a.q).slice(0,8):all,nIt=lines.reduce((a,[,q])=>a+q,0);
  return `<section class="gcard"><h3>${esc(g('oT'))}</h3><p class="gnote">${esc(g('oS'))} ${esc(g('oNote'))}</p>
  <div class="gseg"><button data-om="del" aria-pressed="${S.omode==='del'}">${esc(g('oDel'))}</button><button data-om="pick" aria-pressed="${S.omode==='pick'}">${esc(g('oPick'))}</button></div>
  <p class="oinfo">${esc(S.omode==='del'?V2('oInfoD'):V2('oInfoP'))}</p>${reorderHtml()}
  <input class="osrch" id="oQ" type="search" placeholder="${esc(V2('oSearch'))}" aria-label="${esc(V2('oSearch'))}" value="${esc(S.oq||'')}">
- <div class="gchips sc">${[['all',g('mAll')]].concat(CATS.filter(c=>c[0]!=='kah').map(c=>[c[0],c[gl==='tr'?1:gl==='de'?2:3]])).map(([k,l])=>`<button class="gch" data-oc="${k}" aria-pressed="${S.ocat===k}">${esc(l)}</button>`).join('')}</div>
- <div class="golist">${all.map(d=>`<div class="goi">${dishImg(d,'gimgS')}<span><b>${esc(dn(d,gl))}</b><small>${geur(d.p)}</small></span><span class="gstep"><button class="gb sm o" data-oq="${d.k}" data-v="-1" aria-label="−">−</button><b>${C[d.k]||0}</b><button class="gb sm o" data-oq="${d.k}" data-v="1" aria-label="+">+</button></span></div>`).join('')}</div></section>
+ <div class="gchips sc">${[['top',{tr:'Popüler',de:'Beliebt',en:'Popular'}[gl]]].concat(CATS.filter(c=>c[0]!=='kah').map(c=>[c[0],c[gl==='tr'?1:gl==='de'?2:3]])).map(([k,l])=>`<button class="gch" data-oc="${k}" aria-pressed="${S.ocat===k}">${esc(l)}</button>`).join('')}</div>
+ <div class="golist">${list.length?list.map(d=>`<div class="goi${C[d.k]?' on':''}">${dishImg(d,'gimgS')}<span><b>${esc(dn(d,gl))}</b><small>${geur(d.p)}</small></span>${C[d.k]?`<span class="gstep"><button class="gb sm o" data-oq="${d.k}" data-v="-1" aria-label="−">−</button><b>${C[d.k]}</b><button class="gb sm" data-oq="${d.k}" data-v="1" aria-label="+">+</button></span>`:`<button class="gb sm oadd" data-oq="${d.k}" data-v="1" aria-label="${esc(dn(d,gl))} +">+</button>`}</div>`).join(''):`<p class="gnote">${esc({tr:'Sonuç yok.',de:'Nichts gefunden.',en:'Nothing found.'}[gl])}</p>`}</div>
+ ${nIt?`<button type="button" class="ocbar" data-ocgo="1"><span>${esc(g('oCart'))} · ${nIt}</span><b>${geur(sum)}</b></button>`:''}</section>
  <form class="gcard gf" id="goF" novalidate><h3 class="gh3">${esc(g('oCart'))}</h3>${lines.length?lines.map(([k,q])=>`<div class="grow"><span>${q} × ${esc(dn(ITEM(k),gl))}</span><b>${geur(q*ITEM(k).p)}</b></div>`).join('')+(fee?`<div class="grow"><span>${esc(g('oDel'))}</span><b>${geur(fee)}</b></div>`:'')+`<div class="grow"><b>${esc(g('oSum',{x:geur(sum+fee)}))}</b><span></span></div>`:`<p class="gnote">${esc(g('oEmpty'))}</p>`}
  ${S.omode==='del'?`<label for="oA">${esc(g('oAddr'))}</label><input id="oA" type="text" autocomplete="street-address" value="${esc(S.oAddr||'')}">`:''}
  <label for="oT">${esc(g('oTime'))}</label><select id="oT">${[g('oAsap'),'13:30','14:00','18:30','19:00','19:30'].map(x=>`<option>${esc(x)}</option>`).join('')}</select>
@@ -2949,6 +2952,7 @@ function gClick(el,e){
  const f3s=el.closest('[data-f3show]');if(f3s){const w=$('gdimg');if(w){w.outerHTML=`<div class="f3" id="f3"><span class="h3d">${esc(g('f3h'))}</span></div>`;f3s.remove();if(!f3Show(ITEM(f3s.dataset.f3show),$('f3')))$('f3').outerHTML=dishImg(ITEM(f3s.dataset.f3show),'gimgL')}return true}
  const gdish=el.closest('[data-gdish]');if(gdish){dishSheetG(gdish.dataset.gdish);return true}
  const om=el.closest('[data-om]');if(om){S.omode=om.dataset.om;gPage();return true}
+ if(el.closest('[data-ocgo]')){const f=$('goF');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return true}
  const oc=el.closest('[data-oc]');if(oc){S.ocat=oc.dataset.oc;gPage();return true}
  const oq=el.closest('[data-oq]');if(oq){const k=oq.dataset.oq;S.ocart[k]=Math.max(0,(S.ocart[k]||0)+ +oq.dataset.v);const y=$('screen').scrollTop,wy=window.scrollY;if($('oA'))S.oAddr=$('oA').value;gPage();$('screen').scrollTop=y;window.scrollTo(0,wy);return true}
  if(el.closest('[data-onew]')){S.oDone=null;S.ocart={};gPage();return true}
