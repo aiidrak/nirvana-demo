@@ -1,17 +1,18 @@
 // Müşteri sayfası: iftar rezervasyonu ve kişisel sayfa
 const G = { info: null, tok: null, pin: null, page: null, W: null };
 const app = () => $('#app');
-const TOKKEY = 'nvIftarTok';
+const TOKKEY = 'akTok:' + SLUG;
 const saveTok = t => { try { t ? localStorage.setItem(TOKKEY, t) : localStorage.removeItem(TOKKEY) } catch (e) {} };
-const readTok = () => { try { return localStorage.getItem(TOKKEY) } catch (e) { return null } };
-const myUrl = t => location.origin + location.pathname + '#t=' + t;
+// Eski /iftar/ sürümü bağlantıyı 'nvIftarTok' altında saklıyordu: Nirvana misafirleri kaybetmesin
+const readTok = () => { try { return localStorage.getItem(TOKKEY) || (SLUG === 'nirvana' ? localStorage.getItem('nvIftarTok') : null) } catch (e) { return null } };
+const myUrl = t => BASE + '#t=' + t;
 const hashTok = () => (location.hash.match(/[#&]t=([A-Za-z0-9]+)/) || [])[1] || null;
 
 function header() {
   const r = G.info.restaurant || {};
   const tel = r.phone ? `<a href="tel:${esc(r.phone.replace(/\s/g, ''))}">📞 ${esc(T('call'))}</a>` : '';
   return `${LIVE ? '' : `<div class="demo">${esc(T('demo'))}</div>`}
-  <div class="wrap" style="padding-bottom:0"><div class="hd"><div class="logo">N</div><div class="sp"><h1>${esc(r.name || 'Nirvana')}</h1><div class="sub">${esc(r.addr || '')}</div></div>
+  <div class="wrap" style="padding-bottom:0"><div class="hd"><div class="logo">${esc((r.name || 'A').trim()[0].toUpperCase())}</div><div class="sp"><h1>${esc(r.name || '')}</h1><div class="sub">${esc(r.addr || '')}</div></div>
   <div class="langs">${LANGS.map(l => `<button data-lang="${l}" class="${l === L ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div></div>
   <div class="qa">${tel}<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.addr || '')}" target="_blank" rel="noopener">🧭 ${esc(T('route'))}</a>${G.tok && !G.page ? `<a href="#t=${esc(G.tok)}">🌙 ${esc(T('mine'))}</a>` : ''}</div></div>`;
 }
@@ -105,14 +106,14 @@ async function doBook() {
   if (String(W.phone).replace(/\D/g, '').length < 7) return toast(T('e_phone')), $('#fp').focus();
   if (!W.consent) return toast(T('consent', { dp: T('dp') }));
   try {
-    const r = await API.rpc('guest_book', { p_phone: W.phone, p_name: W.name.trim(), p_party: W.party, p_nights: selNights(), p_menu: menuQty() ? W.menu : null, p_lang: L, p_token: G.tok, p_note: W.note || null });
+    const r = await API.rpc('guest_book', { p_slug: SLUG, p_phone: W.phone, p_name: W.name.trim(), p_party: W.party, p_nights: selNights(), p_menu: menuQty() ? W.menu : null, p_lang: L, p_token: G.tok, p_note: W.note || null });
     if (r.own && r.token) {
       if (W.hit != null && r.new) await API.rpc('guest_update', { p_token: r.token, p: { hit: W.hit }, p_pin: G.pin }).catch(() => {});
       G.tok = r.token; saveTok(r.token); G.W = null; G.fresh = r.new;
       history.replaceState(null, '', '#t=' + r.token); return loadPage();
     }
     G.W = null; G.done = r; renderDone();
-  } catch (e) { toast(errText(e), 4000); if (String(e.code).startsWith('full')) { G.info = await API.rpc('public_info'); renderWizard() } }
+  } catch (e) { toast(errText(e), 4000); if (String(e.code).startsWith('full')) { G.info = await API.rpc('public_info', { p_slug: SLUG }); renderWizard() } }
 }
 async function renderDone() {
   const r = G.done; const pi = r.pay ? await API.rpc('pay_info', { p_ref: r.ref }) : null;
@@ -150,6 +151,7 @@ async function loadPage(pin) {
   app().innerHTML = header() + `<div class="wrap"><p class="mut" style="padding:40px 0;text-align:center">${esc(T('loading'))}</p></div>`;
   try {
     const p = await API.rpc('guest_page', { p_token: G.tok, p_pin: pin ?? G.pin });
+    if (p.slug && p.slug !== SLUG) { location.replace('/' + p.slug + '/' + location.hash); return }
     if (p.locked) return renderPin(p.wrong);
     if (pin) G.pin = pin;
     G.page = p;
@@ -199,7 +201,7 @@ function renderPage() {
 // ───────── Masa seçimi ─────────
 async function tablePicker(id) {
   const b = G.page.bookings.find(x => x.id === id);
-  const lay = await API.rpc('night_tables', { p_night: b.night });
+  const lay = await API.rpc('night_tables', { p_slug: SLUG, p_night: b.night });
   const mine = new Set((b.tables || []).map(t => t.id));
   const taken = new Set(lay.taken.filter(x => !mine.has(x)));
   const T0 = lay.tables.filter(t => t.open);
@@ -290,7 +292,7 @@ document.addEventListener('click', e => {
   const cx = t.closest('[data-cxl]'); if (cx) { const b = G.page.bookings.find(x => x.id === cx.dataset.cxl); if (!confirm(T('cxlQ', { d: fDayL(b.night) }))) return; return busyBtn(cx, async () => { try { await API.rpc('guest_cancel', { p_token: G.tok, p_id: b.id, p_pin: G.pin }); toast(T('cxlDone')); loadPage() } catch (er) { toast(errText(er), 4000) } }) }
   const tb = t.closest('[data-tab]'); if (tb) return busyBtn(tb, () => tablePicker(tb.dataset.tab));
   if (t.closest('[data-set]')) return settingsSheet();
-  const ic = t.closest('[data-ics]'); if (ic) { const b = G.page.bookings.find(x => x.id === ic.dataset.ics), r = G.info.restaurant || {}; return icsFile(b.night, b.iftar, 'Iftar · ' + (r.name || 'Nirvana') + ' · ' + b.party + ' ' + T('ppl'), (r.addr || '') + '\n' + myUrl(G.tok), myUrl(G.tok)) }
+  const ic = t.closest('[data-ics]'); if (ic) { const b = G.page.bookings.find(x => x.id === ic.dataset.ics), r = G.info.restaurant || {}; return icsFile(b.night, b.iftar, 'Iftar · ' + (r.name || '') + ' · ' + b.party + ' ' + T('ppl'), (r.addr || '') + '\n' + myUrl(G.tok), myUrl(G.tok)) }
   if (t.closest('[data-more]')) { newWizard({ name: G.page.guest.name, phone: G.page.guest.phone || '', lockPhone: true, consent: true, hit: G.page.guest.hit }); G.fresh = false; return renderWizard() }
   if (G.W) wizardClick(e);
 });
@@ -305,7 +307,7 @@ async function go() {
 }
 (async function init() {
   setLang(L);
-  try { G.info = await API.rpc('public_info') } catch (e) { app().innerHTML = `<div class="wrap"><p style="padding:40px 0">${esc(errText(e))}</p></div>`; return }
+  try { G.info = await API.rpc('public_info', { p_slug: SLUG }); document.title = (G.info.restaurant.name || '') + ' · Iftar' } catch (e) { app().innerHTML = `<div class="wrap"><p style="padding:40px 0">${esc(errText(e))}</p></div>`; return }
   G.info.guest_table = G.info.guest_table ?? true;
   const qs = new URLSearchParams(location.search);
   G.tok = hashTok() || readTok();

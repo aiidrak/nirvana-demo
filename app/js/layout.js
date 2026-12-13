@@ -12,7 +12,7 @@ const near = (a, b) => a.zone === b.zone && gap(a, b) <= 18;
 const hasPair = (a, b) => LY.c.some(c => c.length === 2 && c.includes(a) && c.includes(b));
 
 async function openLayout() {
-  const lay = await API.rpc('night_tables', { p_night: P.night });
+  const lay = await API.rpc('night_tables', { p_slug: SLUG, p_night: P.night });
   LY.t = lay.tables.map(t => ({ id: t.id, label: t.label, seats: t.seats, zone: t.zone, x: t.x, y: t.y, w: t.w, h: t.h }));
   LY.z = JSON.parse(JSON.stringify(lay.zones)); LY.c = JSON.parse(JSON.stringify(lay.combos || [])); LY.sel = null; LY.dirty = false;
   LY.zone = (LY.z[0] || {}).code;

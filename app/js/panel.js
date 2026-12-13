@@ -1,14 +1,15 @@
 // Personel paneli: bu gece, takvim, telefon rezervasyonu, ayarlar
 const P = { me: null, ov: null, night: null, data: null, view: 'list', tab: 'night', set: null, N: null };
 const app = () => $('#app');
-const SITE = location.origin + location.pathname.replace(/panel\/?(index\.html)?$/, '');
-const guestLink = t => SITE + '#t=' + t;
+const SITE = BASE;
+const RN = () => (P.info && P.info.restaurant && P.info.restaurant.name) || '';
+const guestLink = t => BASE + '#t=' + t;
 const isLead = () => P.me && ['owner', 'lead'].includes(P.me.role);
 const run = (b, f) => busyBtn(b, async () => { try { await f() } catch (e) { toast(errText(e), 3500) } });
 
 // ───── Giriş ─────
 function loginView(msg) {
-  app().innerHTML = `<div class="wrap" style="max-width:420px"><div class="hd" style="padding-top:40px"><div class="logo">N</div><div class="sp"><h1>Nirvana · Iftar</h1><div class="sub">${esc(T('login'))}</div></div>${langSw()}</div>
+  app().innerHTML = `<div class="wrap" style="max-width:420px"><div class="hd" style="padding-top:40px"><div class="logo">${esc((RN() || 'A')[0].toUpperCase())}</div><div class="sp"><h1>${esc(RN() || 'Akilly')}</h1><div class="sub">${esc(T('login'))}</div></div>${langSw()}</div>
    <div class="card"><div class="fld"><label for="le">${esc(T('loginUser'))}</label><input id="le" class="inp" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
    <div class="fld"><label for="lp">${esc(T('pass'))}</label><input id="lp" class="inp" type="password" autocomplete="current-password"></div>
    ${msg ? `<p class="sm" style="color:var(--bad);margin-bottom:10px">${esc(msg)}</p>` : ''}<button class="btn w" id="lb">${esc(T('login'))}</button>
@@ -24,14 +25,16 @@ function loginView(msg) {
   });
   $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click() };
 }
-const loginEmail = v => { v = v.trim(); return v.includes('@') ? v.toLowerCase() : slug(v) + '@personel.invalid' };
+const loginEmail = v => { v = v.trim(); return v.includes('@') ? v.toLowerCase() : slug(v) + '@' + SLUG + '.personel.invalid' };
 const langSw = () => `<div class="langs">${LANGS.map(l => `<button data-lang="${l}" class="${l === L ? 'on' : ''}">${l.toUpperCase()}</button>`).join('')}</div>`;
 
 // ───── Kabuk ─────
 function shell(body) {
   const tabs = [['night', '🌙', T('tonight')], ['cal', '📅', T('cal')], ['new', '＋', T('newB')]];
   if (isLead()) tabs.push(['set', '⚙️', T('setT')]);
-  app().innerHTML = `${LIVE ? '' : `<div class="demo">${esc(T('demo'))}</div>`}<div class="wrap pw">${body}</div>
+  const st = P.me && P.me.state, ce = P.me && P.me.contract_end;
+  const warn = st === 'readonly' ? T('roT') : st === 'grace' ? T('grT', { d: Math.max(0, 14 - Math.floor((Date.now() - pd(ce)) / 864e5)) }) : '';
+  app().innerHTML = `${LIVE ? '' : `<div class="demo">${esc(T('demo'))}</div>`}${warn ? `<div class="demo" style="background:var(--badBg);color:var(--bad)">${esc(warn)}</div>` : ''}${P.me && P.me.admin ? `<div class="demo" style="background:var(--card2);color:var(--mut)">Admin · ${esc(RN())} · <a href="/admin/" data-adminback>${esc(T('adminBack'))}</a></div>` : ''}<div class="wrap pw">${body}</div>
    <nav class="tabs">${tabs.map(([k, i, t]) => `<button data-tabk="${k}" class="${P.tab === k ? 'on' : ''}"><span>${i}</span>${esc(t)}</button>`).join('')}</nav>`;
 }
 function nightNav() {
@@ -148,7 +151,7 @@ function moreSheet(id) {
 function waText(g, nights, party, amount, due, token) {
   const l = LANGS.includes(g.lang) ? g.lang : 'de', o = L; L = l;
   const ns = nights.map(n => fDay(n)).join(', ');
-  const s = T('waMsg', { n: (g.name || '').split(' ')[0], nights: ns, p: party, dep: amount ? T('waDep', { a: eur(amount), d: fDT(due) }) : '', link: guestLink(token) });
+  const s = T('waMsg', { r: RN(), n: (g.name || '').split(' ')[0], nights: ns, p: party, dep: amount ? T('waDep', { a: eur(amount), d: fDT(due) }) : '', link: guestLink(token) });
   L = o; return s;
 }
 function openWa(phone, text) { location.href = `https://wa.me/${waPhone(phone)}?text=${encodeURIComponent(text)}` }
@@ -163,7 +166,7 @@ function remindSheet() {
   const d = P.data, today = P.night === todayIso();
   const L0 = bkAct(d).filter(b => b.status === 'active').sort((a, b) => !!a.reminded_at - !!b.reminded_at);
   const txt = b => { const l = LANGS.includes(b.guest.lang) ? b.guest.lang : 'de', n = (b.guest.name || '').split(' ')[0];
-    return TL(l, today ? 'remindMsg' : 'remindMsg2', { n, t: d.iftar || '', p: b.party, d: (() => { const o = L; L = l; const s = fDayL(b.night); L = o; return s })(), link: guestLink(b.guest.token) }) };
+    return TL(l, today ? 'remindMsg' : 'remindMsg2', { r: RN(), n, t: d.iftar || '', p: b.party, d: (() => { const o = L; L = l; const s = fDayL(b.night); L = o; return s })(), link: guestLink(b.guest.token) }) };
   const sh = sheet(`<h2>🔔 ${esc(T('remindT', { d: fDayL(P.night) }))}</h2><p class="sm mut" style="margin-bottom:12px">${esc(T('remindS'))}</p>
    ${L0.map(b => `<div class="tg"><span class="tx">${esc(b.guest.name)} · ${b.party}<small>${esc(b.guest.phone || '')}${b.reminded_at ? ' · ✓ ' + esc(T('reminded')) : ''}</small></span>
     <a class="btn sm ${b.reminded_at ? 'g' : 'ok'}" data-rm="${b.id}" href="https://wa.me/${waPhone(b.guest.phone)}?text=${encodeURIComponent(txt(b))}" target="_blank" rel="noopener">💬</a></div>`).join('')}`);
@@ -218,6 +221,7 @@ async function setView() {
   const tg = (id, on, t, sub) => `<label class="tg"><span class="tx">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><input type="checkbox" class="sw" id="${id}" ${on ? 'checked' : ''}></label>`;
   const inp = (id, v, t, type = 'text') => `<div class="fld"><label for="${id}">${esc(t)}</label><input id="${id}" class="inp" type="${type}" value="${esc(v ?? '')}"></div>`;
   shell(`<h2 style="margin:10px 0 12px">${esc(T('setT'))}</h2>
+   ${s.plan ? `<div class="card" style="margin-bottom:12px"><b>📄 ${esc(T('planT'))}</b><div class="iban" style="margin-top:8px;grid-template-columns:auto 1fr"><span>${esc(T('planEnd'))}</span><b>${s.plan.contract_end ? esc(pd(s.plan.contract_end).toLocaleDateString(LOC())) : '—'}</b><span>${esc(T('planYear'))}</span><b>${eur(s.plan.yearly_cents)}</b><span>${esc(T('planMods'))}</span><b>${esc((s.plan.modules || []).join(', '))}</b></div><p class="xs mut" style="margin-top:6px">${esc(T('planNote'))}</p></div>` : ''}
    ${chk.length ? `<div class="card" style="border-color:var(--warn);background:var(--warnBg);margin-bottom:12px"><b>⚠️ ${esc(T('check'))}</b><p class="sm">${chk.map(esc).join(' · ')}</p></div>` : ''}
    <button class="crow" data-layout style="margin-bottom:12px"><span style="font-size:24px">🪑</span><span class="sp"><b>${esc(T('lyBtn'))}</b><br><small>${esc(T('lyBtnS'))}</small></span><span class="mut">›</span></button>
    <div class="card">${tg('sOn', d.on !== false, T('setRam'))}</div>
@@ -276,7 +280,7 @@ const slug = v => String(v || '').trim().toLocaleLowerCase('tr').replace(/[çğ�
 // Kolay okunur şifre: 3 harf + 4 rakam (ör. kar-4821)
 function genPass() { const a = 'abcdefghjkmnpqrstuvwxyz', r = n => crypto.getRandomValues(new Uint32Array(1))[0] % n; return a[r(23)] + a[r(23)] + a[r(23)] + '-' + String(1000 + r(9000)) }
 function loginCard(n, u, pw) {
-  const url = SITE + 'panel/', txt = T('loginMsg', { n: n || u, url, u, p: pw });
+  const url = SITE + 'panel/', txt = T('loginMsg', { r: RN(), n: n || u, url, u, p: pw });
   sheet(`<div class="done"><div class="big">🔑</div><h2>${esc(T('staffCreated'))}</h2></div>
    <div class="iban"><span>${esc(T('user'))}</span><b>${esc(u)}</b><button data-copy="${esc(u)}">⧉</button><span>${esc(T('pass'))}</span><b>${esc(pw)}</b><button data-copy="${esc(pw)}">⧉</button><span>Link</span><b>${esc(url)}</b><button data-copy="${esc(url)}">⧉</button></div>
    <p class="sm mut" style="margin:10px 0">${esc(T('shareLoginS'))}</p>
@@ -326,6 +330,7 @@ document.addEventListener('click', e => {
   const me = t.closest('[data-medit]'); if (me) return menuSheet(me.dataset.medit);
   if (t.closest('[data-madd]')) return menuSheet(null);
   const ly = t.closest('[data-layout]'); if (ly) return run(ly, openLayout);
+  const ab = t.closest('[data-adminback]'); if (ab) { e.preventDefault(); return API.rpc('admin_leave').finally(() => location.href = '/admin/') }
   if (t.closest('[data-logout]')) { if (!LIVE) { Mock.reset(); return location.reload() } return API.client().auth.signOut().then(() => location.reload()) }
 });
 
@@ -345,7 +350,16 @@ function watch() {
 async function start() {
   try { P.me = await API.rpc('staff_me') } catch (e) { P.me = null }
   if (!P.me) { if (LIVE) { const { data } = await API.client().auth.getSession(); if (data.session) return loginView(T('e_forbidden')) } return loginView() }
-  const info = await API.rpc('public_info');
+  // Giriş başka restorana aitse: yönetici o restorana girer, personel kendi paneline gider
+  if (P.me.slug !== SLUG) {
+    if (P.me.admin) {
+      const t = (await API.rpc('admin_tenants')).find(x => x.slug === SLUG);
+      if (!t) return loginView(T('noR'));
+      await API.rpc('admin_enter', { p_tenant: t.id }); P.me = await API.rpc('staff_me');
+    } else if (P.me.slug) { location.replace('/' + P.me.slug + '/panel/'); return }
+    else return loginView(T('e_forbidden'));
+  }
+  const info = P.info || await API.rpc('public_info', { p_slug: SLUG }); P.info = info; document.title = (info.restaurant.name || '') + ' · Personal';
   P.kadir = info.ramadan.kadir;
   const td = todayIso(), N = info.nights.map(n => n.night);
   P.night = N.find(n => n >= td) || N[N.length - 1];
@@ -362,6 +376,7 @@ function recoveryView() {
 }
 (async function init() {
   setLang(L);
+  try { P.info = await API.rpc('public_info', { p_slug: SLUG }) } catch (e) { app().innerHTML = `<div class="wrap"><p style="padding:40px 0">${esc(errText(e))}</p></div>`; return }
   if (LIVE) {
     if (/type=recovery/.test(location.hash)) { API.client().auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') recoveryView() }); return }
     const { data } = await API.client().auth.getSession(); if (!data.session) return loginView()

@@ -45,7 +45,7 @@ const clean = m => String(m || 'gen').replace(/^.*?:\s*/, '').trim() || 'gen';
 
 // ───── Deneme modu (veritabanı kurallarının aynısı, tarayıcıda) ─────
 const Mock = (() => {
-  const KEY = 'nvIftarMock2';
+  const KEY = 'akMock:' + SLUG;
   let D;
   const load = () => {
     try { D = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
@@ -164,7 +164,7 @@ const Mock = (() => {
     staff_mark({ p_id, p_what }) { const b = D.bookings.find(x => x.id === p_id); if (p_what === 'reminded') b.reminded_at = new Date().toISOString(); if (p_what === 'refunded') D.bookings.forEach(x => { if (x.ref === b.ref && x.pay_status === 'paid') x.pay_status = 'refunded' }); save() },
 
     // Personel
-    staff_me() { return { role: role(), name: D.staff[0].name } },
+    staff_me() { return { role: role(), name: D.staff[0].name, slug: SLUG, tenant: S().restaurant.name, state: 'active', contract_end: '2027-12-13', modules: ['iftar'], admin: false } },
     staff_overview() { release(); return { cap: cap(), nights: nights().map(n => { const B = D.bookings.filter(b => b.night === n && ['active', 'seated'].includes(b.status)); return { night: n, iftar: D.iftar[n], people: B.reduce((a, b) => a + b.party, 0), paid: B.filter(b => b.pay_status !== 'wait').reduce((a, b) => a + b.party, 0), wait: B.filter(b => b.pay_status === 'wait').reduce((a, b) => a + b.party, 0), count: B.length } }) } },
     staff_night({ p_night }) {
       release();
@@ -192,7 +192,7 @@ const Mock = (() => {
       if ('party' in p) b.party = +p.party;
       save();
     },
-    staff_settings() { return { data: S(), menus: D.menus, iftar: D.iftar, zones: D.zones, me: 'me', staff: role() === 'owner' ? D.staff : null } },
+    staff_settings() { return { data: S(), menus: D.menus, iftar: D.iftar, zones: D.zones, me: 'me', staff: role() === 'owner' ? D.staff : null, plan: { slug: SLUG, contract_end: '2027-12-13', yearly_cents: 358800, modules: ['iftar'] } } },
     staff_save_settings({ p }) { for (const k in p) S()[k] = p[k]; save() },
     staff_save_menu({ p }) { if (p.id) { const i = D.menus.findIndex(m => m.id === p.id); if (p.delete) { D.menus.splice(i, 1); save(); return p.id } Object.assign(D.menus[i], p); save(); return p.id } const m = { id: uid(), descr: {}, active: true, kids: false, sort: 99, ...p }; D.menus.push(m); save(); return m.id },
     staff_save_layout({ p }) {
