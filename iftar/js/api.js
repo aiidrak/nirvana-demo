@@ -106,11 +106,11 @@ const Mock = (() => {
   const F = {
     public_info() {
       release();
-      return { restaurant: S().restaurant, ramadan: S().ramadan, on: S().on !== false, max_party: S().max_party || 20, guest_table: S().guest_table !== false, dep: dep(),
+      return { restaurant: S().restaurant, ramadan: S().ramadan, on: S().on !== false, max_party: S().max_party || 20, policy: S().policy || null, guest_table: S().guest_table !== false, dep: dep(),
         menus: D.menus.filter(m => m.active).sort((a, b) => a.sort - b.sort).map(m => ({ id: m.id, name: m.name, descr: m.descr, price_cents: m.price_cents, kids: m.kids })),
         nights: nights().map(n => ({ night: n, iftar: D.iftar[n], left: Math.max(0, cap() - used(n)) })) };
     },
-    guest_book({ p_phone, p_name, p_party, p_nights, p_menu, p_lang = 'de', p_token }) {
+    guest_book({ p_phone, p_name, p_party, p_nights, p_menu, p_lang = 'de', p_token, p_note }) {
       if (S().on === false) err('closed');
       const ph = norm(p_phone); if (ph.length < 7) err('phone'); if (!String(p_name || '').trim()) err('name');
       if (!p_party || p_party < 1 || p_party > (S().max_party || 20)) err('party'); if (!p_nights || !p_nights.length) err('nights');
@@ -119,8 +119,9 @@ const Mock = (() => {
       else own = !!p_token && g.token === p_token;
       if (g.blocked === 'full') err('call');
       const need = dep().on || g.blocked === 'pay', amt = need ? depCents(p_party, p_menu) : 0, r = ref(), all = nights();
-      for (const n of p_nights) { if (!all.includes(n)) err('night'); if (used(n) + p_party > cap()) err('full'); if (iftarAt(n) < Date.now() + 30 * 6e4) err('past') }
-      for (const n of p_nights) D.bookings.push({ id: uid(), guest_id: g.id, night: n, party: p_party, status: 'active', guest_confirmed: false, pay_status: need ? 'wait' : 'none', amount_cents: amt, ref: r, due_at: need ? due(n) : null, menu: p_menu || {}, tables: [], source: 'link', created_at: new Date().toISOString() });
+      if (p_nights.length > 15) err('too_many');
+      for (const n of p_nights) { if (!all.includes(n)) err('night'); if (D.bookings.some(b => b.guest_id === g.id && b.night === n && b.status === 'active')) err('dup_night'); if (used(n) + p_party > cap()) err('full'); if (iftarAt(n) < Date.now() + 30 * 6e4) err('past') }
+      for (const n of p_nights) D.bookings.push({ id: uid(), guest_id: g.id, night: n, party: p_party, status: 'active', guest_confirmed: false, pay_status: need ? 'wait' : 'none', amount_cents: amt, ref: r, due_at: need ? due(n) : null, menu: p_menu || {}, tables: [], source: 'link', guest_note: p_note || null, created_at: new Date().toISOString() });
       log('book', { r }); save();
       return { ref: r, new: isNew, own, token: own ? g.token : null, pay: need, amount_cents: amt * p_nights.length };
     },
@@ -157,7 +158,10 @@ const Mock = (() => {
     guest_set_pin({ p_token, p_new, p_pin }) { const g = gTok(p_token); if (!pinOk(g, p_pin)) err('pin'); if (p_new == null) { g.pin = null; save(); return } if (!/^\d{4,6}$/.test(p_new)) err('pin_format'); g.pin = p_new; g.pin_fail = 0; save() },
     guest_renew({ p_token, p_pin }) { const g = gTok(p_token); if (!pinOk(g, p_pin)) err('pin'); g.token = tok(); save(); return g.token },
     guest_export({ p_token, p_pin }) { const g = gTok(p_token); if (!pinOk(g, p_pin)) err('pin'); return { name: g.name, phone: g.phone_raw, email: g.email || null, addr: g.addr || null, lang: g.lang, blocked: g.blocked || null, bookings: D.bookings.filter(b => b.guest_id === g.id).map(b => ({ night: b.night, party: b.party, status: b.status, pay_status: b.pay_status, amount_cents: b.amount_cents })) } },
-    guest_delete_request({ p_token, p_pin }) { const g = gTok(p_token); if (!pinOk(g, p_pin)) err('pin'); log('delete_request', { g: g.id }); save() },
+    guest_delete_request({ p_token, p_pin }) { const g = gTok(p_token); if (!pinOk(g, p_pin)) err('pin'); g.delete_requested_at = new Date().toISOString(); save() },
+    staff_requests() { return D.guests.filter(g => g.delete_requested_at).map(g => ({ id: g.id, name: g.name, phone: g.phone_raw, at: g.delete_requested_at })) },
+    staff_delete_guest({ p_guest }) { const g = D.guests.find(x => x.id === p_guest); D.bookings.forEach(b => { if (b.guest_id === g.id) { if (b.status === 'active' && b.night >= todayIso()) { b.status = 'cancelled'; b.tables = [] } b.guest_note = null; b.note = null } }); Object.assign(g, { phone: 'deleted-' + g.id, phone_raw: null, name: '—', email: null, token: null, pin: null, delete_requested_at: null }); save() },
+    staff_mark({ p_id, p_what }) { const b = D.bookings.find(x => x.id === p_id); if (p_what === 'reminded') b.reminded_at = new Date().toISOString(); if (p_what === 'refunded') D.bookings.forEach(x => { if (x.ref === b.ref && x.pay_status === 'paid') x.pay_status = 'refunded' }); save() },
 
     // Personel
     staff_me() { return { role: role(), name: D.staff[0].name } },

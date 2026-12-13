@@ -63,11 +63,13 @@ function renderWizard() {
     body += `<div class="st"><h2>${esc(T('s3'))}</h2><p class="mut" style="margin-bottom:14px"></p>
      <div class="fld"><label for="fn">${esc(T('name'))}</label><input id="fn" class="inp" autocomplete="name" value="${esc(W.name)}" required></div>
      <div class="fld"><label for="fp">${esc(T('phone'))}</label><input id="fp" class="inp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(W.phone)}" placeholder="0176 …" required ${W.lockPhone ? 'readonly' : ''}><span class="h">${esc(T('phoneH'))}</span></div>
+     <div class="fld"><label for="fnote">${esc(T('gNote'))}</label><input id="fnote" class="inp" maxlength="200" value="${esc(W.note || '')}"><span class="h">${esc(T('gNoteH'))}</span></div>
      <div class="fld"><label>${esc(T('hit'))}</label><div class="seg" role="radiogroup">${[0, 1, 4].map(h => `<button type="button" role="radio" aria-checked="${W.hit === h}" data-hit="${h}" class="${W.hit === h ? 'on' : ''}">${esc(T('hit' + h))}</button>`).join('')}</div></div>
      <div class="card" style="margin:16px 0 12px"><h3 style="margin-bottom:8px">${esc(T('sum'))}</h3>
       <p class="sm">${selNights().map(n => esc(fDay(n))).join(' · ')}</p>
       <p class="sm mut" style="margin-top:4px">${W.party} ${esc(T('ppl'))}${menuQty() ? ' · ' + G.info.menus.filter(m => W.menu[m.id]).map(m => `${W.menu[m.id]}× ${esc(pick(m.name))}`).join(', ') : ''}</p>
-      <p class="sm" style="margin-top:10px">${dep ? `<b>${esc(T('depNote', { a: eur(dep) }))}</b><br><span class="mut">${esc(T('depHow', { p: eur(d.per_cents) }))}</span>` : esc(T('noDep'))}</p></div>
+      <p class="sm" style="margin-top:10px">${dep ? `<b>${esc(T('depNote', { a: eur(dep) }))}</b><br><span class="mut">${esc(T('depHow', { p: eur(d.per_cents) }))}</span>` : esc(T('noDep'))}</p>
+      <p class="xs mut" style="margin-top:8px"><b>${esc(T('polT'))}:</b> ${esc(policyText())}</p></div>
      <label class="chk"><input type="checkbox" id="fc" ${W.consent ? 'checked' : ''}><span>${T('consent', { dp: `<a href="#" data-legal="dp">${esc(T('dp'))}</a>` })}</span></label></div>`;
   }
   const can = W.step === 1 ? W.nights.size > 0 : W.step === 2 ? true : true;
@@ -95,14 +97,15 @@ function wizardClick(e) {
   if (a === 'next') { W.step = W.step === 1 && !G.info.menus.length ? 3 : W.step + 1; renderWizard(); scrollTo(0, 0) }
   if (a === 'book') busyBtn(t, doBook);
 }
-function readForm() { const W = G.W; if (!W || W.step !== 3) return; W.name = ($('#fn') || {}).value || W.name; W.phone = ($('#fp') || {}).value || W.phone; W.consent = !!($('#fc') || {}).checked }
+function readForm() { const W = G.W; if (!W || W.step !== 3) return; W.name = ($('#fn') || {}).value || W.name; W.phone = ($('#fp') || {}).value || W.phone; W.note = ($('#fnote') || {}).value ?? W.note; W.consent = !!($('#fc') || {}).checked }
+const policyText = () => pick(G.info.policy) || T('polDef');
 async function doBook() {
   readForm(); const W = G.W;
   if (!W.name.trim()) return toast(T('e_name')), $('#fn').focus();
   if (String(W.phone).replace(/\D/g, '').length < 7) return toast(T('e_phone')), $('#fp').focus();
   if (!W.consent) return toast(T('consent', { dp: T('dp') }));
   try {
-    const r = await API.rpc('guest_book', { p_phone: W.phone, p_name: W.name.trim(), p_party: W.party, p_nights: selNights(), p_menu: menuQty() ? W.menu : null, p_lang: L, p_token: G.tok });
+    const r = await API.rpc('guest_book', { p_phone: W.phone, p_name: W.name.trim(), p_party: W.party, p_nights: selNights(), p_menu: menuQty() ? W.menu : null, p_lang: L, p_token: G.tok, p_note: W.note || null });
     if (r.own && r.token) {
       if (W.hit != null && r.new) await API.rpc('guest_update', { p_token: r.token, p: { hit: W.hit }, p_pin: G.pin }).catch(() => {});
       G.tok = r.token; saveTok(r.token); G.W = null; G.fresh = r.new;
@@ -166,7 +169,7 @@ function renderPin(wrong, msg) {
    <button class="btn w" style="margin-top:12px" data-pinok>${esc(T('next'))}</button></div></div>`;
   $('#pin').focus();
 }
-const stPill = b => b.status !== 'active' ? `<span class="pill ${b.status === 'seated' ? 'p-conf' : 'p-bad'}">${esc(T('st_' + b.status))}</span>` : b.pay_status === 'wait' ? `<span class="pill p-wait">${esc(T('st_wait'))}</span>` : b.confirmed ? `<span class="pill p-conf">✓ ${esc(T('st_conf'))}</span>` : b.pay_status === 'paid' ? `<span class="pill p-paid">${esc(T('st_paid'))}</span>` : `<span class="pill p-none">${esc(T('st_none'))}</span>`;
+const stPill = b => b.status !== 'active' ? `<span class="pill ${b.status === 'seated' ? 'p-conf' : 'p-bad'}">${esc(T('st_' + b.status))}</span>` : b.pay_status === 'wait' ? `<span class="pill p-wait">${esc(T('st_wait'))}</span>` : b.confirmed ? `<span class="pill p-conf">✓ ${esc(T('st_conf'))}</span>` : b.pay_status === 'paid' ? `<span class="pill p-paid">${esc(T('st_paid'))}</span>` : b.pay_status === 'refunded' ? `<span class="pill p-none">${esc(T('st_refunded'))}</span>` : `<span class="pill p-none">${esc(T('st_none'))}</span>`;
 function renderPage() {
   const p = G.page, g = p.guest, first = (g.name || '').split(' ')[0];
   const hello = g.hit === 0 || g.hit === 1 ? T('helloH' + g.hit, { n: L === 'tr' ? first : (g.name || '').split(' ').slice(-1)[0] }) : T('hello', { n: first });
@@ -180,13 +183,14 @@ function renderPage() {
     const mn = Object.keys(b.menu || {}).length ? '<br>' + esc(T('menuT')) + ': ' + G.info.menus.filter(m => b.menu[m.id]).map(m => `${b.menu[m.id]}× ${esc(pick(m.name))}`).join(', ') : '';
     return `<div class="bk${act ? '' : ' cx'}"><div class="top"><div class="dt"><small>${esc(d.toLocaleDateString(LOC(), { weekday: 'short' }))}</small><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString(LOC(), { month: 'short' }))}</small></div>
      <div class="tx"><b>${esc(T('iftarAt', { t: b.iftar || '' }))} · ${b.party} ${esc(T('ppl'))}</b><div style="margin:3px 0">${stPill(b)}</div><small>${tb}${mn}</small></div></div>
-     ${act ? `<div class="acts">${!b.confirmed && b.pay_status !== 'wait' ? `<button class="btn sm ok" data-conf="${b.id}">✓ ${esc(T('confirm'))}</button>` : ''}${G.info.guest_table !== false ? `<button class="btn sm g" data-tab="${b.id}">🪑 ${esc(T('tableCh'))}</button>` : ''}<button class="btn sm o" data-cxl="${b.id}">${esc(T('cxl'))}</button></div>` : ''}${pay}</div>`;
+     ${act ? `<div class="acts">${!b.confirmed && b.pay_status !== 'wait' ? `<button class="btn sm ok" data-conf="${b.id}">✓ ${esc(T('confirm'))}</button>` : ''}${G.info.guest_table !== false ? `<button class="btn sm g" data-tab="${b.id}">🪑 ${esc(T('tableCh'))}</button>` : ''}<button class="btn sm g" data-ics="${b.id}" aria-label="${esc(T('ics'))}">📅</button><button class="btn sm o" data-cxl="${b.id}">${esc(T('cxl'))}</button></div>` : ''}${pay}</div>`;
   }).join('');
   app().innerHTML = header() + `<div class="wrap">
    <div class="row" style="margin:6px 0 14px"><h2 class="sp">${esc(hello)} 🌙</h2><button class="btn sm g" data-set aria-label="${esc(T('settings'))}">⚙️</button></div>
    ${G.fresh ? `<div class="card" style="margin-bottom:14px;border-color:var(--pri)"><h3>🔖 ${esc(T('linkT'))}</h3><p class="sm mut" style="margin:4px 0 10px">${esc(T('linkS'))}</p><div class="link"><span class="sp">${esc(myUrl(G.tok))}</span><button class="btn sm g" data-copy="${esc(myUrl(G.tok))}">⧉</button></div><p class="xs mut" style="margin-top:8px">📱 <b>${esc(T('addHome'))}:</b> ${esc(T('addHomeS'))}</p></div>` : ''}
    ${pays}<div class="sec">${esc(T('mine'))}</div>${cards || `<p class="mut">${esc(T('none'))}</p>`}
-   <button class="btn w o" style="margin-top:6px" data-more>＋ ${esc(T('more'))}</button>${footer()}</div>`;
+   <button class="btn w o" style="margin-top:6px" data-more>＋ ${esc(T('more'))}</button>
+   <p class="xs mut" style="margin-top:14px"><b>${esc(T('polT'))}:</b> ${esc(policyText())}</p>${footer()}</div>`;
   // Havale bilgisini (IBAN) ödeme koduyla bir kez getir
   const wait = p.bookings.find(b => b.status === 'active' && b.pay_status === 'wait');
   if (wait && G.iban === undefined) API.rpc('pay_info', { p_ref: wait.ref }).then(pi => { G.iban = pi.iban; renderPage() }).catch(() => { G.iban = null });
@@ -286,6 +290,7 @@ document.addEventListener('click', e => {
   const cx = t.closest('[data-cxl]'); if (cx) { const b = G.page.bookings.find(x => x.id === cx.dataset.cxl); if (!confirm(T('cxlQ', { d: fDayL(b.night) }))) return; return busyBtn(cx, async () => { try { await API.rpc('guest_cancel', { p_token: G.tok, p_id: b.id, p_pin: G.pin }); toast(T('cxlDone')); loadPage() } catch (er) { toast(errText(er), 4000) } }) }
   const tb = t.closest('[data-tab]'); if (tb) return busyBtn(tb, () => tablePicker(tb.dataset.tab));
   if (t.closest('[data-set]')) return settingsSheet();
+  const ic = t.closest('[data-ics]'); if (ic) { const b = G.page.bookings.find(x => x.id === ic.dataset.ics), r = G.info.restaurant || {}; return icsFile(b.night, b.iftar, 'Iftar · ' + (r.name || 'Nirvana') + ' · ' + b.party + ' ' + T('ppl'), (r.addr || '') + '\n' + myUrl(G.tok), myUrl(G.tok)) }
   if (t.closest('[data-more]')) { newWizard({ name: G.page.guest.name, phone: G.page.guest.phone || '', lockPhone: true, consent: true, hit: G.page.guest.hit }); G.fresh = false; return renderWizard() }
   if (G.W) wizardClick(e);
 });

@@ -11,7 +11,12 @@ function loginView(msg) {
   app().innerHTML = `<div class="wrap" style="max-width:420px"><div class="hd" style="padding-top:40px"><div class="logo">N</div><div class="sp"><h1>Nirvana · Iftar</h1><div class="sub">${esc(T('login'))}</div></div>${langSw()}</div>
    <div class="card"><div class="fld"><label for="le">${esc(T('loginUser'))}</label><input id="le" class="inp" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
    <div class="fld"><label for="lp">${esc(T('pass'))}</label><input id="lp" class="inp" type="password" autocomplete="current-password"></div>
-   ${msg ? `<p class="sm" style="color:var(--bad);margin-bottom:10px">${esc(msg)}</p>` : ''}<button class="btn w" id="lb">${esc(T('login'))}</button></div></div>`;
+   ${msg ? `<p class="sm" style="color:var(--bad);margin-bottom:10px">${esc(msg)}</p>` : ''}<button class="btn w" id="lb">${esc(T('login'))}</button>
+   <button class="btn sm o w" id="lf" style="margin-top:10px">${esc(T('forgot'))}</button></div></div>`;
+  $('#lf').onclick = e => busyBtn(e.currentTarget, async () => {
+    const v = $('#le').value.trim(); if (!v.includes('@')) return toast(T('forgotU'), 5000);
+    await API.client().auth.resetPasswordForEmail(v.toLowerCase(), { redirectTo: location.origin + location.pathname }); toast(T('forgotS'), 5000);
+  });
   $('#lb').onclick = e => busyBtn(e.currentTarget, async () => {
     const { error } = await API.client().auth.signInWithPassword({ email: loginEmail($('#le').value), password: $('#lp').value });
     if (error) return loginView(T('loginBad'));
@@ -42,6 +47,7 @@ function nightView() {
   const d = P.data, A = bkAct(d), ppl = A.reduce((a, b) => a + b.party, 0);
   const paid = A.filter(b => b.pay_status !== 'wait').reduce((a, b) => a + b.party, 0), wait = ppl - paid, noT = A.filter(b => !b.tables.length).length;
   let body = nightNav() + `<div class="stats"><div><b>${ppl}<small>/${P.ov.cap}</small></b><span>${esc(T('guests'))}</span></div><div class="ok"><b>${paid}</b><span>${esc(T('paidN'))}</span></div><div class="wt"><b>${wait}</b><span>${esc(T('waitN'))}</span></div><div><b>${noT}</b><span>${esc(T('unassigned'))}</span></div></div>
+   ${A.some(b => b.status === 'active') ? `<button class="btn sm g w" data-remind style="margin-bottom:10px">🔔 ${esc(T('remind'))} · ${A.filter(b => b.status === 'active' && !b.reminded_at).length}/${A.filter(b => b.status === 'active').length}</button>` : ''}
    <div class="seg" style="margin-bottom:12px">${[['list', T('list')], ['salon', T('salon')], ['kit', T('kitchen')]].map(([k, t]) => `<button data-view="${k}" class="${P.view === k ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`;
   if (P.view === 'list') body += listHtml(d);
   else if (P.view === 'kit') body += kitHtml(d);
@@ -58,8 +64,8 @@ function listHtml(d) {
     const st = b.status === 'seated' ? `<span class="pill p-conf">${esc(T('arrived'))}</span>` : b.status === 'noshow' ? `<span class="pill p-bad">${esc(T('noshow'))}</span>` : b.confirmed ? `<span class="pill p-conf">✓ ${esc(T('st_conf'))}</span>` : '';
     const mn = Object.keys(b.menu || {}).length ? d.menus.filter(m => b.menu[m.id]).map(m => `${b.menu[m.id]}× ${esc(pick(m.name))}`).join(', ') : '';
     return `<div class="bk${b.status === 'noshow' ? ' cx' : ''}"><div class="top"><button class="tchip${lb ? '' : ' no'}" data-asg="${b.id}">${lb ? esc(lb) : '＋'}</button>
-     <div class="tx"><b>${esc(g.name)} · ${b.party}</b><small>${g.blocked ? '⛔ ' : ''}${g.noshows ? `⚠️ ${g.noshows}× ${esc(T('noshow'))} · ` : ''}<a href="tel:${esc((g.phone || '').replace(/\s/g, ''))}">${esc(g.phone || '')}</a>${mn ? '<br>' + mn : ''}${b.note ? '<br>📝 ' + esc(b.note) : ''}</small>
-     <div class="row wrapr" style="gap:4px;margin-top:5px">${pay}${st}${b.pos_booked ? '<span class="pill p-none">🧾 Kasse</span>' : ''}</div></div></div>
+     <div class="tx"><b>${esc(g.name)} · ${b.party}</b><small>${g.blocked ? '⛔ ' : ''}${g.noshows ? `⚠️ ${g.noshows}× ${esc(T('noshow'))} · ` : ''}<a href="tel:${esc((g.phone || '').replace(/\s/g, ''))}">${esc(g.phone || '')}</a>${mn ? '<br>' + mn : ''}${b.guest_note ? '<br>💬 ' + esc(b.guest_note) : ''}${b.note ? '<br>📝 ' + esc(b.note) : ''}</small>
+     <div class="row wrapr" style="gap:4px;margin-top:5px">${pay}${st}${b.pos_booked ? '<span class="pill p-none">🧾 Kasse</span>' : ''}${b.reminded_at ? `<span class="pill p-none">🔔 ${esc(T('reminded'))}</span>` : ''}${b.pay_status === 'refunded' ? `<span class="pill p-none">${esc(T('st_refunded'))}</span>` : ''}</div></div></div>
      <div class="acts">${b.status === 'active' ? `<button class="btn sm g" data-wa="${b.id}">💬 ${esc(T('waSend'))}</button>${b.pay_status === 'wait' ? `<button class="btn sm g" data-up="${b.id}" data-p='{"pay":"iban"}'>🏦 ${esc(T('ibanIn'))}</button>` : `<button class="btn sm ok" data-up="${b.id}" data-p='{"status":"seated"}'>✓ ${esc(T('arrived'))}</button>`}` : ''}<button class="btn sm o" data-more="${b.id}" aria-label="…">⋯</button></div></div>`;
   }).join('');
 }
@@ -119,6 +125,7 @@ function moreSheet(id) {
    <div class="col" style="margin-top:14px">
     <div class="row wrapr">${B({ status: 'seated' }, '✓ ' + T('arrived'), 'ok')}${B({ status: 'noshow' }, T('noshow'), 'o')}${B({ status: 'active' }, '↺', 'o')}</div>
     ${b.pay_status === 'wait' ? `<div class="row wrapr">${B({ pay: 'iban' }, '🏦 ' + T('ibanIn'))}${B({ pay: 'cash' }, '💶 ' + T('cashIn'))}${isLead() ? B({ pay: 'none' }, '✕ ' + T('setDep'), 'o') : ''}</div>` : ''}
+    ${b.pay_status === 'paid' && isLead() ? `<div class="row"><button class="btn sm o" data-refund="${id}">↩︎ ${esc(T('refund'))}</button></div>` : ''}
     ${b.pay_status === 'paid' ? `<label class="tg"><span class="tx">🧾 ${esc(T('pos'))}</span><input type="checkbox" class="sw" id="mPos" ${b.pos_booked ? 'checked' : ''}></label>` : ''}
     <div class="row"><span class="sp b">${esc(T('party'))}</span><button class="rb" data-pp="-1">−</button><b id="mP" style="min-width:26px;text-align:center">${b.party}</b><button class="rb" data-pp="1">+</button></div>
     <div class="fld" style="margin:0"><input id="mNote" class="inp" placeholder="📝" value="${esc(b.note || '')}"></div>
@@ -149,6 +156,18 @@ function waBooking(id) {
   const b = P.data.bookings.find(x => x.id === id), same = P.data.bookings.filter(x => x.ref === b.ref && x.status === 'active');
   const amt = same.filter(x => x.pay_status === 'wait').reduce((a, x) => a + x.amount_cents, 0);
   openWa(b.guest.phone, waText(b.guest, same.map(x => x.night), b.party, amt, b.due_at, b.guest.token));
+}
+
+// Hatırlatmalar: her misafire kendi dilinde, personelin WhatsApp'ından
+function remindSheet() {
+  const d = P.data, today = P.night === todayIso();
+  const L0 = bkAct(d).filter(b => b.status === 'active').sort((a, b) => !!a.reminded_at - !!b.reminded_at);
+  const txt = b => { const l = LANGS.includes(b.guest.lang) ? b.guest.lang : 'de', n = (b.guest.name || '').split(' ')[0];
+    return TL(l, today ? 'remindMsg' : 'remindMsg2', { n, t: d.iftar || '', p: b.party, d: (() => { const o = L; L = l; const s = fDayL(b.night); L = o; return s })(), link: guestLink(b.guest.token) }) };
+  const sh = sheet(`<h2>🔔 ${esc(T('remindT', { d: fDayL(P.night) }))}</h2><p class="sm mut" style="margin-bottom:12px">${esc(T('remindS'))}</p>
+   ${L0.map(b => `<div class="tg"><span class="tx">${esc(b.guest.name)} · ${b.party}<small>${esc(b.guest.phone || '')}${b.reminded_at ? ' · ✓ ' + esc(T('reminded')) : ''}</small></span>
+    <a class="btn sm ${b.reminded_at ? 'g' : 'ok'}" data-rm="${b.id}" href="https://wa.me/${waPhone(b.guest.phone)}?text=${encodeURIComponent(txt(b))}" target="_blank" rel="noopener">💬</a></div>`).join('')}`);
+  sh.addEventListener('click', e => { const a = e.target.closest('[data-rm]'); if (!a) return; API.rpc('staff_mark', { p_id: a.dataset.rm, p_what: 'reminded' }).then(() => { const b = P.data.bookings.find(x => x.id === a.dataset.rm); if (b) b.reminded_at = new Date().toISOString(); a.classList.replace('ok', 'g'); }).catch(() => {}) });
 }
 
 // ───── Takvim ─────
@@ -194,6 +213,7 @@ function newView() {
 // ───── Ayarlar ─────
 async function setView() {
   P.set = await API.rpc('staff_settings'); const s = P.set, d = s.data, dep = d.dep || {}, r = d.restaurant || {};
+  const reqs = P.me.role === 'owner' ? await API.rpc('staff_requests').catch(() => []) : [];
   const chk = [!dep.iban_no && dep.iban && T('chkIban'), !r.phone && T('chkPhone'), !r.impressum && T('chkImp')].filter(Boolean);
   const tg = (id, on, t, sub) => `<label class="tg"><span class="tx">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><input type="checkbox" class="sw" id="${id}" ${on ? 'checked' : ''}></label>`;
   const inp = (id, v, t, type = 'text') => `<div class="fld"><label for="${id}">${esc(t)}</label><input id="${id}" class="inp" type="${type}" value="${esc(v ?? '')}"></div>`;
@@ -205,6 +225,7 @@ async function setView() {
     <div class="row" style="margin-top:10px">${inp('sPer', ((dep.per_cents ?? 1000) / 100).toFixed(2), T('setPer') + ' (€)', 'number')}${inp('sHrs', dep.hours ?? 24, T('setHours'), 'number')}</div></div>
    <div class="sec">${esc(T('setMethods'))}</div><div class="card">${tg('sCard', dep.card, '💳 ' + T('payCard'), T('stripeNote'))}${tg('sPP', dep.paypal, '🅿️ PayPal')}${tg('sIban', dep.iban !== false, '🏦 ' + T('payIban'))}
     ${inp('sHold', dep.holder, T('holder'))}${inp('sIbanNo', dep.iban_no, 'IBAN')}${inp('sBic', dep.bic, T('setBic'))}</div>
+   <div class="sec">${esc(T('polSet'))}</div><div class="card"><textarea id="sPol" class="inp" rows="3">${esc(pick(d.policy) || T('polDef'))}</textarea></div>
    <div class="sec">${esc(T('setRest'))}</div><div class="card">${inp('rPh', r.phone, T('rPhone'), 'tel')}${inp('rEm', r.email, T('email'), 'email')}
     <div class="fld"><label for="rImp">${esc(T('rImp'))}</label><textarea id="rImp" class="inp" rows="4">${esc(r.impressum || '')}</textarea></div></div>
    <button class="btn w" id="sSave" style="margin-top:12px">${esc(T('save'))}</button>
@@ -212,6 +233,7 @@ async function setView() {
    <div class="sec">${esc(T('setZones'))}</div><div class="card">${s.zones.map(z => tg('z_' + z.code, z.open, pick(z.name))).join('')}</div>
    <div class="sec">${esc(T('setTimes'))}</div><p class="sm mut" style="margin-bottom:8px">${esc(T('setTimesS'))}</p><div class="times">${Object.keys(s.iftar).sort().map(n => `<label><span>${esc(fDay(n))}</span><input type="time" class="inp" data-it="${n}" value="${esc(s.iftar[n])}"></label>`).join('')}</div>
    <button class="btn sm g" id="sTimes" style="margin-top:8px">${esc(T('save'))}</button>
+   ${reqs && reqs.length ? `<div class="sec">⚠️ ${esc(T('reqT'))}</div><div class="card" style="border-color:var(--warn)">${reqs.map(q => `<div class="tg"><span class="tx">${esc(q.name)}<small>${esc(q.phone || '')} · ${esc(fDT(q.at))}</small></span><button class="btn sm d" data-reqdel="${q.id}">${esc(T('reqDel'))}</button></div>`).join('')}</div>` : ''}
    ${s.staff ? `<div class="sec">${esc(T('setStaff'))}</div><div class="card" id="stL">${s.staff.map(x => `<div class="tg"><span class="tx">${esc(x.name)}<small>👤 ${esc(x.login)}</small></span>
      ${x.id === s.me ? `<span class="pill p-none">${esc(T('role_' + x.role))}</span>` : `<select class="inp" style="width:auto;padding:6px" data-srole="${x.id}">${['waiter', 'lead', 'owner'].map(r => `<option value="${r}" ${r === x.role ? 'selected' : ''}>${esc(T('role_' + r))}</option>`).join('')}</select><button class="btn sm g" data-spass="${x.id}" data-sl="${esc(x.login)}" aria-label="${esc(T('resetPass'))}">🔑</button><button class="btn sm d" data-sdel="${x.id}" aria-label="${esc(T('remove'))}">✕</button>`}</div>`).join('')}
     <div class="sec" style="margin-top:14px">${esc(T('addStaff'))}</div>
@@ -224,7 +246,8 @@ async function setView() {
     const v = id => $('#' + id).value.trim(), c = id => $('#' + id).checked;
     await API.rpc('staff_save_settings', { p: { on: c('sOn'),
       dep: { ...dep, on: c('sDep'), full: c('sFull'), per_cents: Math.round(parseFloat(v('sPer').replace(',', '.') || 0) * 100), hours: +v('sHrs') || 24, card: c('sCard'), paypal: c('sPP'), iban: c('sIban'), holder: v('sHold'), iban_no: v('sIbanNo').toUpperCase(), bic: v('sBic').toUpperCase() },
-      restaurant: { ...r, phone: v('rPh'), email: v('rEm'), impressum: $('#rImp').value } } });
+      restaurant: { ...r, phone: v('rPh'), email: v('rEm'), impressum: $('#rImp').value },
+      policy: { ...(d.policy || {}), [L]: $('#sPol').value.trim() } } });
     toast(T('saved')); setView();
   });
   $$('[id^=z_]').forEach(x => x.onchange = () => API.rpc('staff_zone', { p_code: x.id.slice(2), p_open: x.checked }).then(() => toast(T('saved'))).catch(e => toast(errText(e))));
@@ -288,6 +311,9 @@ document.addEventListener('click', e => {
   const g = t.closest('[data-go]'); if (g) { P.night = g.dataset.go; P.tab = 'night'; return refresh() }
   const v = t.closest('[data-view]'); if (v) { P.view = v.dataset.view; return nightView() }
   const a = t.closest('[data-asg]'); if (a) return assignSheet(a.dataset.asg);
+  if (t.closest('[data-remind]')) return remindSheet();
+  const rf = t.closest('[data-refund]'); if (rf) { if (!confirm(T('refund') + '?')) return; return run(rf, async () => { await API.rpc('staff_mark', { p_id: rf.dataset.refund, p_what: 'refunded' }); closeSheet(); toast(T('saved')); refresh() }) }
+  const rq = t.closest('[data-reqdel]'); if (rq) { if (!confirm(T('reqQ'))) return; return run(rq, async () => { await API.rpc('staff_delete_guest', { p_guest: rq.dataset.reqdel }); toast(T('saved')); setView() }) }
   const m = t.closest('[data-more]'); if (m) return moreSheet(m.dataset.more);
   const w = t.closest('[data-wa]'); if (w) return waBooking(w.dataset.wa);
   const u = t.closest('[data-up]'); if (u) { if (u.dataset.ask && !confirm(T('cxl') + '?')) return; return run(u, async () => { await API.rpc('staff_update_booking', { p_id: u.dataset.up, p: JSON.parse(u.dataset.p) }); closeSheet(); toast(T('saved')); refresh() }) }
@@ -325,8 +351,20 @@ async function start() {
   P.night = N.find(n => n >= td) || N[N.length - 1];
   await refresh(); watch();
 }
+function recoveryView() {
+  app().innerHTML = `<div class="wrap" style="max-width:420px;padding-top:40px"><div class="card"><h2 style="margin-bottom:12px">🔑 ${esc(T('newPass'))}</h2>
+   <div class="fld"><input id="np1" class="inp" type="password" autocomplete="new-password"><span class="h">${esc(T('passMin'))}</span></div><button class="btn w" id="npGo">${esc(T('save'))}</button></div></div>`;
+  $('#npGo').onclick = e => busyBtn(e.currentTarget, async () => {
+    const pw = $('#np1').value; if (pw.length < 6) return toast(T('e_password'));
+    const { error } = await API.client().auth.updateUser({ password: pw }); if (error) return toast(error.message);
+    history.replaceState(null, '', location.pathname); toast(T('saved')); start();
+  });
+}
 (async function init() {
   setLang(L);
-  if (LIVE) { const { data } = await API.client().auth.getSession(); if (!data.session) return loginView() }
+  if (LIVE) {
+    if (/type=recovery/.test(location.hash)) { API.client().auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') recoveryView() }); return }
+    const { data } = await API.client().auth.getSession(); if (!data.session) return loginView()
+  }
   start();
 })();
