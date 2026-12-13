@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Entwurf B · Fallstudien · Akilly</title>
+<style>
+@font-face{font-family:"Gelasio";src:url(../fonts/gelasio.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-600.woff) format("woff");font-weight:600;font-display:swap}
+:root{--bg:#FFFFFF;--ink:#122620;--mut:#56655F;--line:#DCE4E0;--forest:#0F3D33;--sky:#DCEFF4;--sage:#EEF4F1;--signal:#2BB673}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;font-weight:600;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6vw,74px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:25px}
+p{margin:0 0 14px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;border-radius:999px;padding:14px 24px;font:600 16px Inter;text-decoration:none;border:1.5px solid transparent}
+.btn.p{background:var(--forest);color:#fff}.btn.p:hover{background:#185446}.btn.s{border-color:var(--forest);color:var(--forest)}
+header .w{display:flex;align-items:center;gap:26px;height:72px}
+.logo{font:700 26px Gelasio;text-decoration:none;color:var(--forest)}
+header nav{margin-left:auto;display:flex;gap:24px;font-size:15px}header nav a{text-decoration:none;color:var(--mut)}header .btn{padding:10px 18px;font-size:15px}
+@media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{padding:64px 0 80px}.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero .sub{font-size:20px;color:var(--mut);margin:22px 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+/* Rechts: drei echte Kunden als Stapel */
+.stack{display:grid;gap:12px}
+.st{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:var(--sage);border-radius:16px;padding:16px 18px;text-decoration:none}
+.st .ic{width:52px;height:52px;border-radius:14px;background:var(--forest);color:#fff;display:grid;place-items:center;font:700 22px Gelasio}
+.st b{display:block;font-size:16px}.st span{font-size:14.5px;color:var(--mut)}
+.st.alt{background:var(--sky)}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr;gap:36px}}
+.band{background:var(--forest);color:#E7F0EC;padding:30px 0}.band .w{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;font-size:15.5px}.band b{color:#fff;display:block;font:600 22px Gelasio}
+section{padding:96px 0}
+.head{margin-bottom:46px;max-width:680px}.head p{color:var(--mut);font-size:18px;margin-top:14px}
+/* Fallstudien: groß, je eine pro Zeile */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.case:nth-child(even) .vis{order:-1}
+.case .who{font-size:14.5px;color:var(--mut);margin-bottom:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ba div{border-radius:14px;padding:16px;font-size:15.5px}.ba .b4{background:#F6F2EE;color:#5B4C42}.ba .af{background:var(--sage)}
+.ba small{display:block;font-weight:600;font-size:13.5px;margin-bottom:4px}
+.case a.l{font-weight:600;color:var(--forest);text-decoration:none;border-bottom:2px solid var(--signal)}
+.vis{border-radius:24px;background:var(--sky);padding:34px;display:flex;gap:14px;justify-content:center;min-height:360px;align-items:center}
+.vis.g{background:var(--sage)}
+.ph{width:46%;max-width:200px;border:6px solid var(--ink);border-radius:26px;overflow:hidden;aspect-ratio:1/2}.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px;box-shadow:0 18px 40px -24px rgba(15,61,51,.5)}
+.card .m{background:#E8FBEF;border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+.card .r{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}.card .r span{color:var(--mut)}
+@media(max-width:860px){.case{grid-template-columns:1fr;gap:28px}.case:nth-child(even) .vis{order:0}.ba{grid-template-columns:1fr}}
+/* Leistung */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--forest)}
+.svc div{padding:26px 26px 26px 0}.svc div+div{padding-left:26px;border-left:1px solid var(--line)}.svc p{color:var(--mut);font-size:16px;margin:8px 0 0}
+@media(max-width:820px){.svc{grid-template-columns:1fr}.svc div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.end{background:var(--sky);padding:88px 0}.end p{font-size:19px;color:var(--mut);margin:16px 0 28px}
+footer{padding:28px 0 50px;font-size:14px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{text-decoration:none;margin-left:16px}
+.season{font-size:14.5px;border-radius:12px;padding:10px 14px;margin-top:14px;background:#F6F2EE}.season a{font-weight:600}</style></head><body>
+<header><div class="w"><a class="logo" href="/">akilly</a><nav><a href="#faelle">Kunden</a><a href="#leistung">Leistung</a></nav><a class="btn p" href="#kontakt">Gespräch vereinbaren</a></div></header>
+<main>
+<section class="hero"><div class="w">
+  <div><h1>Software, die Ihr Betrieb wirklich benutzt.</h1>
+  <p class="sub">Wir bauen KI-Lösungen für Großhandel, Handwerk und Gastronomie und richten sie fertig ein. Ihre Kunden bestellen per Nachricht, Foto oder Sprache, Ihr Team prüft und bestätigt.</p>
+  <div class="ctas"><a class="btn p" href="#kontakt">Gespräch vereinbaren</a><a class="btn s" href="#faelle">Fallbeispiele lesen</a></div></div>
+  <div class="stack" aria-label="Kunden">
+    <a class="st" href="#terrasmarkt"><span class="ic">T</span><span><b>Terrasmarkt</b><span>3D-Konfigurator mit KI-Bestellannahme für Händler</span></span></a>
+    <a class="st alt" href="#nirvana"><span class="ic">N</span><span><b>Nirvana Essen</b><span>Restaurant-Software: Reservierung, Bestellung, Küche, Personal</span></span></a>
+    <a class="st" href="#premlux"><span class="ic">P</span><span><b>Premlux</b><span>Website mit Foto-Anfrage und Schneelast-Rechner</span></span></a>
+  </div>
+</div></section>
+<div class="band"><div class="w"><div><b>rund 60 Fachbetriebe</b>nutzen die Terrasmarkt-Systeme, laut Terrasmarkt</div><div><b>Frankfurt am Main</b>Standort der Server</div><div><b>Deutsch, Türkisch, Englisch</b>Oberfläche und Schulung</div></div></div>
+
+<section id="faelle"><div class="w">
+  <div class="head"><h2>Drei Betriebe, drei Lösungen</h2><p>Was vorher von Hand lief und was heute die Software übernimmt.</p></div>
+  <div>
+    <article class="case" id="terrasmarkt"><div><div class="who">Großhandel für Terrassendächer, Dinslaken</div><h3>Terrasmarkt Konfigurator</h3>
+      <div class="ba"><div class="b4"><small>Ohne System</small>Händler schicken Maße per WhatsApp oder Telefon, jemand tippt sie ab und rechnet den Zuschnitt.</div><div class="af"><small>Mit Akilly</small>Händler planen in 3D oder schicken die Nachricht wie gewohnt. Die KI füllt den Konfigurator vor, die Zuschnittliste entsteht automatisch.</div></div>
+      <a class="l" href="https://terrasmarkt.de/planen/konfigurator/" target="_blank" rel="noopener">Konfigurator ansehen</a></div>
+      <div class="vis"><div class="card"><div class="m">Dach 6,20 auf 3,50, drei Felder, anthrazit, VSG klar, zwei Seitenkeile.</div><div class="r"><b>Terrassendach</b><span>620 × 350 cm</span></div><div class="r"><b>Farbe</b><span>RAL 7016</span></div><div class="r"><b>Glas</b><span>VSG 8 mm</span></div><div class="r"><b>Seitenkeile</b><span>2 Stück</span></div></div></div></article>
+    <article class="case" id="nirvana"><div><div class="who">Restaurant und Café, Essen</div><h3>Nirvana: Restaurant-Software</h3>
+      <div class="ba"><div class="b4"><small>Ohne System</small>Reservierungen im Heft, Bestellungen auf Zetteln, Absagen in letzter Minute und keine Übersicht über den echten Gewinn.</div><div class="af"><small>Mit Akilly</small>Reservierung und Walk-in, Bestellung am Tisch per QR, Küche, Warteliste, Personal-App für Inhaber, Schichtleitung und Kellner, Kasse mit TSE und ein Bericht zum echten Gewinn. Gäste buchen und bestellen in Deutsch, Türkisch oder Englisch.</div></div>
+      <a class="l" href="/demo/">Restaurant-Demo öffnen</a><p class="season" data-until="2027-03-10">🌙 Saisonmodul bis Ramadan-Ende: Iftar-Reservierung mit Anzahlung, live bei Nirvana Essen. <a href="/iftar/">Ansehen</a></p></div>
+      <div class="vis g"><div class="ph"><img src="/img/r_guest.webp" alt="Gäste-App" loading="lazy"></div><div class="ph"><img src="/img/r_home.webp" alt="Inhaber-App" loading="lazy"></div></div></article>
+    <article class="case" id="premlux"><div><div class="who">Überdachungen nach Maß, Delbrück und Gelsenkirchen</div><h3>Premlux</h3>
+      <div class="ba"><div class="b4"><small>Ohne System</small>Anfragen ohne Fotos und Maße, viel Hin und Her bis zum Angebot.</div><div class="af"><small>Mit Akilly</small>Anfrage mit Foto-Upload, WhatsApp-Kontakt, Projektgalerie und Schneelastzonen-Rechner auf der Website.</div></div>
+      <a class="l" href="https://www.premlux.de/" target="_blank" rel="noopener">premlux.de</a></div>
+      <div class="vis"><div class="card"><b style="font:600 20px Gelasio">Kostenloses Angebot</b><p style="color:var(--mut);font-size:14.5px;margin:6px 0 10px">Maße, Wunschmodell, Foto der Terrasse</p><div class="r"><b>Foto</b><span>terrasse.jpg ✓</span></div><div class="r"><b>Schneelastzone</b><span>Zone 1</span></div><div class="r"><b>Kontakt</b><span>WhatsApp</span></div></div></div></article>
+  </div>
+</div></section>
+
+<section id="leistung" style="padding-top:0"><div class="w">
+  <div class="head"><h2>Alles aus einer Hand</h2><p>Kein Baukasten. Wir richten ein, schulen und bleiben Ansprechpartner.</p></div>
+  <div class="svc"><div><h3>KI, die mitliest</h3><p>Nachrichten, Fotos, PDFs und Sprache werden zu Bestellungen, Reservierungen oder Angeboten. Der Mensch bestätigt.</p></div><div><h3>Apps für das Team</h3><p>Auf dem Handy, ohne Installation. Jede häufige Aufgabe in drei Fingertipps.</p></div><div><h3>Websites, die verkaufen</h3><p>Mit Anfragestrecken, Rechnern und Zahlungen, verbunden mit Ihren Abläufen.</p></div></div>
+</div></section>
+</main>
+<section class="end" id="kontakt"><div class="w"><h2>Welcher Ablauf kostet Sie heute die meiste Zeit?</h2><p>Erzählen Sie es uns in 30 Minuten. Kostenlos, auf Deutsch, Türkisch oder Englisch.</p><a class="btn p" href="mailto:info@akilly.de?subject=Gespr%C3%A4ch">info@akilly.de</a></div></section>
+<footer><div class="w"><span>© 2026 Akilly, ein Angebot der Terras Vertriebs- und Marketing GmbH</span><span><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></span></div></footer>
+<script>document.querySelectorAll("[data-until]").forEach(e=>{if(new Date()>=new Date(e.dataset.until))e.remove()})</script></body></html>
