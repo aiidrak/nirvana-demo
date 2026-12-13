@@ -1,6 +1,9 @@
 // 3D salon (Nirvana demosundaki motorun aynısı). TB: masalar {id,s,z,x,y,w,h}
 let TB=[];let ZN={};
-const s3SetLayout=lay=>{TB=lay.tables.map(t=>({id:t.id,s:t.seats,z:t.zone,x:t.x,y:t.y,w:t.w,h:t.h,lab:t.label}));ZN={};(lay.zones||[]).forEach(z=>ZN[z.code]=z.name)};
+const s3SetLayout=lay=>{const nt=lay.tables.map(t=>({id:t.id,s:t.seats,z:t.zone,x:t.x,y:t.y,w:t.w,h:t.h,lab:t.label}));ZN={};(lay.zones||[]).forEach(z=>ZN[z.code]=z.name);
+ const sig=JSON.stringify(nt)+JSON.stringify(ZN);if(S3.sig&&S3.sig!==sig)s3Reset();S3.sig=sig;TB=nt};
+// Plan değişince 3D sahneyi baştan kur
+function s3Reset(){try{if(S3.O&&S3.O.stop)S3.O.stop();if(S3.wrap)S3.wrap.remove();const cv=S3.wrap&&S3.wrap.querySelector('canvas'),gl=cv&&(cv.getContext('webgl')||cv.getContext('experimental-webgl'));const x=gl&&gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){}S3.E=null;S3.O=null;S3.wrap=null;S3.lw=null;S3.rng={};S3.labels=[]}
 const zName=z=>pick(ZN[z]);
 const g=k=>({buf:{de:'Buffet',tr:'Büfe',en:'Buffet'},grill:{de:'Grill',tr:'Izgara',en:'Grill'},park:{de:'Parkplatz',tr:'Otopark',en:'Parking'}}[k]||{})[L]||k;
 const isoInfo=()=>{};

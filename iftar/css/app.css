@@ -98,3 +98,12 @@ h1,h2,h3{margin:0;line-height:1.2}h2{font-size:20px}h3{font-size:17px}p{margin:0
 .cbar{display:block;position:relative;height:8px;border-radius:8px;background:var(--card2);overflow:hidden;margin-bottom:4px}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}.cbar .w{background:#e0b23a}.cbar .p{background:var(--ok)}
 .mini{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mini button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 0;display:flex;flex-direction:column;align-items:center}.mini small{font-size:10px;color:var(--mut)}.mini button.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}.mini button.on small{color:inherit}.mini button.full{opacity:.45}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.times label{display:flex;align-items:center;gap:6px;font-size:13px}.times span{flex:1}.times .inp{padding:6px;font-size:14px;width:96px}
+/* Salon düzenleyici */
+.lysheet .lybox{flex:1;min-height:0;border-radius:14px;background:light-dark(#efe9df,#17191b);touch-action:none;overflow:hidden}
+.lybox svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.ly-hall{fill:light-dark(#fbf8f3,#22262a);stroke:var(--line);stroke-width:1.5}.ly-ter{fill:light-dark(#e6d6bf,#2c2620);stroke:#a57e57;stroke-dasharray:4 3}.ly-obs{fill:light-dark(#cfc8bc,#3a3f44)}.ly-door{fill:var(--pri)}
+.ly-lab{font:600 9px system-ui,sans-serif;fill:var(--mut);text-anchor:middle;dominant-baseline:middle}
+.ly-t{cursor:grab}.ly-t rect{stroke:rgba(0,0,0,.25);stroke-width:1}.ly-t.sel rect{stroke:#f2b53a;stroke-width:3}.ly-t.bad rect{stroke:#e5484d;stroke-width:3}
+.ly-n{font:800 10px system-ui,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}.ly-s{font:600 7px system-ui,sans-serif;fill:rgba(255,255,255,.85);text-anchor:middle;pointer-events:none}
+.ly-link{stroke:#f2b53a;stroke-width:2;stroke-dasharray:3 2;opacity:.8}
+.lyed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}

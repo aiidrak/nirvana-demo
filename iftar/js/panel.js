@@ -199,6 +199,7 @@ async function setView() {
   const inp = (id, v, t, type = 'text') => `<div class="fld"><label for="${id}">${esc(t)}</label><input id="${id}" class="inp" type="${type}" value="${esc(v ?? '')}"></div>`;
   shell(`<h2 style="margin:10px 0 12px">${esc(T('setT'))}</h2>
    ${chk.length ? `<div class="card" style="border-color:var(--warn);background:var(--warnBg);margin-bottom:12px"><b>⚠️ ${esc(T('check'))}</b><p class="sm">${chk.map(esc).join(' · ')}</p></div>` : ''}
+   <button class="crow" data-layout style="margin-bottom:12px"><span style="font-size:24px">🪑</span><span class="sp"><b>${esc(T('lyBtn'))}</b><br><small>${esc(T('lyBtnS'))}</small></span><span class="mut">›</span></button>
    <div class="card">${tg('sOn', d.on !== false, T('setRam'))}</div>
    <div class="sec">${esc(T('setDep'))}</div><div class="card">${tg('sDep', dep.on !== false, T('setDepOn'))}${tg('sFull', dep.full !== false, T('setFull'))}
     <div class="row" style="margin-top:10px">${inp('sPer', ((dep.per_cents ?? 1000) / 100).toFixed(2), T('setPer') + ' (€)', 'number')}${inp('sHrs', dep.hours ?? 24, T('setHours'), 'number')}</div></div>
@@ -298,6 +299,7 @@ document.addEventListener('click', e => {
   }
   const me = t.closest('[data-medit]'); if (me) return menuSheet(me.dataset.medit);
   if (t.closest('[data-madd]')) return menuSheet(null);
+  const ly = t.closest('[data-layout]'); if (ly) return run(ly, openLayout);
   if (t.closest('[data-logout]')) { if (!LIVE) { Mock.reset(); return location.reload() } return API.client().auth.signOut().then(() => location.reload()) }
 });
 

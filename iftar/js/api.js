@@ -185,6 +185,17 @@ const Mock = (() => {
     staff_settings() { return { data: S(), menus: D.menus, iftar: D.iftar, zones: D.zones, me: 'me', staff: role() === 'owner' ? D.staff : null } },
     staff_save_settings({ p }) { for (const k in p) S()[k] = p[k]; save() },
     staff_save_menu({ p }) { if (p.id) { const i = D.menus.findIndex(m => m.id === p.id); if (p.delete) { D.menus.splice(i, 1); save(); return p.id } Object.assign(D.menus[i], p); save(); return p.id } const m = { id: uid(), descr: {}, active: true, kids: false, sort: 99, ...p }; D.menus.push(m); save(); return m.id },
+    staff_save_layout({ p }) {
+      const ids = p.tables.map(t => +t.id); if (new Set(ids).size !== ids.length) err('dup');
+      const busy = [...new Set(D.bookings.filter(b => ['active', 'seated'].includes(b.status) && b.night >= todayIso()).flatMap(b => b.tables).filter(x => !ids.includes(x)))];
+      if (busy.length) err('in_use ' + busy.join(','));
+      (p.zones || []).forEach(z => { const o = D.zones.find(x => x.code === z.code); o ? Object.assign(o, z) : D.zones.push({ ...z }) });
+      D.tables.forEach(t => { if (!ids.includes(t.id)) t.active = false });
+      p.tables.forEach(t => { const o = D.tables.find(x => x.id === +t.id), v = { id: +t.id, label: t.label || String(t.id), seats: +t.seats, zone: t.zone, x: Math.round(t.x), y: Math.round(t.y), w: Math.round(t.w), h: Math.round(t.h), active: true }; o ? Object.assign(o, v) : D.tables.push(v) });
+      D.combos = (p.combos || []).filter(c => c.every(x => ids.includes(+x))).map(c => c.map(Number).sort((a, b) => a - b));
+      D.zones = D.zones.filter(z => D.tables.some(t => t.zone === z.code) || (p.zones || []).some(x => x.code === z.code));
+      save(); return { tables: ids.length, seats: D.tables.filter(t => t.active).reduce((a, t) => a + t.seats, 0) };
+    },
     staff_save_iftar({ p }) { Object.assign(D.iftar, p); save() },
     staff_zone({ p_code, p_open }) { D.zones.find(z => z.code === p_code).open = p_open; save() },
     staff_block({ p_guest, p_level, p_reason, p_note }) { const g = D.guests.find(x => x.id === p_guest); g.blocked = p_level; g.block_reason = p_reason; g.block_note = p_note; save() },
