@@ -48,6 +48,9 @@ def build(lang):
     mods.append(f'<article class="mo own"><div><h3>{oh}</h3><p>{op}</p></div><a class="btn o" href="#kontakt">{octa}</a></article>')
     v["mods_cards"] = "".join(mods)
     v["cust_rows"] = "".join(f'<tr><td>{n}</td><td>{b}</td><td>{w}</td><td><a href="{u}" target="_blank" rel="noopener">{l}</a></td></tr>' for n, b, w, u, l in C.CUST[lang])
+    v["jtl_cards"] = "".join(
+        f'<article><span class="badge live">{C.JTL_STATUS[lang]}</span><h3>{h}</h3><p>{p}</p><div class="via wi"><small>{v["jtl_with"]}</small>{wi}</div><div class="via wo"><small>{v["jtl_without"]}</small>{wo}</div></article>'
+        for h, p, wi, wo in C.JTL_MODS[lang])
     v["prin_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in C.PRIN[lang])
     # Assistent
     k = dict(C.CHAT[lang])

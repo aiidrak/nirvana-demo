@@ -44,9 +44,9 @@ T = {
  "hero_cta1": {"de": "Assistent fragen", "tr": "Asistana sor", "en": "Ask the assistant"},
  "hero_cta2": {"de": "So funktioniert es", "tr": "Nasıl çalışır", "en": "How it works"},
  "hero_proof": {
-  "de": "Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> und live in einem Restaurant in Essen.",
-  "tr": "Toptancı <b>Terrasmarkt</b>'ta her gün kullanılıyor; Essen'de bir restoranda canlı çalışıyor.",
-  "en": "In daily use at the wholesaler <b>Terrasmarkt</b>, and live in a restaurant in Essen."},
+  "de": "Im täglichen Einsatz beim Großhändler <b>Terrasmarkt</b> mit über 60 Fachbetrieben, bei <b>Premlux</b> und live in einem Restaurant in Essen.",
+  "tr": "Toptancı <b>Terrasmarkt</b>'ta 60'tan fazla bayiyle ve <b>Premlux</b>'ta her gün kullanılıyor; Essen'de bir restoranda canlı çalışıyor.",
+  "en": "In daily use at the wholesaler <b>Terrasmarkt</b> with more than 60 trade partners and at <b>Premlux</b>, and live in a restaurant in Essen."},
  "feed_label": {"de": "Beispiel: eingehende Nachrichten werden automatisch erkannt", "tr": "Örnek: gelen mesajlar otomatik tanınır", "en": "Example: incoming messages are recognised automatically"},
  "feed_today": {"de": "Eingang heute · Beispiele", "tr": "Bugün gelenler · örnekler", "en": "Today's inbox · examples"},
 
@@ -84,9 +84,9 @@ T = {
   "en": "Snap the receipt, done. Akilly turns it into a clean PDF, sends it to your tax adviser and prepares the booking. For every business, from kiosk to trade."},
  "bk_status_h": {"de": "Ehrlicher Stand: Dieses Modul entwickeln wir gerade.", "tr": "Dürüst durum: Bu modül şu anda geliştiriliyor.", "en": "Honest status: we are building this module right now."},
  "bk_status_p": {
-  "de": "Beim Großhändler Terrasmarkt läuft der Kern schon im Alltag: Eingangsrechnungen lesen, an DATEV übergeben und mit der Bank abgleichen. Neu ist die Version für jeden Betrieb, mit Belegfoto vom Handy. Wir suchen Pilotbetriebe, die von Anfang an mitreden.",
-  "tr": "Çekirdeği toptancı Terrasmarkt'ta günlük işte çalışıyor: gelen faturaları okuma, DATEV'e aktarma ve bankayla eşleştirme. Yeni olan, telefondan fiş fotoğrafıyla her işletmeye uygun sürüm. En baştan söz sahibi olacak pilot işletmeler arıyoruz.",
-  "en": "The core already runs day to day at the wholesaler Terrasmarkt: reading incoming invoices, handing them to DATEV and matching them with the bank. What's new is the version for every business, with a receipt photo from your phone. We're looking for pilot businesses who want a say from day one."},
+  "de": "Beim Großhändler Terrasmarkt läuft der Kern schon im Alltag: Eingangsrechnungen lesen, an DATEV übergeben und mit der Bank abgleichen. Das geht mit oder ohne JTL. Neu ist die Version für jeden Betrieb, mit Belegfoto vom Handy. Wir suchen Pilotbetriebe, die von Anfang an mitreden.",
+  "tr": "Çekirdeği toptancı Terrasmarkt'ta günlük işte çalışıyor: gelen faturaları okuma, DATEV'e aktarma ve bankayla eşleştirme. Bu JTL'li ya da JTL'siz olur. Yeni olan, telefondan fiş fotoğrafıyla her işletmeye uygun sürüm. En baştan söz sahibi olacak pilot işletmeler arıyoruz.",
+  "en": "The core already runs day to day at the wholesaler Terrasmarkt: reading incoming invoices, handing them to DATEV and matching them with the bank. This works with or without JTL. What's new is the version for every business, with a receipt photo from your phone. We're looking for pilot businesses who want a say from day one."},
  "bk_mail_subject": {"de": "Pilotbetrieb%20Buchhaltung", "tr": "Muhasebe%20pilot%20i%C5%9Fletme", "en": "Bookkeeping%20pilot"},
  "bk_cta": {"de": "Als Pilotbetrieb melden", "tr": "Pilot işletme olarak başvur", "en": "Join as a pilot"},
  "bk_anim_title": {"de": "Beleg erfassen", "tr": "Fiş ekle", "en": "Add receipt"},
@@ -333,19 +333,22 @@ SEASON = {
 MODS = {
  "de": [("Restaurant-Software", "Live: Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan. Als Prototyp: Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse und Gewinnauswertung.", "live", "Reservierung live in Essen, Rest Prototyp", True),
   ("Großhandel und Handwerk", "3D-Konfigurator, Prüfregeln, Material- und Zuschnittliste, Händlerportal und KI-Bestellannahme.", "live", "Im Einsatz bei Terrasmarkt", False),
-  ("Websites", "Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie, verbunden mit Ihren Abläufen.", "info", "Auf Anfrage", False),
+  ("Websites", "Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie, verbunden mit Ihren Abläufen.", "live", "Im Einsatz bei Premlux", False),
+  ("CRM", "Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board und KI-Assistent. <a href=\"#jtl\">Mehr</a>", "live", "Im Einsatz bei Terrasmarkt", False),
   ("Buchhaltung für alle", "Beleg fotografieren, PDF an die Steuerberatung, Buchung vorbereitet. <a href=\"#buchhaltung\">Mehr erfahren</a>", "dev", "In Entwicklung, Pilotbetriebe gesucht", False),
   ("Kiosk und Einzelhandel", "Warenwirtschaft am Handy, Anbindung an Ihre Kasse, Nachbestellung aus Regalfoto und Verkaufszahlen.", "dev", "In Entwicklung, Pilotbetriebe gesucht", False),
   ("Friseur und Barbershop", "Online-Termine, Kundenkarte, Erinnerungen gegen leere Stühle.", "dev", "In Entwicklung, Pilotbetriebe gesucht", False)],
  "tr": [("Restoran yazılımı", "Canlı: kaporalı online rezervasyon, misafir linki ve 3D salon planı. Prototip: bekleme listesi, misafir kartı, TSE'li kasanıza bağlantı ve kâr analizi.", "live", "Rezervasyon Essen'de canlı, gerisi prototip", True),
   ("Toptan ve zanaat", "3D konfigüratör, kontrol kuralları, malzeme ve kesim listesi, bayi portalı ve yapay zekâyla sipariş alma.", "live", "Terrasmarkt'ta kullanılıyor", False),
-  ("Web siteleri", "Fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri; iş akışlarınıza bağlı.", "info", "Talep üzerine", False),
+  ("Web siteleri", "Fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri; iş akışlarınıza bağlı.", "live", "Premlux'ta kullanılıyor", False),
+  ("CRM", "Müşterinin tüm geçmişi tek ekranda, sipariş ritmine göre hatırlatma, teklif panosu ve yapay zekâ asistanı. <a href=\"#jtl\">Ayrıntı</a>", "live", "Terrasmarkt'ta kullanılıyor", False),
   ("Herkes için muhasebe", "Fişi fotoğrafla, PDF mali müşavire, kayıt hazır. <a href=\"#buchhaltung\">Ayrıntılar</a>", "dev", "Geliştiriliyor, pilot işletme aranıyor", False),
   ("Büfe ve perakende", "Telefonda stok yönetimi, kasanıza bağlantı, raf fotoğrafı ve satışlardan yeniden sipariş.", "dev", "Geliştiriliyor, pilot işletme aranıyor", False),
   ("Kuaför ve berber", "Online randevu, müşteri kartı, boş koltuklara karşı hatırlatmalar.", "dev", "Geliştiriliyor, pilot işletme aranıyor", False)],
  "en": [("Restaurant software", "Live: online booking with deposit, guest link and 3D floor plan. Prototype: waitlist, guest file, connection to your TSE till and profit reports.", "live", "Booking live in Essen, rest prototype", True),
   ("Wholesale and trades", "3D configurator, check rules, material and cutting lists, dealer portal and AI order intake.", "live", "In use at Terrasmarkt", False),
-  ("Websites", "Enquiries with photo upload, WhatsApp, calculators and galleries, connected to your workflows.", "info", "On request", False),
+  ("Websites", "Enquiries with photo upload, WhatsApp, calculators and galleries, connected to your workflows.", "live", "In use at Premlux", False),
+  ("CRM", "Full customer history on one screen, reminders by order rhythm, quote board and AI assistant. <a href=\"#jtl\">More</a>", "live", "In use at Terrasmarkt", False),
   ("Bookkeeping for everyone", "Snap the receipt, PDF to your tax adviser, booking prepared. <a href=\"#buchhaltung\">Learn more</a>", "dev", "In development, pilots wanted", False),
   ("Kiosk and retail", "Stock on your phone, connection to your till, reordering from a shelf photo and sales figures.", "dev", "In development, pilots wanted", False),
   ("Hairdresser and barber", "Online appointments, customer card, reminders against empty chairs.", "dev", "In development, pilots wanted", False)],
@@ -357,9 +360,12 @@ MOD_OWN = {
 }
 
 CUST = {
- "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung, Belegvorbereitung für die Buchhaltung.", "https://www.terrasmarkt.de/", "Ansehen"),],
- "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten yapay zekâyla sipariş, üretim ve depo uygulaması, ERP bağlantısı, muhasebe için belge hazırlığı.", "https://www.terrasmarkt.de/", "Gör"),],
- "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Dealer portal, 3D configurator, AI order intake from text, PDF, Excel and voice, production and warehouse app, ERP connection, document preparation for bookkeeping.", "https://www.terrasmarkt.de/", "View"),],
+ "de": [("Terrasmarkt", "Großhandel, Dinslaken", "Händlerportal, 3D-Konfigurator, KI-Bestellannahme aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, ERP-Anbindung an JTL, Belegvorbereitung für die Buchhaltung. Über 60 Fachbetriebe arbeiten mit den Systemen.", "https://www.terrasmarkt.de/", "Ansehen"),
+  ("Premlux", "Überdachungen, NRW", "Website mit Foto-Anfrage, WhatsApp, Projektgalerie und Schneelastzonen-Rechner.", "https://www.premlux.de/", "Ansehen")],
+ "tr": [("Terrasmarkt", "Toptan, Dinslaken", "Bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten yapay zekâyla sipariş, üretim ve depo uygulaması, JTL bağlantısı, muhasebe için belge hazırlığı. 60'tan fazla bayi sistemlerle çalışıyor.", "https://www.terrasmarkt.de/", "Gör"),
+  ("Premlux", "Çatı sistemleri, NRW", "Fotoğraflı talep, WhatsApp, proje galerisi ve kar yükü bölgesi hesaplayıcılı web sitesi.", "https://www.premlux.de/", "Gör")],
+ "en": [("Terrasmarkt", "Wholesale, Dinslaken", "Dealer portal, 3D configurator, AI order intake from text, PDF, Excel and voice, production and warehouse app, JTL connection, document preparation for bookkeeping. More than 60 trade partners work with the systems.", "https://www.terrasmarkt.de/", "View"),
+  ("Premlux", "Patio roofs, NRW", "Website with photo enquiry, WhatsApp, project gallery and snow-load zone calculator.", "https://www.premlux.de/", "View")],
 }
 
 PRIN = {
@@ -384,9 +390,9 @@ BRANCHES = [
   "tr": {"l": "Etkinlik ve düğün salonu", "today": [], "adapt": ["Masa atamalı 3D salon planı", "Kaporalı rezervasyon", "Düğün ve davetler için oturma planı"], "dev": ["Herkes için muhasebe"], "note": ""},
   "en": {"l": "Event venue & hall", "today": [], "adapt": ["3D floor plan with table assignment", "Booking with deposit", "Seating plans for weddings and parties"], "dev": ["Bookkeeping for everyone"], "note": ""}},
  {"id": "wholesale", "kw": ["großhandel", "grosshandel", "wholesale", "toptan", "händler", "haendler", "bayi", "dealer", "terrassendach", "überdachung", "ueberdachung", "carport", "lager", "distributor"],
-  "de": {"l": "Großhandel", "today": ["3D-Konfigurator mit Prüfregeln", "Material- und Zuschnittliste als PDF", "Händlerportal", "KI-Bestellannahme aus Text, PDF, Excel, Bild, Sprache", "Produktions- und Lager-App, ERP-Anbindung", "Eingangsrechnungen lesen, an DATEV übergeben, mit der Bank abgleichen"], "adapt": ["Konfigurator für Ihre Produkte und Regeln"], "dev": ["Buchhaltung für alle"], "note": "Läuft bei Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigurator ansehen</a>"},
-  "tr": {"l": "Toptan ticaret", "today": ["Kontrol kurallı 3D konfigüratör", "PDF malzeme ve kesim listesi", "Bayi portalı", "Metin, PDF, Excel, resim ve sesten sipariş alma", "Üretim ve depo uygulaması, ERP bağlantısı", "Gelen faturaları okuma, DATEV'e aktarma, bankayla eşleştirme"], "adapt": ["Sizin ürünlerinize ve kurallarınıza göre konfigüratör"], "dev": ["Herkes için muhasebe"], "note": "Terrasmarkt'ta çalışıyor. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigüratörü gör</a>"},
-  "en": {"l": "Wholesale", "today": ["3D configurator with check rules", "Material and cutting lists as PDF", "Dealer portal", "AI order intake from text, PDF, Excel, image, voice", "Production and warehouse app, ERP connection", "Reading incoming invoices, handing over to DATEV, matching with the bank"], "adapt": ["A configurator for your products and rules"], "dev": ["Bookkeeping for everyone"], "note": "Running at Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">See the configurator</a>"}},
+  "de": {"l": "Großhandel", "today": ["3D-Konfigurator mit Prüfregeln", "Material- und Zuschnittliste als PDF", "Händlerportal", "KI-Bestellannahme aus Text, PDF, Excel, Bild, Sprache", "Produktions- und Lager-App, ERP-Anbindung", "Eingangsrechnungen lesen, an DATEV übergeben, mit der Bank abgleichen"], "adapt": ["Konfigurator für Ihre Produkte und Regeln", "Direkte Anbindung an Ihre JTL-Wawi", "CRM für Anfragen und Angebote"], "dev": ["Buchhaltung für alle"], "note": "Läuft bei Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigurator ansehen</a>"},
+  "tr": {"l": "Toptan ticaret", "today": ["Kontrol kurallı 3D konfigüratör", "PDF malzeme ve kesim listesi", "Bayi portalı", "Metin, PDF, Excel, resim ve sesten sipariş alma", "Üretim ve depo uygulaması, ERP bağlantısı", "Gelen faturaları okuma, DATEV'e aktarma, bankayla eşleştirme"], "adapt": ["Sizin ürünlerinize ve kurallarınıza göre konfigüratör", "JTL-Wawi'nize doğrudan bağlantı", "Talepler ve teklifler için CRM"], "dev": ["Herkes için muhasebe"], "note": "Terrasmarkt'ta çalışıyor. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Konfigüratörü gör</a>"},
+  "en": {"l": "Wholesale", "today": ["3D configurator with check rules", "Material and cutting lists as PDF", "Dealer portal", "AI order intake from text, PDF, Excel, image, voice", "Production and warehouse app, ERP connection", "Reading incoming invoices, handing over to DATEV, matching with the bank"], "adapt": ["A configurator for your products and rules", "Direct connection to your JTL-Wawi", "CRM for enquiries and quotes"], "dev": ["Bookkeeping for everyone"], "note": "Running at Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">See the configurator</a>"}},
  {"id": "trade", "kw": ["handwerk", "handwerker", "montage", "fenster", "tür", "tuer", "zaun", "metallbau", "tischler", "schreiner", "fliesen", "maler", "dachdecker", "elektriker", "sanitär", "sanitaer", "zanaat", "usta", "tadilat", "insaat", "inşaat", "pencere", "kapi", "kapı", "tradesman", "craftsman", "carpenter", "builder", "plumber", "electrician"],
   "de": {"l": "Handwerk & Montage", "today": ["Website mit Foto-Anfrage und WhatsApp"], "adapt": ["Konfigurator und Angebot für Ihre Produkte, z. B. Fenster, Türen, Zäune", "Aufträge aus Sprachnachricht oder Foto vorbereiten", "Prüfregeln für Maße und Machbarkeit"], "dev": ["Buchhaltung für alle"], "note": "Die Technik dafür läuft schon im Großhandel. Für Ihr Gewerk passen wir Regeln und Produkte an."},
   "tr": {"l": "Zanaat ve montaj", "today": ["Fotoğraflı talep ve WhatsApp'lı web sitesi"], "adapt": ["Ürünleriniz için konfigüratör ve teklif, ör. pencere, kapı, çit", "Sesli mesaj ya da fotoğraftan iş hazırlama", "Ölçü ve uygulanabilirlik kuralları"], "dev": ["Herkes için muhasebe"], "note": "Bunun teknolojisi toptan ticarette zaten çalışıyor. Sizin işinize göre kuralları ve ürünleri uyarlarız."},
@@ -420,7 +426,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Andere Branche"}, {"id": "home", "l": "Übersicht"}, {"id": "contact", "l": "Gespräch vereinbaren"}],
   "a": {
    "home": "<p>Was möchten Sie wissen?</p>",
-   "today": "<p>Das läuft heute im echten Betrieb:</p>" + ul(["<b>Großhandel (Terrasmarkt):</b> Händlerportal, 3D-Konfigurator, Bestellung aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, Belegvorbereitung für die Buchhaltung", "<b>Restaurants:</b> Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan, live in einem Restaurant in Essen", "<b>KI:</b> Nachrichten, Fotos und Sprachnachrichten verstehen; Saalplan-Entwurf aus Fotos oder Video"]),
+   "today": "<p>Das läuft heute im echten Betrieb:</p>" + ul(["<b>Großhandel (Terrasmarkt):</b> Händlerportal, 3D-Konfigurator, Bestellung aus Text, PDF, Excel und Sprache, Produktions- und Lager-App, Belegvorbereitung für die Buchhaltung, Anbindung an JTL", "<b>Websites</b> mit Foto-Anfrage, WhatsApp und Rechnern (Premlux)", "<b>Restaurants:</b> Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan, live in einem Restaurant in Essen", "<b>KI:</b> Nachrichten, Fotos und Sprachnachrichten verstehen; Saalplan-Entwurf aus Fotos oder Video"]),
    "dev": "<p>Daran arbeiten wir gerade, ehrlich als <b>in Entwicklung</b>:</p>" + ul(["<b>Buchhaltung für alle:</b> Beleg-Foto → PDF → Steuerberatung → Buchung. <a href=\"#buchhaltung\">Mehr</a>", "<b>Restaurant-Prototyp:</b> Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse, Gewinnauswertung (<a href=\"/demo/\">Demo</a>)", "<b>Kiosk und Einzelhandel:</b> Warenwirtschaft, Kassenanbindung, Nachbestellung aus Regalfoto", "<b>Arabisch</b> als weitere Sprache", "<b>Friseur und Barbershop:</b> Online-Termine, Kundenkarte, Erinnerungen"]) + "<p>Wir nennen kein Datum und suchen Pilotbetriebe.</p>",
    "branches": "<p>In welcher Branche sind Sie? Tippen Sie oder schreiben Sie es einfach.</p>",
    "contact": "<p>Gern! 30 Minuten, kostenlos und unverbindlich:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Gespr%C3%A4ch%20mit%20Akilly\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">02064 4571335</a>"]),
@@ -434,7 +440,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Başka sektör"}, {"id": "home", "l": "Genel bakış"}, {"id": "contact", "l": "Görüşme ayarla"}],
   "a": {
    "home": "<p>Ne öğrenmek istersiniz?</p>",
-   "today": "<p>Bugün gerçek işletmelerde çalışanlar:</p>" + ul(["<b>Toptan (Terrasmarkt):</b> bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten sipariş, üretim ve depo uygulaması, muhasebe için belge hazırlığı", "<b>Restoranlar:</b> kaporalı online rezervasyon, misafir linki ve 3D salon planı, Essen'de bir restoranda canlı", "<b>Yapay zekâ:</b> mesaj, fotoğraf ve sesli mesajları anlama; fotoğraf ya da videodan salon planı taslağı"]),
+   "today": "<p>Bugün gerçek işletmelerde çalışanlar:</p>" + ul(["<b>Toptan (Terrasmarkt):</b> bayi portalı, 3D konfigüratör, metin, PDF, Excel ve sesten sipariş, üretim ve depo uygulaması, muhasebe için belge hazırlığı, JTL bağlantısı", "Fotoğraflı talep, WhatsApp ve hesaplayıcılı <b>web siteleri</b> (Premlux)", "<b>Restoranlar:</b> kaporalı online rezervasyon, misafir linki ve 3D salon planı, Essen'de bir restoranda canlı", "<b>Yapay zekâ:</b> mesaj, fotoğraf ve sesli mesajları anlama; fotoğraf ya da videodan salon planı taslağı"]),
    "dev": "<p>Şu anda üzerinde çalıştıklarımız, dürüstçe <b>geliştiriliyor</b>:</p>" + ul(["<b>Herkes için muhasebe:</b> fiş fotoğrafı → PDF → mali müşavir → kayıt. <a href=\"#buchhaltung\">Ayrıntı</a>", "<b>Restoran prototipi:</b> bekleme listesi, misafir kartı, TSE'li kasanıza bağlantı, kâr analizi (<a href=\"/demo/\">demo</a>)", "<b>Büfe ve perakende:</b> stok, kasa bağlantısı, raf fotoğrafından sipariş", "Ek dil olarak <b>Arapça</b>", "<b>Kuaför ve berber:</b> online randevu, müşteri kartı, hatırlatmalar"]) + "<p>Tarih vermiyoruz; pilot işletmeler arıyoruz.</p>",
    "branches": "<p>Hangi sektördesiniz? Dokunun ya da yazın.</p>",
    "contact": "<p>Memnuniyetle! 30 dakika, ücretsiz ve bağlayıcı değil:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Akilly%20ile%20g%C3%B6r%C3%BC%C5%9Fme\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">+49 2064 4571335</a>"]),
@@ -448,7 +454,7 @@ CHAT = {
   "after": [{"id": "branches", "l": "Another trade"}, {"id": "home", "l": "Overview"}, {"id": "contact", "l": "Book a call"}],
   "a": {
    "home": "<p>What would you like to know?</p>",
-   "today": "<p>Running in real businesses today:</p>" + ul(["<b>Wholesale (Terrasmarkt):</b> dealer portal, 3D configurator, orders from text, PDF, Excel and voice, production and warehouse app, document preparation for bookkeeping", "<b>Restaurants:</b> online booking with deposit, guest link and 3D floor plan, live in a restaurant in Essen", "<b>AI:</b> understanding messages, photos and voice notes; floor plan drafts from photos or video"]),
+   "today": "<p>Running in real businesses today:</p>" + ul(["<b>Wholesale (Terrasmarkt):</b> dealer portal, 3D configurator, orders from text, PDF, Excel and voice, production and warehouse app, document preparation for bookkeeping, JTL connection", "<b>Websites</b> with photo enquiries, WhatsApp and calculators (Premlux)", "<b>Restaurants:</b> online booking with deposit, guest link and 3D floor plan, live in a restaurant in Essen", "<b>AI:</b> understanding messages, photos and voice notes; floor plan drafts from photos or video"]),
    "dev": "<p>What we're working on now, honestly labelled <b>in development</b>:</p>" + ul(["<b>Bookkeeping for everyone:</b> receipt photo → PDF → tax adviser → booking. <a href=\"#buchhaltung\">More</a>", "<b>Restaurant prototype:</b> waitlist, guest file, connection to your TSE till, profit reports (<a href=\"/demo/\">demo</a>)", "<b>Kiosk and retail:</b> stock, till connection, reordering from a shelf photo", "<b>Arabic</b> as another language", "<b>Hairdresser and barber:</b> online appointments, customer card, reminders"]) + "<p>We don't give dates, and we're looking for pilot businesses.</p>",
    "branches": "<p>What's your trade? Tap or just type it.</p>",
    "contact": "<p>Happy to! 30 minutes, free and without obligation:</p>" + ul(["<a href=\"mailto:info@akilly.de?subject=Call%20with%20Akilly\">info@akilly.de</a>", "<a href=\"tel:+4920644571335\">+49 2064 4571335</a>"]),
@@ -495,9 +501,9 @@ TOPICS = [
   "tr": "<p>Akilly kendi kasasını satmaz. Hedef, kullandığınız TSE'li kasaya bağlanmak (bugün demoda prototip); kaporalar kasada Anzahlung olarak işlenir.</p>",
   "en": "<p>Akilly doesn't sell its own till. The goal is to connect your existing TSE till (a prototype in the demo today); deposits are recorded there as deposits.</p>"},
  {"kw": ["website", "webseite", "homepage", "web sitesi", "internet sitesi", "site"],
-  "de": "<p>Wir bauen Websites, die mit Ihren Abläufen verbunden sind: Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie.</p>",
-  "tr": "<p>İş akışlarınıza bağlı web siteleri yapıyoruz: fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri.</p>",
-  "en": "<p>We build websites connected to your workflows: enquiries with photo upload, WhatsApp, calculators and galleries.</p>"},
+  "de": "<p>Wir bauen Websites, die mit Ihren Abläufen verbunden sind: Anfrage mit Foto-Upload, WhatsApp, Rechner und Galerie Beispiel: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>",
+  "tr": "<p>İş akışlarınıza bağlı web siteleri yapıyoruz: fotoğraf yüklemeli talep, WhatsApp, hesaplayıcı ve galeri Örnek: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>",
+  "en": "<p>We build websites connected to your workflows: enquiries with photo upload, WhatsApp, calculators and galleries Example: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>"},
  {"kw": ["konfigurator", "konfigüratör", "konfiguartor", "configurator"],
   "de": "<p>Der 3D-Konfigurator läuft bei Terrasmarkt: Planen in 3D, automatische Prüfung, Zuschnittliste als PDF. <a href=\"#konfigurator\">Mehr</a></p>",
   "tr": "<p>3D konfigüratör Terrasmarkt'ta çalışıyor: 3D planlama, otomatik kontrol, PDF kesim listesi. <a href=\"#konfigurator\">Ayrıntı</a></p>",
@@ -507,3 +513,59 @@ TOPICS = [
  {"kw": ["was kann", "funktionen", "neler yap", "ne yapabil", "özellik", "ozellik", "what can", "features"], "id": "today"},
  {"kw": ["hallo", "hi ", "hey", "merhaba", "selam", "hello", "guten tag"], "id": "home"},
 ]
+
+# ---------------- Module aus der Praxis (Terrasmarkt), mit oder ohne JTL ----------------
+T.update({
+ "nav_jtl": {"de": "Für JTL", "tr": "JTL için", "en": "For JTL"},
+ "jtl_eyebrow": {"de": "Im Einsatz beim Großhändler Terrasmarkt", "tr": "Toptancı Terrasmarkt'ta kullanılıyor", "en": "In use at the wholesaler Terrasmarkt"},
+ "jtl_h": {"de": "Module aus der Praxis. Mit oder ohne JTL.", "tr": "Sahada çalışan modüller. JTL'li ya da JTL'siz.", "en": "Modules proven in practice. With or without JTL."},
+ "jtl_p": {
+  "de": "Was bei Terrasmarkt täglich läuft, bieten wir als acht einzelne Module an. Alle laufen dort heute mit JTL-Wawi: Nutzen Sie JTL, sind wir am schnellsten bei Ihnen. Sie bestellen, lagern und buchen weiter in JTL, Akilly bereitet die Arbeit aus Nachricht, Foto und Sprache vor. Ohne JTL passen wir dieselben Module an Ihre Abläufe an.",
+  "tr": "Terrasmarkt'ta her gün çalışanları sekiz ayrı modül olarak sunuyoruz. Hepsi orada bugün JTL-Wawi ile çalışıyor: JTL kullanıyorsanız en hızlı biz kurarız. Sipariş, stok ve muhasebe JTL'de kalır; Akilly işi mesaj, fotoğraf ve sesten hazırlar. JTL kullanmıyorsanız aynı modülleri sizin düzeninize uyarlarız.",
+  "en": "What runs daily at Terrasmarkt, we offer as eight individual modules. All of them run there today with JTL-Wawi: if you use JTL, we're fastest. You keep ordering, stocking and booking in JTL; Akilly prepares the work from messages, photos and voice. Without JTL we adapt the same modules to your processes."},
+ "jtl_q": {"de": "Nutzen Sie JTL-Wawi?", "tr": "JTL-Wawi kullanıyor musunuz?", "en": "Do you use JTL-Wawi?"},
+ "jtl_yes": {"de": "Ja, mit JTL", "tr": "Evet, JTL'li", "en": "Yes, with JTL"},
+ "jtl_no": {"de": "Nein, ohne JTL", "tr": "Hayır, JTL'siz", "en": "No, without JTL"},
+ "jtl_with": {"de": "Mit JTL", "tr": "JTL ile", "en": "With JTL"},
+ "jtl_without": {"de": "Ohne JTL", "tr": "JTL olmadan", "en": "Without JTL"},
+ "jtl_cta": {"de": "Passende Kombination besprechen", "tr": "Size uygun kombinasyonu konuşalım", "en": "Discuss the right combination"},
+ "jtl_mail_subject": {"de": "Module%20mit%20JTL", "tr": "JTL%20mod%C3%BClleri", "en": "Modules%20with%20JTL"},
+ "jtl_note": {"de": "JTL und JTL-Wawi sind Marken der JTL-Software-GmbH. Akilly ist ein eigenständiges Angebot.", "tr": "JTL ve JTL-Wawi, JTL-Software-GmbH'nin markalarıdır. Akilly bağımsız bir hizmettir.", "en": "JTL and JTL-Wawi are trademarks of JTL-Software-GmbH. Akilly is an independent offering."},
+})
+# (Titel, Text, mit JTL, ohne JTL, Status)
+JTL_MODS = {
+ "de": [("Händler- und Kundenportal", "Login, Schnellbestellung, Händlerpreise, Bestell- und Angebotsverfolgung, Lieferung und Versand, mehrsprachig.", "Artikel, Konditionen, Bestand und Belege kommen aus JTL; Bestellungen landen in JTL.", "Artikel und Preise aus Excel oder von Hand; Bestellungen kommen als E-Mail oder PDF. Wird angepasst."),
+  ("3D-Konfigurator", "3D-Planung nach Produktregeln, Prüfregeln, Teile- und Zuschnittliste, Angebot und Montageplan als PDF, Teilen-Link, AR.", "Preise und Teile mit JTL-Artikelnummern.", "Preise und Teile aus Ihrer eigenen Liste; Einrichtung je Produktfamilie."),
+  ("KI-Bestellung und Chat", "Bestellentwurf aus Text, PDF, Excel, Bild und Sprache; Kunden-Chat; Postfach sortieren und Antwortentwürfe. Ein Mensch gibt frei.", "Der Entwurf wird mit JTL-Artikeln abgeglichen und geht nach Freigabe nach JTL.", "Der Entwurf bleibt in Akilly und geht als PDF oder E-Mail raus."),
+  ("CRM und Büro", "Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board, KI-Assistent, Kundenprofil aus E-Mails, Vorlagen, Bestellzentrale, Händlerverwaltung, Newsletter.", "Kunden, Aufträge, Rechnungen und Zahlungen werden aus JTL gelesen.", "Mit Ihren eigenen Kunden- und Auftragsdaten. Wird angepasst."),
+  ("Produktion und Lager", "QR-Arbeitskarten, Zeiterfassung für Produktion und Fahrt, Kommissionierliste, Etikettendruck.", "Bestandskorrekturen gehen automatisch nach JTL.", "Ohne oder mit einfachem Bestand. Wird angepasst."),
+  ("Beschaffung", "Bestellung beim Lieferanten, Auftragsbestätigung und Lieferschein aus dem Foto lesen, Wareneingang freigeben.", "Wareneingang mit Preis und Bestand nach JTL.", "Belege lesen und abgleichen wie mit JTL; der Wareneingang bleibt in Akilly."),
+  ("Buchhaltung vorbereiten", "Eingangsrechnungen lesen (E-Rechnung und PDF), Preis-, Steuer- und Dublettenprüfung, Bankabgleich, Kassenbuch und Kartenzahlungen, Übergabe an DATEV und Steuerberatung.", "Rechnungen, Bar- und Kartenzahlungen werden mit JTL-Belegen abgeglichen.", "Beleg, Bank und DATEV brauchen kein JTL. Daraus entsteht „Buchhaltung für alle“."),
+  ("Website und Anfragen", "Produktseiten, Händlerbewerbung, Endkunden-Anfrage, Anfrage mit Foto, Ratgeber (Terrasmarkt, Premlux).", "Anfragen lassen sich mit der Büro-App verbinden.", "Läuft eigenständig.")],
+ "tr": [("Bayi ve müşteri portalı", "Giriş, hızlı sipariş, bayiye özel fiyat, sipariş ve teklif takibi, teslimat ve nakliye, çok dilli arayüz.", "Ürünler, kondisyonlar, stok ve belgeler JTL'den gelir; sipariş JTL'e düşer.", "Ürün ve fiyat listesi Excel'den ya da elle; sipariş e-posta veya PDF olarak gelir. Uyarlanır."),
+  ("3D konfigüratör", "Ürün kurallarıyla 3D planlama, kontrol kuralları, parça ve kesim listesi, teklif ve montaj planı PDF'i, paylaşım linki, AR.", "Fiyat ve parçalar JTL artikel numaralarıyla.", "Fiyat ve parçalar kendi listenizden; her ürün ailesi için kurulum."),
+  ("Yapay zekâyla sipariş ve sohbet", "Metin, PDF, Excel, resim ve sesten sipariş taslağı; müşteri sohbeti; gelen kutusunu sınıflandırma ve cevap taslağı. İnsan onaylar.", "Taslak JTL ürünleriyle eşleşir, onayla JTL'e gider.", "Taslak Akilly'de kalır, PDF veya e-posta olarak çıkar."),
+  ("CRM ve ofis", "Müşterinin tüm geçmişi tek ekranda, sipariş ritmine göre hatırlatma, teklif panosu, yapay zekâ asistanı, e-postalardan müşteri profili, şablonlar, sipariş merkezi, bayi yönetimi, bülten.", "Müşteri, sipariş, fatura ve ödeme JTL'den okunur.", "Kendi müşteri ve sipariş kayıtlarınızla. Uyarlanır."),
+  ("Üretim ve depo", "QR'lı iş kartları, üretim ve sürüş süre sayacı, toplama listesi, etiket yazdırma.", "Stok düzeltmesi JTL'e otomatik gider.", "Stoksuz ya da basit stokla. Uyarlanır."),
+  ("Tedarik", "Tedarikçiye sipariş, sipariş teyidi ve irsaliyeyi fotoğraftan okuma, mal girişi onayı.", "Mal girişi fiyat ve stokla JTL'e gider.", "Belge okuma ve eşleştirme aynı; mal girişi Akilly'de kalır."),
+  ("Muhasebe ön işleri", "Gelen faturayı okuma (e-fatura ve PDF), fiyat, KDV ve mükerrer kontrolü, banka eşleştirme, kasa defteri ve kart ödemeleri, DATEV'e ve mali müşavire gönderim.", "Fatura, nakit ve kart ödemeleri JTL belgeleriyle eşleşir.", "Belge, banka ve DATEV yolu JTL gerektirmez. \"Herkes için muhasebe\" bundan doğuyor."),
+  ("Web sitesi ve talepler", "Ürün sayfaları, bayi başvurusu, son müşteri talebi, fotoğraflı talep, bilgi yazıları (Terrasmarkt, Premlux).", "Talepler ofis uygulamasına bağlanabilir.", "Bağımsız çalışır.")],
+ "en": [("Dealer and customer portal", "Login, quick order, dealer prices, order and quote tracking, delivery and shipping, multilingual.", "Items, terms, stock and documents come from JTL; orders land in JTL.", "Items and prices from Excel or by hand; orders arrive as email or PDF. Adapted for you."),
+  ("3D configurator", "3D planning by product rules, check rules, parts and cutting list, quote and installation plan as PDF, share link, AR.", "Prices and parts with JTL item numbers.", "Prices and parts from your own list; set up per product family."),
+  ("AI ordering and chat", "Order drafts from text, PDF, Excel, image and voice; customer chat; inbox sorting and draft replies. A person approves.", "The draft is matched with JTL items and goes to JTL once approved.", "The draft stays in Akilly and goes out as PDF or email."),
+  ("CRM and office", "Full customer history on one screen, reminders by order rhythm, quote board, AI assistant, customer profile learned from emails, templates, order centre, dealer management, newsletter.", "Customers, orders, invoices and payments are read from JTL.", "With your own customer and order records. Adapted for you."),
+  ("Production and warehouse", "QR job cards, time tracking for production and driving, picking list, label printing.", "Stock corrections go to JTL automatically.", "Without stock or with simple stock. Adapted for you."),
+  ("Purchasing", "Orders to suppliers, reading order confirmations and delivery notes from a photo, approving goods receipt.", "Goods receipt with price and stock goes to JTL.", "Reading and matching documents works the same; goods receipt stays in Akilly."),
+  ("Bookkeeping prep", "Reading incoming invoices (e-invoice and PDF), price, VAT and duplicate checks, bank matching, cash book and card payments, handover to DATEV and your tax adviser.", "Invoices, cash and card payments are matched with JTL documents.", "Documents, bank and DATEV don't need JTL. This is where \"Bookkeeping for everyone\" comes from."),
+  ("Website and enquiries", "Product pages, dealer applications, end-customer enquiries, photo enquiries, guides (Terrasmarkt, Premlux).", "Enquiries can be linked to the office app.", "Runs on its own.")],
+}
+JTL_STATUS = {"de": "Mit JTL live bei Terrasmarkt", "tr": "JTL ile Terrasmarkt'ta canlı", "en": "Live with JTL at Terrasmarkt"}
+
+TOPICS.insert(0, {"kw": ["crm", "kundenverwaltung", "müşteri yönetimi", "musteri yonetimi", "customer management", "nachfassen", "follow-up", "takip"],
+  "de": "<p>Ja. Unser <b>CRM</b> läuft bei Terrasmarkt mit JTL: Kundenhistorie auf einem Bildschirm, Erinnerungen nach Bestellrhythmus, Angebots-Board, KI-Assistent und Kundenprofil aus E-Mails. Ohne JTL passen wir es an Ihre Daten an. Was Sie brauchen, besprechen wir im Gespräch. <a href=\"#kontakt\">Kontakt</a></p>",
+  "tr": "<p>Evet. <b>CRM</b>'imiz Terrasmarkt'ta JTL ile çalışıyor: müşterinin tüm geçmişi tek ekranda, sipariş ritmine göre hatırlatma, teklif panosu, yapay zekâ asistanı ve e-postalardan müşteri profili. JTL olmadan sizin verilerinize uyarlarız. Neye ihtiyacınız olduğunu görüşmede konuşuruz. <a href=\"#kontakt\">İletişim</a></p>",
+  "en": "<p>Yes. Our <b>CRM</b> runs at Terrasmarkt with JTL: full customer history on one screen, reminders by order rhythm, quote board, AI assistant and customer profiles learned from emails. Without JTL we adapt it to your data. We'll discuss what you need in a call. <a href=\"#kontakt\">Contact</a></p>"})
+TOPICS.insert(0, {"kw": ["jtl", "wawi", "warenwirtschaft"],
+  "de": "<p>Nutzen Sie <b>JTL-Wawi</b>? Dann verbinden wir unsere Module direkt damit: KI-Bestellannahme, Händlerportal, 3D-Konfigurator, Produktions- und Lager-App und Buchhaltung (Eingangsrechnungen → DATEV → Bankabgleich). Das läuft so bei Terrasmarkt. Ohne JTL passen wir dieselben Module an Ihre Abläufe an. <a href=\"#jtl\">Kombinationen ansehen</a></p>",
+  "tr": "<p><b>JTL-Wawi</b> mi kullanıyorsunuz? O zaman modüllerimizi doğrudan ona bağlarız: yapay zekâyla sipariş alma, bayi portalı, 3D konfigüratör, üretim ve depo uygulaması ve muhasebe (gelen fatura → DATEV → banka eşleştirme). Terrasmarkt'ta böyle çalışıyor. JTL kullanmıyorsanız aynı modülleri düzeninize uyarlarız. <a href=\"#jtl\">Kombinasyonları gör</a></p>",
+  "en": "<p>Using <b>JTL-Wawi</b>? Then we connect our modules directly to it: AI order intake, dealer portal, 3D configurator, production and warehouse app and bookkeeping (incoming invoices → DATEV → bank matching). That's how it runs at Terrasmarkt. Without JTL, we adapt the same modules to your processes. <a href=\"#jtl\">See the combinations</a></p>"})
