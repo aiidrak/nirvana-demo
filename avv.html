@@ -49,10 +49,10 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td
 <p>(1) Der Auftraggeber genehmigt die in Anlage 3 genannten Unterauftragsverarbeiter.</p>
 <p>(2) Der Auftraggeber erteilt eine allgemeine Genehmigung für weitere oder andere Unterauftragsverarbeiter. Akilly informiert den Auftraggeber mindestens 30 Tage vorher in Textform. Der Auftraggeber kann in dieser Frist aus wichtigem datenschutzrechtlichem Grund widersprechen. Können sich die Parteien nicht einigen, darf der Auftraggeber den Hauptvertrag zum Zeitpunkt des Wechsels kündigen.</p>
 <p>(3) Akilly legt jedem Unterauftragsverarbeiter vertraglich dieselben Datenschutzpflichten auf, die in diesem Vertrag stehen, und haftet gegenüber dem Auftraggeber für dessen Einhaltung.</p>
-<p>(4) Nicht als Unterauftragsverarbeitung gelten reine Nebenleistungen wie Telekommunikation oder die Zahlungsabwicklung durch Zahlungsdienste, die der Auftraggeber selbst beauftragt (z. B. Stripe, PayPal, Bank des Auftraggebers). Zahlungen gehen direkt an den Auftraggeber; Akilly verwahrt kein Geld und sieht keine Kartendaten.</p>
+<p>(4) Nicht als Unterauftragsverarbeitung gelten reine Nebenleistungen wie Telekommunikation oder die Zahlungsabwicklung durch Zahlungsdienste, die der Auftraggeber selbst beauftragt (z. B. Stripe, PayPal, Bank des Auftraggebers). Zahlungen gehen direkt an den Auftraggeber; Akilly verwahrt kein Geld und sieht keine Kartendaten. An diese Zahlungsdienste übergibt die Software nur die für die Zahlung nötigen Angaben (Buchungsnummer, Betrag, Datum).</p>
 
 <h2>6. Ort der Verarbeitung und Drittländer</h2>
-<p>(1) Die Datenbank mit den Daten des Auftraggebers liegt in einem Rechenzentrum in der EU.</p>
+<p>(1) Die Datenbank mit den Daten des Auftraggebers liegt in einem Rechenzentrum in der EU. Sicherungskopien liegen auf eigenen Systemen von Akilly in Deutschland.</p>
 <p>(2) Einige Unterauftragsverarbeiter haben ihren Sitz in den USA oder greifen von dort auf Daten zu (Anlage 3). Eine solche Übermittlung erfolgt nur, wenn die Voraussetzungen der Art. 44 ff. DSGVO erfüllt sind, insbesondere auf Grundlage des EU-US Data Privacy Framework oder der EU-Standardvertragsklauseln.</p>
 
 <h2>7. Rechte und Pflichten des Auftraggebers</h2>
@@ -104,7 +104,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td
 </ul>
 <h3>Verfügbarkeit und Belastbarkeit</h3>
 <ul>
-<li>Regelmäßige Sicherungen der Datenbank beim Hosting-Anbieter.</li>
+<li>Tägliche vollständige Sicherung der Datenbank über eine verschlüsselte Verbindung auf eigene Speichersysteme von Akilly in Deutschland (Firmenräume); täglich gespiegelt auf ein zweites, getrenntes Speichersystem.</li>
+<li>Jede Sicherung wird automatisch durch eine Test-Wiederherstellung geprüft.</li>
 <li>Überwachung und Schutzmaßnahmen der Infrastruktur durch den Hosting-Anbieter.</li>
 </ul>
 <h3>Datenschutz durch Technik und regelmäßige Überprüfung</h3>
@@ -120,6 +121,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td
 <tr><th>Anbieter</th><th>Leistung</th><th>Ort</th></tr>
 <tr><td>Supabase, Inc.</td><td>Datenbank, Anmeldung, Dateispeicher</td><td>Daten in der EU; Unternehmen in den USA, Standardvertragsklauseln</td></tr>
 <tr><td>GitHub, Inc.</td><td>Auslieferung der Web-Anwendung (GitHub Pages)</td><td>USA, EU-US Data Privacy Framework bzw. Standardvertragsklauseln</td></tr>
+<tr><td>Anthropic, PBC</td><td>KI-Auswertung von Fotos des Gastraums für den Tischplan-Entwurf; nur wenn der Auftraggeber die Funktion nutzt. Keine Gästedaten. Daten werden nicht zum Training verwendet.</td><td>USA, Standardvertragsklauseln</td></tr>
 <tr><td>jsDelivr</td><td>Auslieferung von Programmbibliotheken (CDN)</td><td>weltweites Netz, Betreiber in der EU</td></tr>
 </table>
 <p class="mut">Stand: Dezember 2026. Fragen zu diesem Vertrag: info@akilly.de</p>
