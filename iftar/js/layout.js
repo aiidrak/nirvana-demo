@@ -17,7 +17,7 @@ async function openLayout() {
   LY.z = JSON.parse(JSON.stringify(lay.zones)); LY.c = JSON.parse(JSON.stringify(lay.combos || [])); LY.sel = null; LY.dirty = false;
   LY.zone = (LY.z[0] || {}).code;
   const sh = sheet(`<h2>🪑 ${esc(T('lyT'))}</h2><p class="xs mut" id="lyS"></p>
-   <div class="row" style="gap:6px;margin:8px 0"><button class="btn sm" data-ly="add">＋ ${esc(T('lyAdd'))}</button><button class="btn sm g" data-ly="zones">${esc(T('setZones'))}</button><button class="btn sm g" data-ly="auto">🔗 ${esc(T('lyAuto'))}</button></div>
+   <div class="lytb"><button class="btn sm" data-ly="add">＋ ${esc(T('lyAdd'))}</button><button class="btn sm g" data-ly="zones">${esc(T('setZones'))}</button><button class="btn sm g" data-ly="auto">🔗 ${esc(T('lyAuto'))}</button><button class="btn sm g" data-ly="photo">📷 ${esc(T('lyPhoto'))}</button></div>
    <div id="lyBox" class="lybox"></div><div id="lyEd"></div>
    <div class="row" style="margin-top:10px"><button class="btn o" data-close>${esc(T('cancel'))}</button><button class="btn sp" data-ly="save">${esc(T('save'))}</button></div>`, 'full lysheet');
   sh.addEventListener('click', lyClick); sh.addEventListener('input', lyInput); sh.addEventListener('change', lyInput);
@@ -94,6 +94,7 @@ function lyClick(e) {
     LY.dirty = true; toast(T('lyAutoDone', { n })); lyDraw(); lyEditor(); return;
   }
   if (k === 'zones') return lyZones();
+  if (k === 'photo') return lyPhoto();
   if (k === 'save') return run(b, lySave);
   if (!t) return;
   if (k === 's-' || k === 's+') { t.seats = Math.max(1, Math.min(40, t.seats + (k === 's+' ? 1 : -1))); const [w, h] = sizeFor(t.seats, t.h > t.w); t.w = w; t.h = h; t.x = Math.min(t.x, ROOM.x1 - w); t.y = Math.min(t.y, ROOM.y1 - h) }
@@ -130,4 +131,73 @@ async function lySave() {
     if (m.startsWith('in_use')) return toast(T('e_in_use', { t: m.replace(/^in_use\s*/, '') }), 5000);
     throw e;
   }
+}
+
+// ───── Fotoğraf / videodan taslak plan ─────
+const LP = { imgs: [], res: null };
+function lyPhoto() {
+  const box = $('#lyEd');
+  const thumbs = LP.imgs.map((d, i) => `<span class="lpth"><img src="${d}" alt=""><button data-lp="rm" data-i="${i}" aria-label="${esc(T('del'))}">✕</button></span>`).join('');
+  let res = '';
+  if (LP.res) { const r = LP.res, s = r.tables.reduce((a, t) => a + t.seats, 0);
+    res = `<div class="note" style="margin-top:8px"><b>${esc(T('lpFound', { n: r.tables.length, s }))}</b>${r.notes ? '<br>' + esc(r.notes) : ''}</div>
+     <div class="row" style="margin-top:8px"><button class="btn sm" data-lp="replace">${esc(T('lpReplace'))}</button><button class="btn sm g" data-lp="addz">${esc(T('lpAdd'))}</button></div>` }
+  box.innerHTML = `<div class="lyed"><p class="b sm">📷 ${esc(T('lyPhoto'))}</p>
+   <p class="xs mut" style="margin:4px 0 8px">${esc(T('lpTips'))}</p>
+   <label class="btn sm o" style="cursor:pointer">＋ ${esc(T('lpPick'))}<input type="file" accept="image/*,video/*" multiple hidden id="lpIn"></label>
+   <div class="lpths">${thumbs}</div><p class="xs mut" id="lpSt">${LP.imgs.length ? esc(T('lpCount', { n: LP.imgs.length })) : ''}</p>
+   <div class="row" style="margin-top:6px"><button class="btn sm g" data-lp="back">${esc(T('back'))}</button><button class="btn sm sp" data-lp="go" ${LP.imgs.length ? '' : 'disabled'}>✨ ${esc(T('lpGo'))}</button></div>${res}</div>`;
+  $('#lpIn').onchange = async e => {
+    const files = [...e.target.files]; $('#lpSt').textContent = T('loading');
+    for (const f of files) {
+      try { if (f.type.startsWith('video')) LP.imgs.push(...await videoFrames(f, 8)); else LP.imgs.push(await shrink(f)) } catch (er) { toast(T('lpBad')) }
+    }
+    LP.imgs = LP.imgs.slice(-12); LP.res = null; lyPhoto();
+  };
+  box.onclick = e => {
+    const b = e.target.closest('[data-lp]'); if (!b) return; const k = b.dataset.lp;
+    if (k === 'rm') { LP.imgs.splice(+b.dataset.i, 1); LP.res = null; return lyPhoto() }
+    if (k === 'back') { box.onclick = null; return lyEditor() }
+    if (k === 'go') return run(b, async () => {
+      $('#lpSt').textContent = T('lpWait');
+      try { LP.res = await API.fnAuth('layout-ai', { images: LP.imgs, lang: L }) }
+      catch (er) { if (er.code === 'ai_off') return toast(T('lpOff'), 6000); throw er }
+      if (!LP.res.tables.length) toast(T('lpNone'), 5000); lyPhoto();
+    });
+    if (k === 'replace' || k === 'addz') { lpApply(k === 'replace'); box.onclick = null; LP.res = null; lyDraw(); lyEditor(); toast(T('lpDraft'), 5000) }
+  };
+}
+// Taslağı plana uygula (0–100 ızgarasını salon ölçüsüne çevir)
+function lpApply(replace) {
+  const r = LP.res; let zone;
+  if (replace) { LY.t = []; LY.c = []; zone = (LY.z.find(z => z.code !== 'T') || LY.z[0]).code }
+  else { const used = new Set(LY.z.map(z => z.code)); zone = 'ABCDEFHIJLMNOPQRSUVXYZ'.split('').find(c => !used.has(c)); LY.z.push({ code: zone, name: { [L]: T('lpZone') }, open: true, sort: LY.z.length }) }
+  let id = Math.max(0, ...LY.t.map(x => x.id)) + 1;
+  r.tables.forEach(t => {
+    let [w, h] = sizeFor(t.seats, t.long === 'y'); if (t.shape === 'round' || t.long === '-') { const m = Math.max(w, h); w = h = Math.min(m, 40) }
+    const x = Math.round(Math.min(ROOM.x1 - 44 - w, Math.max(2, 2 + t.x / 100 * 168 - w / 2)) / 2) * 2;
+    const y = Math.round(Math.min(ROOM.y1 - h, Math.max(8, 8 + t.y / 100 * 540 - h / 2)) / 2) * 2;
+    LY.t.push({ id, label: String(id), seats: t.seats, zone, x, y, w, h }); id++;
+  });
+  LY.dirty = true;
+}
+function shrink(file, max = 1280) {
+  return new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .8)) }; im.onerror = rej; im.src = u });
+}
+// Videodan eşit aralıklı kareler
+function videoFrames(file, n, max = 1280) {
+  return new Promise((res, rej) => {
+    const v = document.createElement('video'), u = URL.createObjectURL(file), out = [];
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u;
+    v.onerror = () => rej(new Error('video'));
+    v.onloadedmetadata = async () => {
+      const d = v.duration || 1, k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+      c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); const g2 = c.getContext('2d');
+      for (let i = 0; i < n; i++) {
+        await new Promise(r => { v.onseeked = r; v.currentTime = Math.min(d - .05, (i + .5) * d / n) });
+        g2.drawImage(v, 0, 0, c.width, c.height); out.push(c.toDataURL('image/jpeg', .75));
+      }
+      URL.revokeObjectURL(u); res(out);
+    };
+  });
 }

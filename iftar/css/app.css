@@ -107,3 +107,6 @@ h1,h2,h3{margin:0;line-height:1.2}h2{font-size:20px}h3{font-size:17px}p{margin:0
 .ly-n{font:800 10px system-ui,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}.ly-s{font:600 7px system-ui,sans-serif;fill:rgba(255,255,255,.85);text-anchor:middle;pointer-events:none}
 .ly-link{stroke:#f2b53a;stroke-width:2;stroke-dasharray:3 2;opacity:.8}
 .lyed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:8px}
+.lpths{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lpth{position:relative}.lpth img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}.lpth button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:11px}
+.lytb{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none}.lytb::-webkit-scrollbar{display:none}.lytb .btn{flex:none;white-space:nowrap}
+.lysheet #lyEd{max-height:44dvh;overflow:auto;flex:none}

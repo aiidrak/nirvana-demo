@@ -26,6 +26,12 @@ const Live = {
     if (!r.ok) throw new ApiError(clean(j && j.message || 'gen'));
     return j;
   },
+  // Giriş yapmış personel adına fonksiyon çağır
+  async fnAuth(name, body) {
+    const { data, error } = await this.client().functions.invoke(name, { body });
+    if (error) { let c = 'gen'; try { c = (await error.context.json()).error || c } catch (e) {} throw new ApiError(c) }
+    return data;
+  },
   async fn(name, body) {
     let r;
     try { r = await fetch(`${CFG.url}/functions/v1/${name}`, { method: 'POST', headers: { apikey: CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) }
@@ -214,6 +220,13 @@ const Mock = (() => {
       const r = F[name](args); return r === undefined ? null : JSON.parse(JSON.stringify(r));
     },
     async fn(name, body) { await new Promise(r => setTimeout(r, 200)); return { demo: true } },
+    async fnAuth(name, body) {
+      await new Promise(r => setTimeout(r, 1200));
+      // Deneme: fotoğraf sayısına göre örnek bir taslak
+      const T0 = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) T0.push({ x: 15 + c * 30, y: 15 + r * 22, seats: [4, 4, 6][c], shape: 'rect', long: 'x', area: r < 1 ? 'entrance' : 'hall', conf: .7 });
+      return { tables: T0, obstacles: [], notes: 'Deneme modu: bu taslak örnektir, gerçek analiz değildir.', demo: true };
+    },
     reset() { localStorage.removeItem(KEY); D = null },
   };
 })();
