@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Akilly</title>
+<!--
+  akilly.de yalnızca tanıtım sitesi; uygulama app.akilly.de'de.
+  Eski adresler (WhatsApp'la giden kişisel bağlantılar dahil) aynı yola taşınır: /iftar/… → /nirvana/…
+  Misafirin bu tarayıcıda kayıtlı kişisel bağlantısı varsa (#t=…) o da taşınır, çünkü yeni alan adı eski kaydı göremez.
+-->
+<script>
+(function () {
+  var p = location.pathname.replace(/^\/iftar(\/|$)/, '/nirvana/'), h = location.hash;
+  var m = p.match(/^\/([a-z0-9-]+)\/(panel\/)?/);
+  if (!h && m && !m[2]) {
+    try { var t = localStorage.getItem('akTok:' + m[1]) || (m[1] === 'nirvana' ? localStorage.getItem('nvIftarTok') : null); if (t) h = '#t=' + t; } catch (e) {}
+  }
+  location.replace('https://app.akilly.de' + p + location.search + h);
+})();
+</script>
+</head>
+<body><p><a href="https://app.akilly.de/">app.akilly.de</a></p></body>
+</html>
