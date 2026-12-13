@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nirvana demo</title>
-<meta name="claude:search" content="Nirvana demo: klickbarer Prototyp einer Restaurant-App für Nirvana Restaurant &amp; Cafe in Essen, mit geschätzten Daten. Reservierung mit 3D-Tischplan, Gäste-Panel mit KI-Assistent, Speisekarte mit Bildern, Online-Bestellung ohne Provision, Kellner-Bestellungen direkt an die Kasse, Jahresbericht und Gewinn durch die App. Türkisch, Deutsch, Englisch.">
+<title>Restaurant-Demo · Akilly</title>
+<meta name="claude:search" content="Restaurant-Demo: klickbarer Prototyp einer Restaurant-App für ein Beispielrestaurant in Essen, mit geschätzten Daten. Reservierung mit 3D-Tischplan, Gäste-Panel mit KI-Assistent, Speisekarte mit Bildern, Online-Bestellung ohne Provision, Kellner-Bestellungen direkt an die Kasse, Jahresbericht und Gewinn durch die App. Türkisch, Deutsch, Englisch.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e4e4e4,#262626);--card:light-dark(#f5f5f5,#121212);--mint:#b8f5d0;--mintink:#0b0b0b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -386,7 +386,7 @@ input,select,textarea{min-height:48px;font-size:16px!important}
 @media(max-width:560px){.phone{border:0;border-radius:0;height:auto;overflow:visible}.screen{overflow:visible;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}}
 </style>
   <div class="phone" id="phone">
-    <div class="bar"><b>Nirvana</b><span style="display:flex;gap:8px;align-items:center"><button class="gear" id="gear" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><div class="lang" id="lang" role="group" aria-label="Sprache / Dil"><button data-l="tr" aria-pressed="true">TR</button><button data-l="de" aria-pressed="false">DE</button><button data-l="en" aria-pressed="false">EN</button></div></span></div>
+    <div class="bar"><b data-t="brand">Dein Restaurant</b><span style="display:flex;gap:8px;align-items:center"><button class="gear" id="gear" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><div class="lang" id="lang" role="group" aria-label="Sprache / Dil"><button data-l="tr" aria-pressed="false">TR</button><button data-l="de" aria-pressed="true">DE</button><button data-l="en" aria-pressed="false">EN</button></div></span></div>
     <div class="mode" id="mode" role="group"><button data-m="own" aria-pressed="true" data-t="mOwn">Inhaber</button><button data-m="lead" aria-pressed="false" data-t="mLead">Schichtleitung</button><button data-m="wait" aria-pressed="false" data-t="rWait">Kellner</button><button data-m="guest" aria-pressed="false" data-t="mGuest">Gast-Link</button></div>
     <p class="demo" data-t="demoNote"></p>
     <div class="screen" id="screen">
@@ -864,7 +864,7 @@ de:{
  gwGuar:"Gruppen ab {p} Personen: Bei Nichterscheinen ohne Absage bis {h} Stunden vorher berechnen wir {f} pro Person. Die Karte wird nur dann belastet. Ich stimme zu.",
  gwPriv:"Deine Angaben nutzen wir für diese Reservierung und die Erinnerung. Datenschutzhinweise: Beispieltext.",
  gwBtn:"Verbindlich reservieren",gwErr:"Bitte Uhrzeit, Name und Kontakt angeben.",gwErrG:"Bitte der Gruppenregel zustimmen.",
- gwOk:"Bis {d}, {t} Uhr!",gwOkS:"{p} Personen · Nirvana",gwOk1:"Die Bestätigung kommt per E-Mail, mit Kalendereintrag.",gwOk1W:"Die Bestätigung kommt per WhatsApp oder SMS vom Restaurant.",
+ gwOk:"Bis {d}, {t} Uhr!",gwOkS:"{p} Personen · Dein Restaurant",gwOk1:"Die Bestätigung kommt per E-Mail, mit Kalendereintrag.",gwOk1W:"Die Bestätigung kommt per WhatsApp oder SMS vom Restaurant.",
  gwOk2:"Mit dem Kalendereintrag erinnert dein Handy dich 24 h und 2 h vorher. Absagen geht mit einem Tippen über den Link, damit jemand anderes den Tisch bekommt.",
  gwOk3:"Gespeicherte Einwilligungen: {l}. Widerruf jederzeit über den Link in der Bestätigung.",gwOkNone:"keine",
  gwNew:"Neue Reservierung",gwCancel:"Stornieren",gwCanc:"Reservierung storniert. Danke, dass du abgesagt hast!",gwSee:"Im Inhaber-Modus steht die Buchung schon im Zeitplan.",
@@ -1080,7 +1080,7 @@ tr:{
  gwGuar:"{p} kişi ve üzeri gruplar: {h} saat öncesine kadar iptal etmeden gelmezseniz kişi başı {f} alınır. Kart sadece bu durumda çekilir. Kabul ediyorum.",
  gwPriv:"Bilgilerini bu rezervasyon ve hatırlatma için kullanırız. Gizlilik metni: örnek.",
  gwBtn:"Rezervasyonu tamamla",gwErr:"Lütfen saat, ad ve iletişim bilgisi gir.",gwErrG:"Lütfen grup kuralını kabul et.",
- gwOk:"Görüşmek üzere: {d}, saat {t}",gwOkS:"{p} kişi · Nirvana",gwOk1:"Onay e-postayla, takvim kaydıyla gelir.",gwOk1W:"Onay restorandan WhatsApp ya da SMS ile gelir.",
+ gwOk:"Görüşmek üzere: {d}, saat {t}",gwOkS:"{p} kişi · Restoranınız",gwOk1:"Onay e-postayla, takvim kaydıyla gelir.",gwOk1W:"Onay restorandan WhatsApp ya da SMS ile gelir.",
  gwOk2:"Takvim kaydı sayesinde telefonun 24 ve 2 saat önce hatırlatır. Linkten tek dokunuşla iptal edebilirsin; masa başkasına kalır.",
  gwOk3:"Kaydedilen rızalar: {l}. Onaydaki linkten istediğin zaman geri alabilirsin.",gwOkNone:"yok",
  gwNew:"Yeni rezervasyon",gwCancel:"İptal et",gwCanc:"Rezervasyon iptal edildi. Haber verdiğin için teşekkürler!",gwSee:"İşletme modunda rezervasyon çizelgede görünüyor.",
@@ -1185,19 +1185,19 @@ tr:{
  grCode:"{c} kodu ({o}) ve abonelikten çıkma linkiyle.",
  gwModeNote:"Misafirin Google, Instagram, WhatsApp ya da masadaki QR koddan açtığı link böyle görünür."
 }};
-// --- Nirvana: sözlük eklemeleri / Wörterbuch-Ergänzungen ---
+// --- Demo: sözlük eklemeleri / Wörterbuch-Ergänzungen ---
 Object.assign(L.de,{gvA:'Einkauf',cakeL:'Tortennotiz',hcL:'Kinderstuhl gewünscht',kidsL:'{n} Kinder',dlAll:'Alle {n} Gerichte zeigen',
- tag:'Demo für Nirvana Restaurant & Cafe · geschätzte Daten',h1:'Nirvana: volle Tische, echter Gewinn',
- lead:'Reservierung mit 3D-Tischplan, Gäste-Panel, Kellner direkt an der Kasse und ein Jahresbericht für das Nirvana in Essen. Alle Zahlen sind Schätzungen für die Demo.',
+ brand:'Dein Restaurant',tag:'Demo für dein Restaurant · geschätzte Daten',h1:'Dein Restaurant: volle Tische, echter Gewinn',
+ lead:'Reservierung mit 3D-Tischplan, Gäste-Panel, Kellner direkt an der Kasse und ein Jahresbericht für dein Restaurant. Alle Zahlen sind Schätzungen für die Demo.',
  i1:'Tische: Samstag, 12.12.2026, 12:40 Uhr. Frühstücksbuffet läuft, abends Geburtstag und eine Gruppe mit 16 Personen.',i2:'+ Neu: Personenzahl und Uhrzeit wählen, die App schlägt Tisch oder Tischkombination vor.',
  i3:'Gäste-Link: Reservieren im 3D-Plan, Speisekarte mit Bildern, KI-Assistent, Online-Bestellung. Alles landet sofort beim Inhaber und im Service.',i4:'Gäste: Einwilligungen einzeln (Werbung, Geburtstag, Allergien).',
  i5:'Gewinn: Monat, Jahresbericht und was die App im Jahr bringt.',i6:'Schichtleitung und Kellner: eigene Rollen mit Live-Tischplan; Bestellungen gehen sofort in die Kasse.',
- mGuest:'Gäste-Link',resNote:'Geschätzte Demodaten. „Jetzt“ ist Samstag, 12.12.2026, 12:40 Uhr.',shop:'Nirvana Restaurant & Cafe · Essen',
- demoNote:'Demo: geschätzte Daten für Nirvana, keine echten Zahlen.',
+ mGuest:'Gäste-Link',resNote:'Geschätzte Demodaten. „Jetzt“ ist Samstag, 12.12.2026, 12:40 Uhr.',shop:'Dein Restaurant · Demo',
+ demoNote:'Demo: geschätzte Daten, keine echten Zahlen.',
  menuSub:'Alle Gerichte der Karte im November (geschätzte Mengen). Deckungsbeitrag = Nettopreis minus Rezeptkosten.',
  brSub:'Samstag 07:30 · als Push',br4:'Frühstücksbuffet: {x} im November übrig geblieben. Vorschlag: zweite Sonntagsrunde mit einem Blech Börek und einer Pfanne Menemen weniger starten.',br5:'{d} hat {f} Wareneinsatz. Preis prüfen: heute {p}.',
  br6:'Heute 18:30: Firma Krüger, 16 Personen an T45 + T46 (Bogennischen), noch nicht bestätigt. Bestätigung ist vorbereitet.',
- kiNote:'Beispiel. In der echten Version antwortet die KI aus allen Daten des Nirvana, auf Deutsch, Türkisch und Englisch.',
+ kiNote:'Beispiel. In der echten Version antwortet die KI aus allen Daten deines Restaurants, auf Deutsch, Türkisch und Englisch.',
  occ:{bday:'Geburtstag',anniv:'Jahrestag',biz:'Firmenfeier',brunch:'Frühstücksbuffet'},
  wNotePh:'z. B. Tisch 44: Geburtstagstorte um 19:30',
  gwModeNote:'So sieht der Link aus, den Gäste über Google, Instagram, WhatsApp oder den QR-Code am Tisch öffnen.',
@@ -1210,38 +1210,38 @@ Object.assign(L.de,{gvA:'Einkauf',cakeL:'Tortennotiz',hcL:'Kinderstuhl gewünsch
  entr:'Eingang',bench:'Bank',bufL:'Buffet & Vitrine',grillL:'Grill',terrClosed:'Terrasse: im Winter geschlossen (April–Oktober)',seatsN:'{n} Plätze',allZ:'Alle Bereiche',
  feedT:'Live aus dem Gäste-Link',feedNone:'Noch nichts. Im Gäste-Link reservieren, bestellen oder fragen: Es erscheint hier sofort.',feedReply:'Antworten (WhatsApp)',feedOk:'Erledigt',feedOpen:'Öffnen',
  gvM:'Monat',gvY:'Jahresbericht',gvS:'Gewinn durch die App',asmT:'Annahmen der Demo',
- asm:['Ort: Nirvana Restaurant & Cafe, Alfredstraße 99, 45131 Essen. Türkische Küche.','Kapazität: ca. 160 Plätze innen und 40 auf der Terrasse (ganzjährig wählbar), 52 Tische. Grundriss angelehnt an das Innenraum-Video, Maße ungefähr.','Öffnungszeiten (Website): Mo–Do 08:00–00:00, Fr–Sa 08:00–01:00, So 08:00–00:00. Letzte Reservierung 22:30 (Annahme). Sitzdauer 90 Min., Frühstück 120 Min., ab 8 Personen +30 Min.','Speisekarte und Preise: nirvanaessen.de, Stand 11.12.2026 (150 Positionen). Bedeutung der Allergen-Buchstaben wird vom Restaurant bestätigt; vegetarisch, vegan, glutenfrei und nussfrei sind Schätzungen aus Rezepten.','Frühstücksbuffet 16,99 €, Kinder 9,99 €, 0–3 Jahre frei (Website). Buffetzeiten geschätzt: Mo–Fr 08–12, Sa–So 08–14.','Verkaufsmengen November 2026 und Jahresmodell Dezember 2025 – November 2026: geschätzt. Ø Ausgabe pro Gast 19,60 € brutto, 42 % der Gäste reservieren, No-Show-Quote 3,5 %.','Wareneinsatz aus geschätzten Rezepturen: {m}. Einkaufspreise geschätzt.','Personal: 26.500 € fix plus 17,5 % vom Nettoumsatz pro Monat; Stunde inkl. Arbeitgeberkosten 17 €.','Miete 9.800 €/Monat, Energie 2.900–4.900 €/Monat, sonstige Fixkosten 7.500 €/Monat.','Lieferung täglich ab 12:00. Lieferando, Wolt, Uber Eats: je ca. 30 % Provision; November 540 / 380 / 150 Bestellungen; eigene Online-Bestellung des Nirvana 310 (geschätzt).','MwSt.: Speisen 7 % ab 1.1.2026 (Dezember 2025: 19 %), Getränke 19 %.','Saison: Ramadan ca. 18.02.–19.03.2026 (Iftar-Abende voll, Frühstück schwächer), Terrasse im Sommer voller, Weihnachts- und Silvesterfeiern im Dezember.','„Jetzt“ in der Demo: Samstag, 12.12.2026, 12:40 Uhr. Kasse: Lightspeed K-Series (Beispiel, simulierte Verbindung).'],
+ asm:['Ort: Beispielrestaurant in Essen. Türkische Küche.','Kapazität: ca. 160 Plätze innen und 40 auf der Terrasse (ganzjährig wählbar), 52 Tische. Grundriss angelehnt an das Innenraum-Video, Maße ungefähr.','Öffnungszeiten (Website): Mo–Do 08:00–00:00, Fr–Sa 08:00–01:00, So 08:00–00:00. Letzte Reservierung 22:30 (Annahme). Sitzdauer 90 Min., Frühstück 120 Min., ab 8 Personen +30 Min.','Speisekarte und Preise: echte Karte eines türkischen Restaurants in Essen, Stand 11.12.2026 (150 Positionen). Bedeutung der Allergen-Buchstaben wird vom Restaurant bestätigt; vegetarisch, vegan, glutenfrei und nussfrei sind Schätzungen aus Rezepten.','Frühstücksbuffet 16,99 €, Kinder 9,99 €, 0–3 Jahre frei (Website). Buffetzeiten geschätzt: Mo–Fr 08–12, Sa–So 08–14.','Verkaufsmengen November 2026 und Jahresmodell Dezember 2025 – November 2026: geschätzt. Ø Ausgabe pro Gast 19,60 € brutto, 42 % der Gäste reservieren, No-Show-Quote 3,5 %.','Wareneinsatz aus geschätzten Rezepturen: {m}. Einkaufspreise geschätzt.','Personal: 26.500 € fix plus 17,5 % vom Nettoumsatz pro Monat; Stunde inkl. Arbeitgeberkosten 17 €.','Miete 9.800 €/Monat, Energie 2.900–4.900 €/Monat, sonstige Fixkosten 7.500 €/Monat.','Lieferung täglich ab 12:00. Lieferando, Wolt, Uber Eats: je ca. 30 % Provision; November 540 / 380 / 150 Bestellungen; eigene Online-Bestellung 310 (geschätzt).','MwSt.: Speisen 7 % ab 1.1.2026 (Dezember 2025: 19 %), Getränke 19 %.','Saison: Ramadan ca. 18.02.–19.03.2026 (Iftar-Abende voll, Frühstück schwächer), Terrasse im Sommer voller, Weihnachts- und Silvesterfeiern im Dezember.','„Jetzt“ in der Demo: Samstag, 12.12.2026, 12:40 Uhr. Kasse: Lightspeed K-Series (Beispiel, simulierte Verbindung).'],
  y:{title:'Jahresbericht',range:'Dezember 2025 – November 2026 · geschätzt',rev:'Nettoumsatz',revS:'Restaurant {x} · Lieferung {y}',profit:'Betriebsgewinn',profitS:'Marge {p} · vor Steuern und Inhabergehalt',cov:'Gäste im Restaurant',covS:'davon {b} am Frühstücksbuffet',del:'Bestellungen über Plattformen',delS:'plus {o} über die eigene Online-Bestellung',best:'Stärkster Monat',weak:'Schwächster Monat',
   chRev:'Umsatz pro Monat (netto)',dine:'Restaurant',delv:'Lieferung & Abholung',tap:'Auf einen Monat tippen für die Zahlen.',chProfit:'Gewinn pro Monat',ev:['Dez: Weihnachts- und Silvesterfeiern','Feb–Mär: Ramadan, Iftar-Abende','Apr–Okt: Terrasse','Jan: ruhigster Monat'],
   wfT:'Echter Gewinn im Jahr',mat:'Wareneinsatz (verkauft)',fire:'Weggeworfen (Buffet und Küche)',staff:'Personal',rent:'Miete',energy:'Energie',com:'Plattform-Provision',other:'Sonstige Fixkosten',nsT:'Nicht im Gewinn sichtbar: No-Shows',nsS:'{n} Gäste kamen nicht. Entgangener Deckungsbeitrag, geschätzt.',
-  chT:'Kanäle im Jahr (netto)',own:'Eigene Online-Bestellung',ord:'{o} Bestellungen',comL:'Provision',patT:'Auslastung nach Wochentag (Index)',patS:'Wochenende mit Frühstücksbuffet am stärksten; dienstags am ruhigsten.',tblT:'Monate als Tabelle',mon:'Monat',note:'Alle Zahlen sind Schätzungen für die Demo, keine echten Zahlen des Nirvana.'},
+  chT:'Kanäle im Jahr (netto)',own:'Eigene Online-Bestellung',ord:'{o} Bestellungen',comL:'Provision',patT:'Auslastung nach Wochentag (Index)',patS:'Wochenende mit Frühstücksbuffet am stärksten; dienstags am ruhigsten.',tblT:'Monate als Tabelle',mon:'Monat',note:'Alle Zahlen sind Schätzungen für die Demo, keine echten Zahlen eines Restaurants.'},
  sv:{hero:'Gewinn durch die App im Jahr (vorsichtig geschätzt)',heroS:'Summe aus sechs Posten, vorsichtig geschätzt.',listT:'Woher das Geld kommt',base:'Heute verloren (geschätzt)',perY:'im Jahr',
   n:{staff:'Zu viele Personalstunden',waste:'Weggeworfenes Essen und Buffet',ns:'No-Shows und leere Tische',stock:'Zu viel bestellte oder verdorbene Ware',plat:'Plattform-Provision',price:'Zu spät bemerkte Preiserhöhungen'},
   c:{staff:'{h} Std. pro Tag weniger eingeplant × {d} Tage × {r} pro Stunde. Basis: etwa 3 überflüssige Stunden pro Tag ohne Prognose.',waste:'Buffet-Reste {b} im Jahr, davon 20 % weniger dank Vorbereitungsprognose; Küchenabfall {k}, davon 15 % weniger.',ns:'{n} No-Show-Gäste ({x}), davon 35 % weniger durch Erinnerung mit Ein-Tipp-Bestätigung; plus 2 Gäste pro Wochenendtag über die Warteliste ({c} Deckungsbeitrag pro Gast) = {f}.',stock:'Wareneinsatz {m} im Jahr, 1,2 % davon verdirbt oder ist zu viel bestellt; die App vermeidet 30 % davon.',plat:'{o} Plattform-Bestellungen im Jahr; 35 % sind Stammkunden, davon wechseln 15 % = {s} Bestellungen zur eigenen Online-Bestellung. Ersparnis je Bestellung {p} (30 % von Ø {a}, minus Zahlungsgebühr).',price:'Preiserhöhungen kosten im Monat etwa {m} Marge. Die App meldet sie sofort statt nach etwa 6 Wochen; angenommen zweimal im Jahr.'},
-  how:{staff:'Personalplan aus Reservierungen, Wochentag und Wetter.',waste:'Vorbereitungsmengen für Buffet und Küche, lernt aus den Resten.',ns:'Erinnerung per WhatsApp vom Telefon des Teams, Warteliste füllt frei gewordene Tische.',stock:'Bestellvorschlag aus Prognose und Beständen.',plat:'QR-Karte in der Tüte führt Stammkunden zur eigenen Online-Bestellung.',price:'Rechnungsfoto: neuer Einkaufspreis, betroffene Gerichte und Preisvorschlag sofort.'},note:'Vorsichtige Annahmen, alle Werte geschätzt. Mit echten Kassen- und Einkaufsdaten rechnet die App das für das Nirvana genau aus.'}
+  how:{staff:'Personalplan aus Reservierungen, Wochentag und Wetter.',waste:'Vorbereitungsmengen für Buffet und Küche, lernt aus den Resten.',ns:'Erinnerung per WhatsApp vom Telefon des Teams, Warteliste füllt frei gewordene Tische.',stock:'Bestellvorschlag aus Prognose und Beständen.',plat:'QR-Karte in der Tüte führt Stammkunden zur eigenen Online-Bestellung.',price:'Rechnungsfoto: neuer Einkaufspreis, betroffene Gerichte und Preisvorschlag sofort.'},note:'Vorsichtige Annahmen, alle Werte geschätzt. Mit echten Kassen- und Einkaufsdaten rechnet die App das für dein Restaurant genau aus.'}
 });
 Object.assign(L.de.x,{
  prSub:'Samstag · {c} Gäste reserviert (sonst Ø {a}) · Wetter:',prWhy:'Ø an Samstagen {s} {u} · Reservierungen {r} · Wetter {w} · Lernfaktor {b}',
  prItems:{menemen:'Menemen (Buffet)',borek:'Börek-Bleche (Buffet)',simit:'Simit',mince:'Hackfleisch für Adana/Köfte',dough:'Lahmacun-Teiglinge',lentil:'Linsensuppe'},prU:{kg:'kg',l:'Liter',pc:'Stück',por:'Portionen',tr:'Bleche'},
- dvT:'Lieferplattformen: was nach Provision bleibt',dvSrc:'Quelle: Monatsabrechnungen von Lieferando, Wolt und Uber Eats (PDF) und Kassenexport. Werte geschätzt.',dvOwn:'Eigene Online-Bestellung des Nirvana (Website und App)',dvOwnS:'nur Zahlungsgebühr ca. 1,5 %',
- dvShift:'Stammkunden zur eigenen Online-Bestellung des Nirvana holen: {p} %',dvGainS:'{n} Bestellungen wandern von den Plattformen zur eigenen Online-Bestellung (35 % der Plattformbestellungen sind Stammkunden).',
+ dvT:'Lieferplattformen: was nach Provision bleibt',dvSrc:'Quelle: Monatsabrechnungen von Lieferando, Wolt und Uber Eats (PDF) und Kassenexport. Werte geschätzt.',dvOwn:'Eigene Online-Bestellung (Website und App)',dvOwnS:'nur Zahlungsgebühr ca. 1,5 %',
+ dvShift:'Stammkunden zur eigenen Online-Bestellung holen: {p} %',dvGainS:'{n} Bestellungen wandern von den Plattformen zur eigenen Online-Bestellung (35 % der Plattformbestellungen sind Stammkunden).',
  stSub:'Bedarf aus Reservierungen und Erfahrungswerten, ca. 25 Gäste pro Servicekraft',stDays:['Sa','So','Mo','Di','Mi','Do','Fr'],
  qtSug:'Ruhig: Di und Mi 15–17 Uhr. Angebot für Stammgäste mit Werbeeinwilligung ({n} Gäste):',
- alSub:'Kennzeichnung wie auf nirvanaessen.de: Buchstaben = Allergene (Bedeutung vom Restaurant zu bestätigen), Zahlen = Zusatzstoffe. Unsere QR-Karte zeigt sie mit Legende aus der Rezeptur.',alQR:'Gäste öffnen diese Karte über den QR-Code am Tisch, in ihrer Sprache. Vollständige Karte mit Bildern im Gäste-Link.',
+ alSub:'Kennzeichnung wie auf der Karte des Restaurants: Buchstaben = Allergene (Bedeutung vom Restaurant zu bestätigen), Zahlen = Zusatzstoffe. Unsere QR-Karte zeigt sie mit Legende aus der Rezeptur.',alQR:'Gäste öffnen diese Karte über den QR-Code am Tisch, in ihrer Sprache. Vollständige Karte mit Bildern im Gäste-Link.',
  cfStart:'Kontostand heute (Beispiel): {x}',rvSum:'Ø {r} Sterne · {n} Bewertungen (Beispiel)'
 });
 Object.assign(L.tr,{gvA:'Alış',cakeL:'Pasta notu',hcL:'Mama sandalyesi istendi',kidsL:'{n} çocuk',dlAll:'Tüm {n} yemeği göster',
- tag:'Nirvana Restaurant & Cafe için demo · tahmini veriler',h1:'Nirvana: dolu masalar, gerçek kâr',
- lead:'3D masa planıyla rezervasyon, müşteri paneli, kasaya anında giden garson siparişi ve Essen\'deki Nirvana için yıllık rapor. Tüm rakamlar demo için tahminidir.',
+ brand:'Restoranınız',tag:'Restoranınız için demo · tahmini veriler',h1:'Restoranınız: dolu masalar, gerçek kâr',
+ lead:'3D masa planıyla rezervasyon, müşteri paneli, kasaya anında giden garson siparişi ve restoranınız için yıllık rapor. Tüm rakamlar demo için tahminidir.',
  i1:'Masalar: Cumartesi 12.12.2026, saat 12:40. Kahvaltı büfesi sürüyor; akşam bir doğum günü ve 16 kişilik bir grup var.',i2:'+ Yeni: kişi sayısı ve saati seç, uygulama masa ya da masa kombinasyonu önerir.',
  i3:'Müşteri linki: 3D planda rezervasyon, görselli menü, yapay zeka asistanı, online sipariş. Her şey anında sahibe ve garsona düşer.',i4:'Misafirler: rızalar ayrı ayrı (reklam, doğum günü, alerji).',
  i5:'Kâr: ay, yıllık rapor ve uygulamanın yılda kazandırdığı.',i6:'Vardiya şefi ve garson: canlı masa planlı ayrı roller; sipariş anında kasaya gider.',
- mGuest:'Müşteri linki',resNote:'Tahmini demo verileri. "Şimdi": Cumartesi, 12.12.2026, saat 12:40.',shop:'Nirvana Restaurant & Cafe · Essen',
- demoNote:'Demo: Nirvana için tahmini veriler, gerçek rakamlar değildir.',
+ mGuest:'Müşteri linki',resNote:'Tahmini demo verileri. "Şimdi": Cumartesi, 12.12.2026, saat 12:40.',shop:'Restoranınız · Demo',
+ demoNote:'Demo: tahmini veriler, gerçek rakamlar değildir.',
  menuSub:'Menüdeki tüm yemekler, Kasım (tahmini adetler). Katkı payı = net fiyat eksi reçete maliyeti.',
  brSub:'Cumartesi 07:30 · bildirim',br4:'Kahvaltı büfesi: Kasım\'da {x} değerinde artı kaldı. Öneri: Pazar ikinci turu bir tepsi börek ve bir tava menemen eksik başlatın.',br5:'{d} malzeme oranı {f}. Fiyatı gözden geçirin: bugün {p}.',
  br6:'Bugün 18:30: Firma Krüger, 16 kişi, M45 + M46 (kemerler), henüz onaylanmadı. Onay mesajı hazır.',
- kiNote:'Örnek. Gerçek sürümde yapay zeka Nirvana\'nın tüm verilerinden Türkçe, Almanca ve İngilizce cevap verir.',
+ kiNote:'Örnek. Gerçek sürümde yapay zeka restoranınızın tüm verilerinden Türkçe, Almanca ve İngilizce cevap verir.',
  occ:{bday:'Doğum günü',anniv:'Yıl dönümü',biz:'Şirket yemeği',brunch:'Kahvaltı büfesi'},
  wNotePh:'ör. Masa 44: doğum günü pastası 19:30\'da',
  gwModeNote:'Misafirlerin Google, Instagram, WhatsApp ya da masadaki QR koddan açtığı link böyle görünür.',
@@ -1254,28 +1254,28 @@ Object.assign(L.tr,{gvA:'Alış',cakeL:'Pasta notu',hcL:'Mama sandalyesi istendi
  entr:'Giriş',bench:'Banket',bufL:'Büfe ve vitrin',grillL:'Izgara',terrClosed:'Teras: kışın kapalı (Nisan–Ekim)',seatsN:'{n} koltuk',allZ:'Tüm bölümler',
  feedT:'Canlı: müşteri linkinden',feedNone:'Henüz bir şey yok. Müşteri linkinden rezervasyon yapın, sipariş verin ya da soru sorun: burada anında görünür.',feedReply:'Cevapla (WhatsApp)',feedOk:'Tamam',feedOpen:'Aç',
  gvM:'Ay',gvY:'Yıllık rapor',gvS:'Uygulamayla kazanç',asmT:'Demo varsayımları',
- asm:['Yer: Nirvana Restaurant & Cafe, Alfredstraße 99, 45131 Essen. Türk mutfağı.','Kapasite: yaklaşık 160 iç ve 40 teras koltuğu (teras bütün yıl seçilebilir), 52 masa. Yerleşim iç mekân videosundan esinlenildi, ölçüler yaklaşık.','Açılış saatleri (site): Pzt–Per 08:00–00:00, Cuma–Cmt 08:00–01:00, Pazar 08:00–00:00. Son rezervasyon 22:30 (varsayım). Oturma süresi 90 dk, kahvaltı 120 dk, 8 kişi ve üzeri +30 dk.','Menü ve fiyatlar: nirvanaessen.de, 11.12.2026 (150 kalem). Alerjen harflerinin anlamı restorandan teyit edilecek; vejetaryen, vegan, glutensiz ve fıstıksız işaretleri tariflere dayalı tahmindir.','Kahvaltı büfesi 16,99 €, çocuk 9,99 €, 0–3 yaş ücretsiz (site). Büfe saatleri tahmini: hafta içi 08–12, hafta sonu 08–14.','Kasım 2026 satış adetleri ve Aralık 2025 – Kasım 2026 yıllık modeli tahminidir. Misafir başına ortalama harcama 19,60 € brüt, misafirlerin %42\'si rezervasyonlu, no-show oranı %3,5.','Malzeme oranı tahmini reçetelerden: {m}. Alış fiyatları tahmini.','Personel: ayda 26.500 € sabit artı net cironun %17,5\'i; işveren maliyetiyle saat 17 €.','Kira ayda 9.800 €, enerji ayda 2.900–4.900 €, diğer sabit giderler ayda 7.500 €.','Teslimat her gün 12:00\'den itibaren. Lieferando, Wolt, Uber Eats: her biri yaklaşık %30 komisyon; Kasım 540 / 380 / 150 sipariş; Nirvana\'nın kendi online siparişi 310 (tahmini).','KDV: yemekte 1.1.2026\'dan itibaren %7 (Aralık 2025: %19), içecekte %19.','Mevsim: Ramazan yaklaşık 18.02.–19.03.2026 (iftar akşamları dolu, kahvaltı zayıf), teras yazın daha dolu, Aralık\'ta Noel ve yılbaşı yemekleri.','Demoda "şimdi": Cumartesi 12.12.2026, saat 12:40. Kasa: Lightspeed K-Series (örnek, simüle bağlantı).'],
- y:{title:'Yıllık rapor',range:'Aralık 2025 – Kasım 2026 · tahmini',rev:'Net ciro',revS:'Restoran {x} · teslimat {y}',profit:'İşletme kârı',profitS:'Marj {p} · vergi ve sahip maaşı öncesi',cov:'Restoranda misafir',covS:'bunun {b}\'i kahvaltı büfesinde',del:'Platform siparişleri',delS:'artı Nirvana\'nın kendi online siparişinden {o}',best:'En güçlü ay',weak:'En zayıf ay',
+ asm:['Yer: Essen\'de örnek bir restoran. Türk mutfağı.','Kapasite: yaklaşık 160 iç ve 40 teras koltuğu (teras bütün yıl seçilebilir), 52 masa. Yerleşim iç mekân videosundan esinlenildi, ölçüler yaklaşık.','Açılış saatleri (site): Pzt–Per 08:00–00:00, Cuma–Cmt 08:00–01:00, Pazar 08:00–00:00. Son rezervasyon 22:30 (varsayım). Oturma süresi 90 dk, kahvaltı 120 dk, 8 kişi ve üzeri +30 dk.','Menü ve fiyatlar: Essen\'deki bir Türk restoranının gerçek menüsü, 11.12.2026 (150 kalem). Alerjen harflerinin anlamı restorandan teyit edilecek; vejetaryen, vegan, glutensiz ve fıstıksız işaretleri tariflere dayalı tahmindir.','Kahvaltı büfesi 16,99 €, çocuk 9,99 €, 0–3 yaş ücretsiz (site). Büfe saatleri tahmini: hafta içi 08–12, hafta sonu 08–14.','Kasım 2026 satış adetleri ve Aralık 2025 – Kasım 2026 yıllık modeli tahminidir. Misafir başına ortalama harcama 19,60 € brüt, misafirlerin %42\'si rezervasyonlu, no-show oranı %3,5.','Malzeme oranı tahmini reçetelerden: {m}. Alış fiyatları tahmini.','Personel: ayda 26.500 € sabit artı net cironun %17,5\'i; işveren maliyetiyle saat 17 €.','Kira ayda 9.800 €, enerji ayda 2.900–4.900 €, diğer sabit giderler ayda 7.500 €.','Teslimat her gün 12:00\'den itibaren. Lieferando, Wolt, Uber Eats: her biri yaklaşık %30 komisyon; Kasım 540 / 380 / 150 sipariş; kendi online siparişi 310 (tahmini).','KDV: yemekte 1.1.2026\'dan itibaren %7 (Aralık 2025: %19), içecekte %19.','Mevsim: Ramazan yaklaşık 18.02.–19.03.2026 (iftar akşamları dolu, kahvaltı zayıf), teras yazın daha dolu, Aralık\'ta Noel ve yılbaşı yemekleri.','Demoda "şimdi": Cumartesi 12.12.2026, saat 12:40. Kasa: Lightspeed K-Series (örnek, simüle bağlantı).'],
+ y:{title:'Yıllık rapor',range:'Aralık 2025 – Kasım 2026 · tahmini',rev:'Net ciro',revS:'Restoran {x} · teslimat {y}',profit:'İşletme kârı',profitS:'Marj {p} · vergi ve sahip maaşı öncesi',cov:'Restoranda misafir',covS:'bunun {b}\'i kahvaltı büfesinde',del:'Platform siparişleri',delS:'artı kendi online siparişinizden {o}',best:'En güçlü ay',weak:'En zayıf ay',
   chRev:'Aylık ciro (net)',dine:'Restoran',delv:'Teslimat ve gel-al',tap:'Rakamlar için bir aya dokunun.',chProfit:'Aylık kâr',ev:['Ara: Noel ve yılbaşı yemekleri','Şub–Mar: Ramazan, iftar akşamları','Nis–Eki: teras','Oca: en sakin ay'],
   wfT:'Yılın gerçek kârı',mat:'Malzeme (satılan)',fire:'Fire (büfe ve mutfak)',staff:'Personel',rent:'Kira',energy:'Enerji',com:'Platform komisyonu',other:'Diğer sabit giderler',nsT:'Kârda görünmeyen: no-show',nsS:'{n} misafir gelmedi. Kaçan katkı payı, tahmini.',
-  chT:'Yıllık kanallar (net)',own:'Nirvana\'nın kendi online siparişi',ord:'{o} sipariş',comL:'komisyon',patT:'Haftanın günlerine göre doluluk (endeks)',patS:'Kahvaltı büfesiyle hafta sonu en güçlü; salı en sakin.',tblT:'Aylar tablo olarak',mon:'Ay',note:'Tüm rakamlar demo için tahminidir, Nirvana\'nın gerçek rakamları değildir.'},
+  chT:'Yıllık kanallar (net)',own:'Kendi online siparişiniz',ord:'{o} sipariş',comL:'komisyon',patT:'Haftanın günlerine göre doluluk (endeks)',patS:'Kahvaltı büfesiyle hafta sonu en güçlü; salı en sakin.',tblT:'Aylar tablo olarak',mon:'Ay',note:'Tüm rakamlar demo için tahminidir, bir restoranın gerçek rakamları değildir.'},
  sv:{hero:'Uygulamayla yıllık kazanç (temkinli tahmin)',heroS:'Altı kalemin toplamı, temkinli tahmin.',listT:'Para nereden geliyor',base:'Bugün kaybolan (tahmini)',perY:'yılda',
   n:{staff:'Fazla personel saati',waste:'Çöpe giden yemek ve büfe',ns:'No-show ve boş masa',stock:'Fazla alınan ya da bozulan malzeme',plat:'Platform komisyonu',price:'Geç fark edilen fiyat artışları'},
-  c:{staff:'Günde {h} saat daha az planlama × {d} gün × saati {r}. Temel: tahmin olmadan günde yaklaşık 3 gereksiz saat.',waste:'Yılda {b} büfe artığı, hazırlık tahminiyle %20 daha az; mutfak firesi {k}, %15 daha az.',ns:'{n} no-show misafir ({x}), tek dokunuşla onaylı hatırlatmayla %35 daha az; ayrıca bekleme listesinden hafta sonu günü başına 2 misafir (misafir başına {c} katkı) = {f}.',stock:'Yılda {m} malzeme; bunun %1,2\'si bozuluyor ya da fazla alınıyor, uygulama bunun %30\'unu önler.',plat:'Yılda {o} platform siparişi; %35\'i düzenli müşteri, bunların %15\'i = {s} sipariş Nirvana\'nın kendi online siparişine geçer. Sipariş başına kazanç {p} (ortalama {a} tutarın %30\'u, ödeme ücreti düşülerek).',price:'Fiyat artışları ayda yaklaşık {m} marj kaybettiriyor. Uygulama bunu yaklaşık 6 hafta sonra değil hemen bildirir; yılda iki kez varsayıldı.'},
-  how:{staff:'Rezervasyon, gün ve havaya göre personel planı.',waste:'Büfe ve mutfak için hazırlık miktarları, artıklardan öğrenir.',ns:'Personelin telefonundan WhatsApp hatırlatması, boşalan masayı bekleme listesi doldurur.',stock:'Tahmin ve stoktan sipariş önerisi.',plat:'Paketteki QR kart düzenli müşteriyi Nirvana\'nın kendi online siparişine yönlendirir.',price:'Fatura fotoğrafı: yeni alış fiyatı, etkilenen yemekler ve fiyat önerisi anında.'},note:'Temkinli varsayımlar, tüm değerler tahmini. Gerçek kasa ve alış verileriyle uygulama bunu Nirvana için tam hesaplar.'}
+  c:{staff:'Günde {h} saat daha az planlama × {d} gün × saati {r}. Temel: tahmin olmadan günde yaklaşık 3 gereksiz saat.',waste:'Yılda {b} büfe artığı, hazırlık tahminiyle %20 daha az; mutfak firesi {k}, %15 daha az.',ns:'{n} no-show misafir ({x}), tek dokunuşla onaylı hatırlatmayla %35 daha az; ayrıca bekleme listesinden hafta sonu günü başına 2 misafir (misafir başına {c} katkı) = {f}.',stock:'Yılda {m} malzeme; bunun %1,2\'si bozuluyor ya da fazla alınıyor, uygulama bunun %30\'unu önler.',plat:'Yılda {o} platform siparişi; %35\'i düzenli müşteri, bunların %15\'i = {s} sipariş kendi online siparişinize geçer. Sipariş başına kazanç {p} (ortalama {a} tutarın %30\'u, ödeme ücreti düşülerek).',price:'Fiyat artışları ayda yaklaşık {m} marj kaybettiriyor. Uygulama bunu yaklaşık 6 hafta sonra değil hemen bildirir; yılda iki kez varsayıldı.'},
+  how:{staff:'Rezervasyon, gün ve havaya göre personel planı.',waste:'Büfe ve mutfak için hazırlık miktarları, artıklardan öğrenir.',ns:'Personelin telefonundan WhatsApp hatırlatması, boşalan masayı bekleme listesi doldurur.',stock:'Tahmin ve stoktan sipariş önerisi.',plat:'Paketteki QR kart düzenli müşteriyi kendi online siparişinize yönlendirir.',price:'Fatura fotoğrafı: yeni alış fiyatı, etkilenen yemekler ve fiyat önerisi anında.'},note:'Temkinli varsayımlar, tüm değerler tahmini. Gerçek kasa ve alış verileriyle uygulama bunu restoranınız için tam hesaplar.'}
 });
 Object.assign(L.tr.x,{
  prSub:'Cumartesi · {c} misafir rezervasyonlu (normalde ort. {a}) · Hava:',prWhy:'Cumartesi ort. {s} {u} · rezervasyon {r} · hava {w} · öğrenme katsayısı {b}',
  prItems:{menemen:'Menemen (büfe)',borek:'Börek tepsisi (büfe)',simit:'Simit',mince:'Adana/köfte kıyması',dough:'Lahmacun hamuru',lentil:'Mercimek çorbası'},prU:{kg:'kg',l:'litre',pc:'adet',por:'porsiyon',tr:'tepsi'},
- dvT:'Teslimat platformları: komisyondan sonra kalan',dvSrc:'Kaynak: Lieferando, Wolt ve Uber Eats aylık hesap dökümleri (PDF) ve kasa dışa aktarımı. Değerler tahmini.',dvOwn:'Nirvana\'nın kendi online siparişi (site ve uygulama)',dvOwnS:'sadece ödeme ücreti yaklaşık %1,5',
- dvShift:'Düzenli müşteriyi Nirvana\'nın kendi online siparişine yönlendir: %{p}',dvGainS:'{n} sipariş platformlardan kendi online siparişe geçer (platform siparişlerinin %35\'i düzenli müşteri).',
+ dvT:'Teslimat platformları: komisyondan sonra kalan',dvSrc:'Kaynak: Lieferando, Wolt ve Uber Eats aylık hesap dökümleri (PDF) ve kasa dışa aktarımı. Değerler tahmini.',dvOwn:'Kendi online siparişiniz (site ve uygulama)',dvOwnS:'sadece ödeme ücreti yaklaşık %1,5',
+ dvShift:'Düzenli müşteriyi kendi online siparişinize yönlendir: %{p}',dvGainS:'{n} sipariş platformlardan kendi online siparişe geçer (platform siparişlerinin %35\'i düzenli müşteri).',
  stSub:'İhtiyaç rezervasyonlardan ve deneyimden, servis personeli başına yaklaşık 25 misafir',stDays:['Cmt','Paz','Pzt','Sal','Çar','Per','Cum'],
  qtSug:'Sakin: salı ve çarşamba 15–17 arası. Reklam izni olan düzenli misafirlere teklif ({n} kişi):',
- alSub:'Kodlar nirvanaessen.de\'deki gibi: harfler alerjen (anlamı restorandan teyit edilecek), rakamlar katkı maddesi. QR menümüz bunları reçeteden lejantlı gösterir.',alQR:'Misafirler bu menüyü masadaki QR koddan kendi dillerinde açar. Görselli tam menü müşteri linkinde.',
+ alSub:'Kodlar restoranın menüsündeki gibi: harfler alerjen (anlamı restorandan teyit edilecek), rakamlar katkı maddesi. QR menümüz bunları reçeteden lejantlı gösterir.',alQR:'Misafirler bu menüyü masadaki QR koddan kendi dillerinde açar. Görselli tam menü müşteri linkinde.',
  cfStart:'Bugünkü bakiye (örnek): {x}',rvSum:'Ort. {r} yıldız · {n} değerlendirme (örnek)'
 });
 
-let lang='tr';try{const s=localStorage.getItem('nirvana-lang');if(s==='tr'||s==='de')lang=s}catch(e){}
+let lang='de';try{const s=localStorage.getItem('akilly-demo-lang');if(s==='tr'||s==='de')lang=s}catch(e){}
 const t=(k,v)=>{let s=L[lang][k]??L.de[k]??k;if(v&&typeof s==='string')for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const X=(k,v)=>{let s=L[lang].x[k]??L.de.x[k]??k;if(v&&typeof s==='string')for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s};
 const loc=()=>lang==='de'?'de-DE':'tr-TR';
@@ -1286,7 +1286,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const tx=o=>o&&typeof o==='object'?o[lang]:o;
 const fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-// --- Nirvana: resmi menü (nirvanaessen.de, 11.12.2026) / offizielle Speisekarte ---
+// --- Demo: gerçek bir menü (11.12.2026) / offizielle Speisekarte ---
 // Alan sırası: kod, anahtar, kategori, TR, DE, EN, fiyat €, site kodları (harfler = alerjen, rakamlar = katkı), işaretler, görsel tipi, Kasım adedi (tahmini), hedef malzeme oranı (tahmini), ana malzeme
 // işaretler: v vejetaryen · V vegan · g glutensiz olabilir · n fıstık/kuruyemiş içerebilir · s acılı · k çocuk  (hepsi tahmini, restoranla teyit edilecek)
 const CATS=[['kah','Kahvaltı','Frühstück','Breakfast'],['cor','Çorbalar','Suppen','Soups'],['mez','Soğuk mezeler & yan ürünler','Kalte Vorspeisen & Beilagen','Cold meze & sides'],['sal','Salatalar','Salate','Salads'],['sic','Sıcak mezeler & lahmacun','Warme Vorspeisen & Lahmacun','Hot starters & lahmacun'],['pid','Pide','Pide','Pide'],['piz','Pizza','Pizza','Pizza'],['sef','Şefin seçtikleri','Empfehlungen des Chefs',"Chef's choice"],['tav','Tava yemekleri','Pfannengerichte','Pan dishes'],['mak','Makarnalar','Pasta','Pasta'],['coc','Çocuk menüsü','Kindermenü','Kids'],['bal','Balık','Fisch','Fish'],['dur','Dürümler','Dürüm','Wraps'],['izg','Izgaralar','Grill','Grill'],['tat','Tatlılar','Desserts','Desserts'],['ic','İçecekler','Getränke','Drinks']];
@@ -1335,7 +1335,7 @@ const MENU=[
 ['36','pmant','piz','Pizza mantarlı','Pizza Champignons','Mushroom pizza',12.99,'A,C,F','v','pizza',110,.23,[['cheese',.12],['veg',.08],['dough',1]]],
 ['37','psal','piz','Pizza salamlı','Pizza Salami','Salami pizza',12.99,'2,3,8,A,C,F','','pizza',170,.25,[['cheese',.12],['dough',1]]],
 ['38','pzsuc','piz','Pizza sucuklu','Pizza Sucuk','Sucuk pizza',12.99,'3,8,A,C,F','','pizza',220,.26,[['cheese',.12],['dough',1]]],
-['39','pnirv','piz','Pizza Nirvana','Pizza Nirvana','Pizza Nirvana',16.99,'8,A,C,F','','pizza',180,.29,[['cheese',.14],['beef',.06],['dough',1]]],
+['39','pnirv','piz','Pizza della casa','Pizza nach Art des Hauses','House pizza',16.99,'8,A,C,F','','pizza',180,.29,[['cheese',.14],['beef',.06],['dough',1]]],
 ['440','bonf','sef','Dana bonfile','Rinderfilet','Beef tenderloin',27.99,'','g','steak',140,.38,[['steak',.22]]],
 ['445','firin','sef','Kuzu fırın kebap','Lamm aus dem Ofen','Oven-roasted lamb',25.99,'','g','stew',120,.36,[['lamb',.3]]],
 ['40','manti','sef','Mantı','Mantı (türkische Teigtaschen)','Mantı (Turkish dumplings)',15.99,'A','','manti',320,.27,[['mince',.09],['dairy',.12]]],
@@ -1348,7 +1348,7 @@ const MENU=[
 ['47','tsac','tav','Tavuk saç tava','Hähnchen-Saç-Pfanne','Chicken saç pan',18.99,'','g','pan',260,.27,[['chicken',.24],['veg',.12],['oil',.03]]],
 ['48','msac','tav','Mantar saç tava','Champignon-Saç-Pfanne','Mushroom saç pan',17.99,'','vVg','pan',120,.24,[['veg',.32],['oil',.03]]],
 ['49','mercan','tav','Mercan tava (tavuk file)','Mercan-Pfanne mit Hähnchenfilet','Mercan pan with chicken fillet',20.99,'8,C,F','g','pan',250,.28,[['chicken',.24],['dairy',.06]]],
-['50','ntava','tav','Nirvana tava (kuzu eti)','Nirvana-Pfanne mit Lamm','Nirvana pan with lamb',21.99,'8,C,F','g','pan',280,.37,[['lamb',.24],['dairy',.06]]],
+['50','ntava','tav','Ev usulü tava (kuzu eti)','Haus-Pfanne mit Lamm','House pan with lamb',21.99,'8,C,F','g','pan',280,.37,[['lamb',.24],['dairy',.06]]],
 ['51','polo','mak','Polo makarna','Pasta Polo','Pasta Polo',15.99,'8,A,C,F','','pasta',150,.24,[['chicken',.14],['dairy',.06]]],
 ['52','napoli','mak','Napoli makarna','Pasta Napoli','Pasta Napoli',12.99,'8,A,C,F','v','pasta',130,.18,[['veg',.12]]],
 ['53','bolo','mak','Bolonez makarna','Pasta Bolognese','Pasta Bolognese',15.99,'8,A,C,F','','pasta',170,.25,[['mince',.12]]],
@@ -1390,8 +1390,8 @@ const MENU=[
 ['840','lokum','izg','Lokum kuzu sırtı','Zarter Lammrücken (Lokum)','Tender lamb loin (lokum)',28.99,'','g','steak',120,.4,[['lamb',.28]]],
 ['85','karis4','izg','Karışık ızgara (4 kişilik)','Gemischter Grillteller (4 Pers.)','Mixed grill (for 4)',109.99,'','','grill',45,.38,[['lamb',.5],['mince',.45],['chicken',.45]]],
 ['86','urfac','izg','Urfa ciğer','Urfa-Leber','Urfa-style liver',20.99,'','s','skewer',120,.26,[['offal',.22]]],
-['87','menu2','izg','Nirvana menü (2 kişilik)','Nirvana-Menü (2 Pers.)','Nirvana menu (for 2)',79.99,'','n','grill',95,.36,[['lamb',.28],['mince',.24],['chicken',.24]]],
-['88','menu4','izg','Nirvana menü (4 kişilik)','Nirvana-Menü (4 Pers.)','Nirvana menu (for 4)',134.99,'','n','grill',40,.37,[['lamb',.5],['mince',.45],['chicken',.45]]],
+['87','menu2','izg','Ev menüsü (2 kişilik)','Haus-Menü (2 Pers.)','House menu (for 2)',79.99,'','n','grill',95,.36,[['lamb',.28],['mince',.24],['chicken',.24]]],
+['88','menu4','izg','Ev menüsü (4 kişilik)','Haus-Menü (4 Pers.)','House menu (for 4)',134.99,'','n','grill',40,.37,[['lamb',.5],['mince',.45],['chicken',.45]]],
 ['89','kunefe','tat','Künefe','Künefe','Künefe',8.99,'8,A,C,F','vn','kunefe',520,.3,[['cheese',.06]]],
 ['90','kunefek','tat','Künefe kaymaklı (fıstıklı)','Künefe mit Kaymak und Pistazien','Künefe with clotted cream & pistachio',9.99,'8,A,C,F','vn','kunefe',260,.32,[['cheese',.06],['dairy',.04]]],
 ['990','kunefed','tat','Künefe dondurmalı','Künefe mit Eis','Künefe with ice cream',13.98,'8,A,C,F','vn','kunefe',120,.31,[['cheese',.06],['dairy',.06]]],
@@ -1448,7 +1448,7 @@ const SET={dur:90,sms:'off',msg:{manual:1,mail:0,ics:1,push:0},from:'own',prov:'
 const PF=['order','tipOwn','tipPool','notes','allergy','bday','res','wl','rev','cost','shifts','prep','haccp'];
 const PERM={lead:{tipOwn:1,tipPool:1,notes:1,allergy:1,bday:1,res:1,wl:1,rev:0,cost:0,shifts:1,prep:1,haccp:1,order:1},wait:{order:1,tipOwn:0,tipPool:0,notes:1,allergy:1,bday:1,res:1,wl:1,rev:0,cost:0,shifts:0,prep:0,haccp:0}};
 const can=k=>S.role==='own'||!!(PERM[S.role]&&PERM[S.role][k]);
-// Saatler: Pzt–Per 08:00–00:00, Cuma–Cmt 08:00–01:00, Pazar 08:00–00:00 (nirvanaessen.de). Son rezervasyon 22:30 (varsayım).
+// Saatler: Pzt–Per 08:00–00:00, Cuma–Cmt 08:00–01:00, Pazar 08:00–00:00 Son rezervasyon 22:30 (varsayım).
 const OPEN=480,CLOSE=1500,LAST=1350,NOW=760,TODAY='2026-12-12';
 const DUR=(p,s)=>(s!==undefined&&s<840?120:SET.dur)+(p>=8?30:0);
 const dayDate=d=>new Date(2026,11,12+d);
@@ -1459,7 +1459,7 @@ const bdD=s=>{const [m,d]=s.split('-').map(Number);return new Date(2026,m-1,d).t
 const tl=id=>t('tp')+((typeof TBy==='function'&&TBy(id)&&TBy(id).lab)||id);
 const ul=u=>{const c=typeof tCommOf==='function'&&tCommOf(u);return c?c.n:u.map(tl).join(' + ')};
 
-// --- Nirvana: masa planı (iç mekân videosundan esinlenen yerleşim, ölçüler yaklaşık) ---
+// --- Demo: masa planı (iç mekân videosundan esinlenen yerleşim, ölçüler yaklaşık) ---
 // Tek uzun salon: ön cephede giriş (y=0), ortada koridor (x 100–120), sol uzun duvar boydan boya camekân ve önünde banket; camın arkasında teras (x<0, Nisan–Ekim), onun arkasında otopark. Sağda büfe-vitrin ve ızgara, arkada ahşap kemerli nişler.
 const ZN={W:{tr:'Giriş tarafı',de:'Eingangsbereich',en:'Entrance area'},K:{tr:'Banket · cam kenarı',de:'Bankreihe am Glas',en:'Banquette by the glass'},G:{tr:'Izgara yanı',de:'Am Grill',en:'By the grill'},F:{tr:'Kemerler · aile bölümü',de:'Bogennischen · Familienbereich',en:'Arches · family area'},T:{tr:'Teras (camın önü)',de:'Terrasse vor der Glasfront',en:'Terrace by the glass'}};
 const ZK=['W','K','G','F','T'];
@@ -1480,7 +1480,7 @@ const tOpen=d=>!(S.zOff&&S.zOff.T);
 
 // --- Malzeme fiyatları (tahmini, net €) ---
 const ING={buffet:[6.4,'por'],lamb:[15.9,'kg'],chops:[24,'kg'],ribs:[14.5,'kg'],beef:[17.2,'kg'],steak:[28,'kg'],mince:[10.9,'kg'],chicken:[8.4,'kg'],offal:[7.5,'kg'],fish:[12,'kg'],salmon:[21,'kg'],shrimp:[19,'kg'],oil:[2.4,'l'],veg:[2.3,'kg'],cheese:[9.2,'kg'],dairy:[1.9,'kg'],dough:[.28,'pc']};
-const VAT=.07,VATD=.19,QF=.27; // QF: Kasım adetlerini Nirvana ölçeğine indiren katsayı (tahmini)
+const VAT=.07,VATD=.19,QF=.27; // QF: Kasım adetlerini restoran ölçeğine indiren katsayı (tahmini)
 const mk=m=>({code:m[0],k:m[1],cat:m[2],n:{tr:m[3],de:m[4],en:m[5]},p:m[6],a:m[7],f:m[8],img:m[9],q:Math.round(m[10]*QF),fcT:m[11],ing:m[12],dr:m[2]==='ic'});
 const D=MENU.filter(m=>m[2]!=='ic').map(mk),DR=MENU.filter(m=>m[2]==='ic').map(mk);
 const netP=d=>d.p/(1+(d.dr?VATD:VAT));
@@ -1638,7 +1638,7 @@ function ySave(){
  {const ns=Y.nsLost*.35,fill=2*104*netSpend*margin;out.push({k:'ns',v:ns+fill,base:Y.nsLost,calc:{nsCov:Y.nsCov,ns,fill,ncov:netSpend*margin}})}
  // 4 Fazla alınan ya da bozulan malzeme
  {const spoil=Y.material*.012;out.push({k:'stock',v:spoil*.30,base:spoil,calc:{mat:Y.material}})}
- // 5 Platform komisyonu: düzenli müşteri Nirvana'nın kendi online siparişine
+ // 5 Platform komisyonu: düzenli müşteri restoranın kendi online siparişine
  {const ord=Y.pl.reduce((a,x)=>a+x.ord,0),avg=Y.pl.reduce((a,x)=>a+x.g,0)/ord,per=.30*avg-.015*avg-.10,sh=Math.round(ord*.35*.15);out.push({k:'plat',v:sh*per,base:Y.pl.reduce((a,x)=>a+x.com,0),calc:{ord,sh,per,avg}})}
  // 6 Geç fark edilen fiyat artışları
  {const mon=S.pa.filter(a=>a.n>a.o).reduce((s,a)=>s+D.concat(DR).filter(d=>d.ing.some(([k])=>k===a.i)).reduce((x,d)=>x+d.ing.find(([k])=>k===a.i)[1]*(a.n-a.o)*d.q,0),0);out.push({k:'price',v:mon*1.5*2,base:mon*12,calc:{mon}})}
@@ -1665,24 +1665,24 @@ function tipOf(emp){
 const nsNow=()=>S.res.filter(r=>r.st==='ns');
 // --- Nachrichten und Kampagne / mesajlar ve kampanya ---
 const TPL={
- de:{confirm:"Nirvana: Hallo {name}, dein Tisch für {p} Pers. am {date} um {time} Uhr ist reserviert. Ändern oder absagen: {link}",
-  rem24:"Nirvana: Morgen {time} Uhr, {p} Pers. Kommst du? Ja: {link}/ok Nein: {link}/ab",
-  free:"Hallo {name}, dein Tisch ist jetzt frei. Schaffst du es in 10 Minuten? Nirvana",
-  late:"Nirvana: Hallo {name}, dein Tisch für {time} Uhr wartet. Bist du unterwegs? Eine kurze Antwort genügt.",
-  cancel:"Nirvana: Hallo {name}, deine Reservierung am {date} um {time} Uhr ist storniert. Danke für die Absage!",
-  noshow:"Nirvana: Hallo {name}, schade, dass es heute nicht geklappt hat. Wir hoffen, alles ist gut. Neu reservieren: {link}",
-  bday:"Nirvana: Alles Gute zum Geburtstag, {name}! {offer}, Code {code}, gültig {from}-{to}, reservieren: {link}",
-  thanks:"Nirvana: Danke für deinen Besuch, {name}! Wie war es? Über eine kurze Bewertung freuen wir uns: {link}",
-  quiet:"Nirvana: Hallo {name}, Dienstag und Mittwoch 17-18:30 Uhr ist es bei uns ruhig: {offer}. Reservieren: {link}"},
- tr:{confirm:"Nirvana: Merhaba {name}, {date} saat {time} için {p} kişilik masan ayrıldı. Değiştir ya da iptal et: {link}",
-  rem24:"Nirvana: Yarın saat {time}, {p} kişi. Geliyor musun? Evet: {link}/ok Hayır: {link}/ab",
-  free:"Merhaba {name}, masanız hazır. 10 dakika içinde gelebilir misiniz? Nirvana",
-  late:"Nirvana: Merhaba {name}, saat {time} masanız sizi bekliyor. Yolda mısınız? Kısa bir cevap yeterli.",
-  cancel:"Nirvana: Merhaba {name}, {date} saat {time} rezervasyonunuz iptal edildi. Haber verdiğiniz için teşekkürler!",
-  noshow:"Nirvana: Merhaba {name}, bugün gelemediniz, umarız her şey yolundadır. Yeni rezervasyon: {link}",
-  bday:"Nirvana: Doğum günün kutlu olsun, {name}! {offer}, kod {code}, geçerlilik {from}-{to}, rezervasyon: {link}",
-  thanks:"Nirvana: Ziyaretiniz için teşekkürler, {name}! Nasıldı? Kısa bir değerlendirme bizi çok sevindirir: {link}",
-  quiet:"Nirvana: Merhaba {name}, salı ve çarşamba 17-18:30 arası bizde sakin: {offer}. Rezervasyon: {link}"}
+ de:{confirm:"Dein Restaurant: Hallo {name}, dein Tisch für {p} Pers. am {date} um {time} Uhr ist reserviert. Ändern oder absagen: {link}",
+  rem24:"Dein Restaurant: Morgen {time} Uhr, {p} Pers. Kommst du? Ja: {link}/ok Nein: {link}/ab",
+  free:"Hallo {name}, dein Tisch ist jetzt frei. Schaffst du es in 10 Minuten? Dein Restaurant",
+  late:"Dein Restaurant: Hallo {name}, dein Tisch für {time} Uhr wartet. Bist du unterwegs? Eine kurze Antwort genügt.",
+  cancel:"Dein Restaurant: Hallo {name}, deine Reservierung am {date} um {time} Uhr ist storniert. Danke für die Absage!",
+  noshow:"Dein Restaurant: Hallo {name}, schade, dass es heute nicht geklappt hat. Wir hoffen, alles ist gut. Neu reservieren: {link}",
+  bday:"Dein Restaurant: Alles Gute zum Geburtstag, {name}! {offer}, Code {code}, gültig {from}-{to}, reservieren: {link}",
+  thanks:"Dein Restaurant: Danke für deinen Besuch, {name}! Wie war es? Über eine kurze Bewertung freuen wir uns: {link}",
+  quiet:"Dein Restaurant: Hallo {name}, Dienstag und Mittwoch 17-18:30 Uhr ist es bei uns ruhig: {offer}. Reservieren: {link}"},
+ tr:{confirm:"Restoranınız: Merhaba {name}, {date} saat {time} için {p} kişilik masan ayrıldı. Değiştir ya da iptal et: {link}",
+  rem24:"Restoranınız: Yarın saat {time}, {p} kişi. Geliyor musun? Evet: {link}/ok Hayır: {link}/ab",
+  free:"Merhaba {name}, masanız hazır. 10 dakika içinde gelebilir misiniz? Restoranınız",
+  late:"Restoranınız: Merhaba {name}, saat {time} masanız sizi bekliyor. Yolda mısınız? Kısa bir cevap yeterli.",
+  cancel:"Restoranınız: Merhaba {name}, {date} saat {time} rezervasyonunuz iptal edildi. Haber verdiğiniz için teşekkürler!",
+  noshow:"Restoranınız: Merhaba {name}, bugün gelemediniz, umarız her şey yolundadır. Yeni rezervasyon: {link}",
+  bday:"Restoranınız: Doğum günün kutlu olsun, {name}! {offer}, kod {code}, geçerlilik {from}-{to}, rezervasyon: {link}",
+  thanks:"Restoranınız: Ziyaretiniz için teşekkürler, {name}! Nasıldı? Kısa bir değerlendirme bizi çok sevindirir: {link}",
+  quiet:"Restoranınız: Merhaba {name}, salı ve çarşamba 17-18:30 arası bizde sakin: {offer}. Rezervasyon: {link}"}
 };
 const TK=['confirm','rem24','free','late','cancel','noshow','bday','thanks','quiet'];
 const TP={quiet:{lead:0,wait:0},confirm:{lead:1,wait:0},rem24:{lead:1,wait:0},free:{lead:1,wait:1},late:{lead:1,wait:1},cancel:{lead:1,wait:0},noshow:{lead:1,wait:0},bday:{lead:0,wait:0},thanks:{lead:1,wait:0}};
@@ -2040,7 +2040,7 @@ function renderAlg(){const el=$('alg');if(!el)return;const q=S.alg.qr,li=q==='de
  const items=show.map(d=>`<div class="it"><span>${esc(d.n[q])}</span><b>${eur2(d.p)}</b><small>${esc(['Kodlar','Kennzeichnung','Codes'][li])}: ${esc(d.a||'–')}</small></div>`).join('');
  el.innerHTML=`<div class="card"><p class="sample" style="margin:0">${esc(X('alSub'))}</p>
  <div class="seg" style="margin-top:8px">${['tr','de','en'].map(l=>`<button class="chip" data-qrl="${l}" aria-pressed="${q===l}">${l.toUpperCase()}</button>`).join('')}</div>
- <div class="qr"><h4>Nirvana · ${esc(['Menü','Speisekarte','Menu'][li])}</h4>${items}<p style="font-size:13px;color:#5c5c5c;margin:8px 0 0">${esc(['Harfler: alerjen kodları (anlamı restorandan teyit edilecek) · Rakamlar: katkı maddeleri, ör. 8 süt beyazlatıcı, 12 fenilalanin kaynağı','Buchstaben: Allergenkennzeichnung (Bedeutung vom Restaurant zu bestätigen) · Zahlen: Zusatzstoffe, z. B. 8 Milchweißer, 12 Phenylalaninquelle','Letters: allergen codes (meaning to be confirmed by the restaurant) · Numbers: additives, e.g. 8 milk whitener, 12 source of phenylalanine'][li])}</p></div><p class="sample">${esc(X('alQR'))}</p></div>`;
+ <div class="qr"><h4>${esc(['Restoranınız','Dein Restaurant','Your restaurant'][li])} · ${esc(['Menü','Speisekarte','Menu'][li])}</h4>${items}<p style="font-size:13px;color:#5c5c5c;margin:8px 0 0">${esc(['Harfler: alerjen kodları (anlamı restorandan teyit edilecek) · Rakamlar: katkı maddeleri, ör. 8 süt beyazlatıcı, 12 fenilalanin kaynağı','Buchstaben: Allergenkennzeichnung (Bedeutung vom Restaurant zu bestätigen) · Zahlen: Zusatzstoffe, z. B. 8 Milchweißer, 12 Phenylalaninquelle','Letters: allergen codes (meaning to be confirmed by the restaurant) · Numbers: additives, e.g. 8 milk whitener, 12 source of phenylalanine'][li])}</p></div><p class="sample">${esc(X('alQR'))}</p></div>`;
 }
 const HU=[{n:{de:'Kühlhaus',tr:'Soğuk oda'},m:4},{n:{de:'Kühlschrank Bar',tr:'Bar buzdolabı'},m:7},{n:{de:'Tiefkühler',tr:'Dondurucu'},m:-18}];
 function haccpHtml(){const P=L[lang].x,dl=i=>dayDate(i-6).toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'numeric'}),w=[];
@@ -2053,8 +2053,8 @@ function renderStaff(){const el=$('staff');if(!el)return;const P=L[lang].x,walk=
  const rows=[0,1,2,3,4,5,6].map(d=>{const c=S.res.filter(r=>r.d===d&&live(r)).reduce((a,r)=>a+r.p,0)+walk[d],n=Math.ceil(c/25),p=plan[d];return `<div class="row2"><span><b>${esc(P.stDays[d])}</b><small>${esc(X('stRow',{c,p,n}))}</small></span><span class="badge${p===n?'':' o'}">${esc(p<n?X('stMore'):p>n?X('stLess'):X('stOk'))}</span></div>`}).join('');
  el.innerHTML=`<div class="card"><p class="sample" style="margin:0">${esc(X('stSub'))}</p>${rows}${S.swap==='open'?`<div class="warn">${esc(X('stSwap',{a:'Selin',d:P.stDays[1]+' 13.12.',b:'Emre'}))}<div class="btns"><button class="btn p" data-sw="yes">${esc(X('stYes'))}</button><button class="btn" data-sw="no">${esc(X('stNo'))}</button></div></div>`:''}<p class="sample">${esc(X('stHours',{l:'Selin 34 h · Emre 41 h · Hakan 43 h'}))}</p></div>`;
 }
-const RVG={de:n=>`Danke für deine Bewertung, ${n}! Wir melden uns persönlich bei dir. Nirvana`,tr:n=>`Değerlendirmen için teşekkürler ${n}! Sana kişisel olarak döneceğiz. Nirvana`};
-const RVD={de:{5:n=>`Vielen Dank, ${n}! Wir freuen uns sehr und sehen uns hoffentlich bald wieder im Nirvana.`,2:n=>`Liebe/r ${n}, das tut uns leid. 25 Minuten Wartezeit trotz Reservierung sind nicht unser Anspruch, und der Börek hätte nachgefüllt sein müssen. Für die zweite Frühstücksrunde planen wir jetzt mit der Reservierungsprognose. Bitte melde dich bei uns, wir möchten es wiedergutmachen. Nirvana`},tr:{4:n=>`Çok teşekkürler ${n}! Akşam ses seviyesiyle ilgili uyarınızı dikkate aldık. Sizi tekrar bekleriz. Nirvana`}};
+const RVG={de:n=>`Danke für deine Bewertung, ${n}! Wir melden uns persönlich bei dir. Dein Restaurant`,tr:n=>`Değerlendirmen için teşekkürler ${n}! Sana kişisel olarak döneceğiz. Restoranınız`};
+const RVD={de:{5:n=>`Vielen Dank, ${n}! Wir freuen uns sehr und sehen uns hoffentlich bald wieder bei uns.`,2:n=>`Liebe/r ${n}, das tut uns leid. 25 Minuten Wartezeit trotz Reservierung sind nicht unser Anspruch, und der Börek hätte nachgefüllt sein müssen. Für die zweite Frühstücksrunde planen wir jetzt mit der Reservierungsprognose. Bitte melde dich bei uns, wir möchten es wiedergutmachen. Dein Restaurant`},tr:{4:n=>`Çok teşekkürler ${n}! Akşam ses seviyesiyle ilgili uyarınızı dikkate aldık. Sizi tekrar bekleriz. Restoranınız`}};
 function renderRev(){const el=$('revs');if(!el)return;const neg=S.rv.filter(r=>r.st<=3&&!r.ok);
  el.innerHTML=`<div class="card"><p class="sample" style="margin:0">${esc(X('rvSum',{r:'4,5',n:'800+'}))}</p>${neg.map(r=>`<div class="warn"><b>${esc(X('rvAlert',{n:r.n,s:r.st}))}</b></div>`).join('')}
  ${S.rv.map((r,i)=>`<div class="row2" style="grid-template-columns:1fr"><span><b>${'★'.repeat(r.st)}${'☆'.repeat(5-r.st)} · ${esc(r.n)}</b><small>${esc(r.tx)}</small></span>${r.ok?`<span class="badge">${esc(X('rvDone'))}</span>`:`<label style="font-size:13px;font-weight:600" for="rvt${i}">${esc(X('rvDraft',{l:L[lang].lgN[r.lg]}))}</label><textarea id="rvt${i}" style="width:100%;font:14px/1.4 Inter,sans-serif;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:80px">${esc(((RVD[r.lg]||{})[r.st]||RVG[r.lg]||RVG.de)(r.n.split(' ')[0]))}</textarea><div class="btns" style="margin-top:6px"><button class="btn p" data-rva="${i}">${esc(X('rvOk'))}</button></div>`}</div>`).join('')}<p class="sample">${esc(X('rvApi'))}</p></div>`;
@@ -2092,11 +2092,11 @@ function all(){renderStatic();renderOps();renderWait();renderRes();renderGst();r
 
 // --- Müşteri paneli sözlüğü / Gäste-Panel / Guest panel (TR · DE · EN) ---
 const GL={
-tr:{sub:'Restaurant & Cafe · Türk mutfağı',addr:'Alfredstraße 99 · 45131 Essen',hours:'Pzt–Per 08:00–00:00 · Cuma–Cmt 08:00–01:00 · Pazar 08:00–00:00',demo:'Demo: Nirvana için tahmini veriler, gerçek rakamlar değildir.',
+tr:{sub:'Restaurant & Cafe · Türk mutfağı',addr:'Musterstraße 1 · 45127 Essen',hours:'Pzt–Per 08:00–00:00 · Cuma–Cmt 08:00–01:00 · Pazar 08:00–00:00',demo:'Demo: tahmini veriler, gerçek rakamlar değildir.',
  nav:{book:'Masa ayır',brunch:'Kahvaltı',menu:'Menü',chat:'Asistan',order:'Sipariş',wait:'Bekleme listesi',group:'Grup & özel gün',mine:'Rezervasyonum',review:'Değerlendir'},
  live:'Sahip ve garson ekranına anında düştü',
  p:'Kaç kişi?',big:'13 kişi ve üzeri: grup talebi',d:'Hangi gün?',s:'Saat',sBr:'Kahvaltı',sLu:'Öğle',sEv:'Akşam',sNone:'Bu gün {p} kişi için boş saat kalmadı.',
- plan:'Masanı seç',planN:'Nirvana\'nın iç mekânından esinlenen yerleşim, ölçüler yaklaşık.',all:'Tüm salon',rot:'Döndür',flat:'Kuşbakışı',d3:'3D',
+ plan:'Masanı seç',planN:'Gerçek bir restoranın iç mekânından esinlenen yerleşim, ölçüler yaklaşık.',all:'Tüm salon',rot:'Döndür',flat:'Kuşbakışı',d3:'3D',
  lgOk:'uygun',lgBusy:'dolu',lgNo:'kişi sayısına uymuyor',lgSel:'seçildi',pickTime:'Önce saat seçin; uygun masalar yeşil yanar.',
  buf:'Büfe ve vitrin',grill:'Izgara',entr:'Giriş',park:'Otopark',closed:'Kışın kapalı · Nisan–Ekim',
  tb:'Masa {n}',tbS:'{s} kişilik',comb:'birleştirilmiş masa',free:'Bu saatte uygun',busy:'Bu saatte dolu',noFit:'{p} kişi için uygun değil',choose:'Bu masayı seç',chosen:'Seçildi',
@@ -2114,27 +2114,27 @@ tr:{sub:'Restaurant & Cafe · Türk mutfağı',addr:'Alfredstraße 99 · 45131 E
  mineNone:'Bu cihazda henüz rezervasyon yok.',consMine:'İzinlerim',consOn:'verildi',consOff:'verilmedi',revoke:'Geri al',give:'İzin ver',tRev:'İzin geri alındı · ilgili veri silindi',tGive:'İzin kaydedildi',
  brT:'Açık büfe kahvaltı',brP:'Yetişkin 16,99 € · sınırsız çay',brK:'Çocuk 9,99 € (4–9 yaş) · 0–3 yaş ücretsiz',brH:'Büfe saatleri tahmini: hafta içi 08:00–12:00, hafta sonu 08:00–14:00 (restoran teyit edecek).',
  brA:'Yetişkin',brC:'Çocuk (4–9)',brB:'Bebek (0–3)',brTot:'Tahmini tutar: {x} · ödeme restoranda kasada',brBtn:'Kahvaltı masası ayır',brSl:'Oturum saati (2 saat)',
- gT:'Grup ve özel gün talebi',gS:'13 kişi ve üzeri gruplar, doğum günü, nişan, şirket yemeği. Nirvana size teklifle döner.',gP:'Kişi sayısı',gDate:'Tarih',gTime:'Saat',gOcc:'Vesile',gOccO:{bday:'Doğum günü',eng:'Nişan / kına',biz:'Şirket yemeği',grad:'Mezuniyet',iftar:'İftar',other:'Diğer'},
- gMenu:'Menü tercihi',gMenuO:{n4:'Nirvana menü (4 kişilik)',n2:'Nirvana menü (2 kişilik)',grill:'Karışık ızgara (4 kişilik)',brk:'Açık büfe kahvaltı',alc:'Alakart'},gBud:'Kişi başı bütçe (€)',gCake:'Pasta notu',gMail:'E-posta (isteğe bağlı)',
- gSug:'Öneri: {x} · toplam yaklaşık {y}',gBtn:'Talebi gönder',gOk:'Talebiniz alındı. Nirvana en kısa sürede teklif ve masa planıyla dönecek.',
+ gT:'Grup ve özel gün talebi',gS:'13 kişi ve üzeri gruplar, doğum günü, nişan, şirket yemeği. Restoran size teklifle döner.',gP:'Kişi sayısı',gDate:'Tarih',gTime:'Saat',gOcc:'Vesile',gOccO:{bday:'Doğum günü',eng:'Nişan / kına',biz:'Şirket yemeği',grad:'Mezuniyet',iftar:'İftar',other:'Diğer'},
+ gMenu:'Menü tercihi',gMenuO:{n4:'Ev menüsü (4 kişilik)',n2:'Ev menüsü (2 kişilik)',grill:'Karışık ızgara (4 kişilik)',brk:'Açık büfe kahvaltı',alc:'Alakart'},gBud:'Kişi başı bütçe (€)',gCake:'Pasta notu',gMail:'E-posta (isteğe bağlı)',
+ gSug:'Öneri: {x} · toplam yaklaşık {y}',gBtn:'Talebi gönder',gOk:'Talebiniz alındı. Restoran en kısa sürede teklif ve masa planıyla dönecek.',
  wT:'Şimdi bekleme listesine yazıl',wS:'Masa hazır olunca personelin telefonundan WhatsApp ya da SMS gelir; 10 dakika içinde gelmeniz yeterli.',wBtn:'Listeye yazıl',wOk:'Sıradasınız: {n}. · tahmini bekleme ~{m} dk',wLeave:'Listeden çık',
- oT:'Nirvana online sipariş',oS:'Komisyonsuz: sipariş doğrudan Nirvana\'nın kasasına gider.',oDel:'Teslimat',oPick:'Gel-al',oAddr:'Teslimat adresi',oTime:'Zaman',oAsap:'En kısa sürede',oCart:'Sepet',oEmpty:'Sepet boş',oSum:'Toplam {x}',oFee:'Teslimat ücreti ve minimum tutar restoranın ayarına göre (demo: 2,50 € · min. 15 €, tahmini).',
+ oT:'Online sipariş',oS:'Komisyonsuz: sipariş doğrudan restoranın kasasına gider.',oDel:'Teslimat',oPick:'Gel-al',oAddr:'Teslimat adresi',oTime:'Zaman',oAsap:'En kısa sürede',oCart:'Sepet',oEmpty:'Sepet boş',oSum:'Toplam {x}',oFee:'Teslimat ücreti ve minimum tutar restoranın ayarına göre (demo: 2,50 € · min. 15 €, tahmini).',
  oPay:'Ödeme teslimatta ya da gel-al\'da kasada. Uygulama ödeme almaz, fatura kesmez.',oBtn:'Siparişi gönder',oMin:'Minimum tutar 15 € (demo)',oOk:'Sipariş kasaya aktarıldı',oSteps:['Lightspeed K-Series\'e (örnek) gönderiliyor …','Kasa onayladı · Bon {b}','Mutfak fişi kasadan basıldı'],
- oCmp:'Aynı sipariş Lieferando, Wolt ya da Uber Eats\'te Nirvana\'ya yaklaşık {x} komisyona mal olurdu (~%30, tahmini). Burada 0 €.',oNote:'Nirvana\'nın mevcut web sitesi siparişi ve uygulamasıyla aynı kanal; teslimat her gün 12:00\'den itibaren.',
+ oCmp:'Aynı sipariş Lieferando, Wolt ya da Uber Eats\'te restorana yaklaşık {x} komisyona mal olurdu (~%30, tahmini). Burada 0 €.',oNote:'Restoranın mevcut web sitesi siparişi ve uygulamasıyla aynı kanal; teslimat her gün 12:00\'den itibaren.',
  mT:'Menü',mS:'Harfler alerjen kodlarıdır; anlamları restorandan teyit edilecek. Rakamlar katkı maddeleridir.',mF:{v:'Vejetaryen',V:'Vegan',g:'Glutensiz olabilir',n:'Fıstıksız'},mFN:'Filtreler tarife dayalı tahmindir. Alerjiniz varsa lütfen garsona sorun.',mAll:'Tümü',mSearch:'Yemek ara',mNo:'Bu filtrelerle yemek yok.',
  dCodes:'Kodlar',dAl:'Alerjen kodları',dAlN:'Harflerin anlamı restorandan teyit edilecek.',dAdd:'Katkı maddeleri',dNone:'Sitede kod belirtilmemiş',dAsk:'Garsona sor',dAskAi:'Asistana sor',dAskPh:'Sorunuz, ör. Glutensiz yapılabilir mi?',dTable:'Masa no (isteğe bağlı)',dSend:'Gönder',dSent:'Sorunuz garsona iletildi',
  dDesc:{kah:'Sınırsız çayla açık büfe kahvaltı.',cor:'Günlük taze çorba, ekmekle servis edilir.',mez:'Soğuk meze ve yan ürün.',sal:'Taze hazırlanan salata.',sic:'Sıcak meze.',pid:'Taş fırında pide.',piz:'Fırında pizza.',sef:'Şefin önerisi.',tav:'Sacda ya da tavada servis edilir.',mak:'Makarna.',coc:'Çocuk porsiyonu.',bal:'Balık ve deniz ürünleri.',dur:'Lavaşa sarılı dürüm.',izg:'Kömür ızgarada.',tat:'Ev yapımı ve klasik tatlılar.',ic:'İçecek.'},
  vg:'vejetaryen',vn:'vegan',sp:'acılı',kid:'çocuk',
- cT:'Nirvana Asistan',cS:'Menü, alerjen, saatler, yol, kahvaltı ve rezervasyon. Türkçe, Deutsch, English.',cPh:'Sorunuzu yazın …',cSend:'Gönder',cNoteAI:'Claude ile yanıt verir (sizin Claude hesabınızla; ilk soruda izin istenir). Rezervasyon önerisini uygulama gerçek masa durumuyla kontrol eder. Restoranın onaylaması gereken bilgiler belirtilir.',cNote:'Demo: Asistan, menü ve masa durumundan yanıt verir (simülasyon). Restoranın onaylaması gereken bilgiler işaretlidir.',
+ cT:'Restoran Asistanı',cS:'Menü, alerjen, saatler, yol, kahvaltı ve rezervasyon. Türkçe, Deutsch, English.',cPh:'Sorunuzu yazın …',cSend:'Gönder',cNoteAI:'Claude ile yanıt verir (sizin Claude hesabınızla; ilk soruda izin istenir). Rezervasyon önerisini uygulama gerçek masa durumuyla kontrol eder. Restoranın onaylaması gereken bilgiler belirtilir.',cNote:'Demo: Asistan, menü ve masa durumundan yanıt verir (simülasyon). Restoranın onaylaması gereken bilgiler işaretlidir.',
  cQ:['Yarın 19:30\'da 6 kişi','Glutensiz ne var?','Künefede fıstık var mı?','Vejetaryen ne var?','Kahvaltı büfesi ne kadar?','Otopark var mı?','Saat kaça kadar açıksınız?','Doğum günü için pasta getirebilir miyiz?'],
  rT:'Ziyaretinizi değerlendirin',rS:'Önce restorana gider; sahip düşük puanlara kişisel olarak döner.',rPh:'Neyi sevdiniz, neyi daha iyi yapabiliriz?',rName:'Adınız (isteğe bağlı)',rBtn:'Gönder',rOk:'Teşekkürler!',rG:'Google\'da da paylaşmak ister misiniz?',rGb:'Google\'da paylaş',rLow:'Üzgünüz. Sahip size kısa sürede dönecek.',
  qrB:'Masa {n} · QR koddan açıldı',qrCall:'Garsonu çağır',qrBill:'Hesabı iste',qrMenu:'Menü',qrCalled:'Garson geliyor',qrBilled:'Hesap isteği iletildi · hesap kasada kesilir',qrDemo:'Masadaki QR kodu dene:',qrOff:'QR modunu kapat',
- sw:'Bölgeyi değiştir',seats:'{n} koltuk',f3h:'3D model · sürükleyerek çevirin',v3d:'3D görünüm',feat:'Öne çıkanlar',cred:'Görseller: Magnific (örnek görseller, demo amaçlı; gerçek sürümde Nirvana\'nın kendi fotoğrafları kullanılır).',h3d:'Tek parmak: gez · iki parmak: çevir, yakınlaştır · masaya dokun',ai:'Yapay zekâ',sim:'Simülasyon',typing:'yazıyor …'},
-de:{sub:'Restaurant & Cafe · Türkische Küche',addr:'Alfredstraße 99 · 45131 Essen',hours:'Mo–Do 08:00–00:00 · Fr–Sa 08:00–01:00 · So 08:00–00:00',demo:'Demo: geschätzte Daten für Nirvana, keine echten Zahlen.',
+ sw:'Bölgeyi değiştir',seats:'{n} koltuk',f3h:'3D model · sürükleyerek çevirin',v3d:'3D görünüm',feat:'Öne çıkanlar',cred:'Görseller: Magnific (örnek görseller, demo amaçlı; gerçek sürümde restoranın kendi fotoğrafları kullanılır).',h3d:'Tek parmak: gez · iki parmak: çevir, yakınlaştır · masaya dokun',ai:'Yapay zekâ',sim:'Simülasyon',typing:'yazıyor …'},
+de:{sub:'Restaurant & Cafe · Türkische Küche',addr:'Musterstraße 1 · 45127 Essen',hours:'Mo–Do 08:00–00:00 · Fr–Sa 08:00–01:00 · So 08:00–00:00',demo:'Demo: geschätzte Daten, keine echten Zahlen.',
  nav:{book:'Tisch reservieren',brunch:'Frühstück',menu:'Speisekarte',chat:'Assistent',order:'Bestellen',wait:'Warteliste',group:'Gruppen & Feiern',mine:'Meine Reservierung',review:'Bewerten'},
  live:'Sofort beim Inhaber und im Service angekommen',
  p:'Wie viele Personen?',big:'Ab 13 Personen: Gruppenanfrage',d:'Welcher Tag?',s:'Uhrzeit',sBr:'Frühstück',sLu:'Mittag',sEv:'Abend',sNone:'An diesem Tag ist für {p} Personen nichts mehr frei.',
- plan:'Tisch auswählen',planN:'Grundriss angelehnt an den Innenraum des Nirvana, Maße ungefähr.',all:'Ganzer Raum',rot:'Drehen',flat:'Von oben',d3:'3D',
+ plan:'Tisch auswählen',planN:'Grundriss angelehnt an einen echten Gastraum, Maße ungefähr.',all:'Ganzer Raum',rot:'Drehen',flat:'Von oben',d3:'3D',
  lgOk:'frei',lgBusy:'belegt',lgNo:'passt nicht zur Personenzahl',lgSel:'gewählt',pickTime:'Erst Uhrzeit wählen, dann leuchten passende Tische grün.',
  buf:'Buffet & Vitrine',grill:'Grill',entr:'Eingang',park:'Parkplatz',closed:'Im Winter geschlossen · April–Oktober',
  tb:'Tisch {n}',tbS:'{s} Plätze',comb:'zusammengestellt',free:'Zu dieser Zeit frei',busy:'Zu dieser Zeit belegt',noFit:'passt nicht für {p} Personen',choose:'Diesen Tisch wählen',chosen:'Gewählt',
@@ -2152,27 +2152,27 @@ de:{sub:'Restaurant & Cafe · Türkische Küche',addr:'Alfredstraße 99 · 45131
  mineNone:'Auf diesem Gerät gibt es noch keine Reservierung.',consMine:'Meine Einwilligungen',consOn:'erteilt',consOff:'nicht erteilt',revoke:'Widerrufen',give:'Erteilen',tRev:'Einwilligung widerrufen · Daten gelöscht',tGive:'Einwilligung gespeichert',
  brT:'Frühstücksbuffet',brP:'Erwachsene 16,99 € · Tee unbegrenzt',brK:'Kinder 9,99 € (4–9 J.) · 0–3 J. frei',brH:'Buffetzeiten geschätzt: Mo–Fr 08:00–12:00, Sa–So 08:00–14:00 (vom Restaurant zu bestätigen).',
  brA:'Erwachsene',brC:'Kinder (4–9)',brB:'Kleinkinder (0–3)',brTot:'Voraussichtlich: {x} · Zahlung im Restaurant an der Kasse',brBtn:'Frühstückstisch reservieren',brSl:'Beginn (2 Stunden)',
- gT:'Gruppen- und Feieranfrage',gS:'Ab 13 Personen, Geburtstag, Verlobung, Firmenessen. Nirvana meldet sich mit einem Angebot.',gP:'Personen',gDate:'Datum',gTime:'Uhrzeit',gOcc:'Anlass',gOccO:{bday:'Geburtstag',eng:'Verlobung / Henna-Abend',biz:'Firmenessen',grad:'Abschlussfeier',iftar:'Iftar',other:'Anderes'},
- gMenu:'Menüwunsch',gMenuO:{n4:'Nirvana-Menü (4 Pers.)',n2:'Nirvana-Menü (2 Pers.)',grill:'Grillteller (4 Pers.)',brk:'Frühstücksbuffet',alc:'À la carte'},gBud:'Budget pro Person (€)',gCake:'Tortennotiz',gMail:'E-Mail (optional)',
- gSug:'Vorschlag: {x} · gesamt etwa {y}',gBtn:'Anfrage senden',gOk:'Anfrage erhalten. Nirvana meldet sich bald mit Angebot und Tischplan.',
+ gT:'Gruppen- und Feieranfrage',gS:'Ab 13 Personen, Geburtstag, Verlobung, Firmenessen. Das Restaurant meldet sich mit einem Angebot.',gP:'Personen',gDate:'Datum',gTime:'Uhrzeit',gOcc:'Anlass',gOccO:{bday:'Geburtstag',eng:'Verlobung / Henna-Abend',biz:'Firmenessen',grad:'Abschlussfeier',iftar:'Iftar',other:'Anderes'},
+ gMenu:'Menüwunsch',gMenuO:{n4:'Haus-Menü (4 Pers.)',n2:'Haus-Menü (2 Pers.)',grill:'Grillteller (4 Pers.)',brk:'Frühstücksbuffet',alc:'À la carte'},gBud:'Budget pro Person (€)',gCake:'Tortennotiz',gMail:'E-Mail (optional)',
+ gSug:'Vorschlag: {x} · gesamt etwa {y}',gBtn:'Anfrage senden',gOk:'Anfrage erhalten. Das Restaurant meldet sich bald mit Angebot und Tischplan.',
  wT:'Jetzt auf die Warteliste',wS:'Sobald ein Tisch frei ist, kommt eine WhatsApp oder SMS vom Telefon des Teams; du hast 10 Minuten.',wBtn:'Eintragen',wOk:'Du bist Nr. {n} · Wartezeit etwa {m} Min.',wLeave:'Austragen',
- oT:'Nirvana Online-Bestellung',oS:'Ohne Provision: Die Bestellung geht direkt in die Kasse des Nirvana.',oDel:'Lieferung',oPick:'Abholung',oAddr:'Lieferadresse',oTime:'Zeit',oAsap:'So schnell wie möglich',oCart:'Warenkorb',oEmpty:'Warenkorb leer',oSum:'Summe {x}',oFee:'Liefergebühr und Mindestbestellwert legt das Restaurant fest (Demo: 2,50 € · ab 15 €, geschätzt).',
+ oT:'Online-Bestellung',oS:'Ohne Provision: Die Bestellung geht direkt in die Kasse des Restaurants.',oDel:'Lieferung',oPick:'Abholung',oAddr:'Lieferadresse',oTime:'Zeit',oAsap:'So schnell wie möglich',oCart:'Warenkorb',oEmpty:'Warenkorb leer',oSum:'Summe {x}',oFee:'Liefergebühr und Mindestbestellwert legt das Restaurant fest (Demo: 2,50 € · ab 15 €, geschätzt).',
  oPay:'Bezahlt wird bei Lieferung oder Abholung an der Kasse. Die App nimmt kein Geld an und stellt keine Rechnung aus.',oBtn:'Bestellung senden',oMin:'Mindestbestellwert 15 € (Demo)',oOk:'Bestellung an die Kasse übertragen',oSteps:['An Lightspeed K-Series (Beispiel) gesendet …','Kasse hat bestätigt · Bon {b}','Küchenbon von der Kasse gedruckt'],
- oCmp:'Dieselbe Bestellung hätte bei Lieferando, Wolt oder Uber Eats etwa {x} Provision gekostet (~30 %, geschätzt). Hier 0 €.',oNote:'Derselbe Kanal wie die Bestellung auf der Website und in der Nirvana-App; Lieferung täglich ab 12:00.',
+ oCmp:'Dieselbe Bestellung hätte bei Lieferando, Wolt oder Uber Eats etwa {x} Provision gekostet (~30 %, geschätzt). Hier 0 €.',oNote:'Derselbe Kanal wie die Bestellung auf der Website und in der App des Restaurants; Lieferung täglich ab 12:00.',
  mT:'Speisekarte',mS:'Buchstaben sind Allergenkennzeichnungen; ihre Bedeutung bestätigt das Restaurant noch. Zahlen sind Zusatzstoffe.',mF:{v:'Vegetarisch',V:'Vegan',g:'Evtl. glutenfrei',n:'Ohne Nüsse'},mFN:'Filter sind eine Schätzung aus den Rezepten. Bei Allergien bitte den Service fragen.',mAll:'Alle',mSearch:'Gericht suchen',mNo:'Keine Gerichte mit diesen Filtern.',
  dCodes:'Kennzeichnung',dAl:'Allergenkennzeichnung',dAlN:'Die Bedeutung der Buchstaben bestätigt das Restaurant noch.',dAdd:'Zusatzstoffe',dNone:'Auf der Website keine Kennzeichnung',dAsk:'Service fragen',dAskAi:'Assistent fragen',dAskPh:'Deine Frage, z. B. Geht das glutenfrei?',dTable:'Tisch-Nr. (optional)',dSend:'Senden',dSent:'Frage an den Service gesendet',
  dDesc:{kah:'Frühstücksbuffet mit Tee unbegrenzt.',cor:'Täglich frische Suppe, mit Brot.',mez:'Kalte Vorspeise oder Beilage.',sal:'Frisch zubereiteter Salat.',sic:'Warme Vorspeise.',pid:'Pide aus dem Steinofen.',piz:'Pizza aus dem Ofen.',sef:'Empfehlung des Chefs.',tav:'In der Saç-Pfanne serviert.',mak:'Pasta.',coc:'Kinderportion.',bal:'Fisch und Meeresfrüchte.',dur:'Im Lavash gerollt.',izg:'Vom Holzkohlegrill.',tat:'Hausgemachte und klassische Desserts.',ic:'Getränk.'},
  vg:'vegetarisch',vn:'vegan',sp:'scharf',kid:'Kinder',
- cT:'Nirvana Assistent',cS:'Speisekarte, Allergene, Zeiten, Anfahrt, Frühstück und Reservierung. Türkçe, Deutsch, English.',cPh:'Frag etwas …',cSend:'Senden',cNoteAI:'Antwortet mit Claude (über dein Claude-Konto; beim ersten Mal wird um Erlaubnis gefragt). Reservierungsvorschläge prüft die App mit der echten Tischbelegung. Was das Restaurant bestätigen muss, wird gesagt.',cNote:'Demo: Der Assistent antwortet aus Speisekarte und Tischbelegung (Simulation). Angaben, die das Restaurant bestätigen muss, sind gekennzeichnet.',
+ cT:'Restaurant-Assistent',cS:'Speisekarte, Allergene, Zeiten, Anfahrt, Frühstück und Reservierung. Türkçe, Deutsch, English.',cPh:'Frag etwas …',cSend:'Senden',cNoteAI:'Antwortet mit Claude (über dein Claude-Konto; beim ersten Mal wird um Erlaubnis gefragt). Reservierungsvorschläge prüft die App mit der echten Tischbelegung. Was das Restaurant bestätigen muss, wird gesagt.',cNote:'Demo: Der Assistent antwortet aus Speisekarte und Tischbelegung (Simulation). Angaben, die das Restaurant bestätigen muss, sind gekennzeichnet.',
  cQ:['Morgen 19:30 für 6 Personen','Was ist glutenfrei?','Sind in der Künefe Nüsse?','Was gibt es vegetarisch?','Was kostet das Frühstücksbuffet?','Gibt es Parkplätze?','Wie lange habt ihr geöffnet?','Dürfen wir eine Torte mitbringen?'],
  rT:'Wie war dein Besuch?',rS:'Geht zuerst ans Restaurant; bei schlechten Bewertungen meldet sich der Inhaber persönlich.',rPh:'Was hat dir gefallen, was können wir besser machen?',rName:'Name (optional)',rBtn:'Senden',rOk:'Danke!',rG:'Magst du es auch auf Google teilen?',rGb:'Auf Google teilen',rLow:'Das tut uns leid. Der Inhaber meldet sich bald bei dir.',
  qrB:'Tisch {n} · per QR-Code geöffnet',qrCall:'Service rufen',qrBill:'Rechnung bitte',qrMenu:'Speisekarte',qrCalled:'Der Service kommt',qrBilled:'Rechnungswunsch gesendet · die Rechnung macht die Kasse',qrDemo:'QR-Code am Tisch testen:',qrOff:'QR-Modus beenden',
- sw:'Bereich wechseln',seats:'{n} Plätze',f3h:'3D-Modell · zum Drehen ziehen',v3d:'3D-Ansicht',feat:'Empfehlungen',cred:'Bilder: Magnific (Beispielbilder für die Demo; in der echten Version die eigenen Fotos des Nirvana).',h3d:'Ein Finger: bewegen · zwei Finger: drehen, zoomen · Tisch antippen',ai:'KI',sim:'Simulation',typing:'schreibt …'},
-en:{sub:'Restaurant & Cafe · Turkish cuisine',addr:'Alfredstraße 99 · 45131 Essen, Germany',hours:'Mon–Thu 8 am–midnight · Fri–Sat 8 am–1 am · Sun 8 am–midnight',demo:'Demo: estimated data for Nirvana, not real figures.',
+ sw:'Bereich wechseln',seats:'{n} Plätze',f3h:'3D-Modell · zum Drehen ziehen',v3d:'3D-Ansicht',feat:'Empfehlungen',cred:'Bilder: Magnific (Beispielbilder für die Demo; in der echten Version die eigenen Fotos des Restaurants).',h3d:'Ein Finger: bewegen · zwei Finger: drehen, zoomen · Tisch antippen',ai:'KI',sim:'Simulation',typing:'schreibt …'},
+en:{sub:'Restaurant & Cafe · Turkish cuisine',addr:'Musterstraße 1 · 45127 Essen, Germany',hours:'Mon–Thu 8 am–midnight · Fri–Sat 8 am–1 am · Sun 8 am–midnight',demo:'Demo: estimated data, not real figures.',
  nav:{book:'Book a table',brunch:'Breakfast',menu:'Menu',chat:'Assistant',order:'Order',wait:'Waitlist',group:'Groups & events',mine:'My booking',review:'Review'},
  live:'Instantly on the owner\'s and waiters\' screens',
  p:'How many people?',big:'13 or more: group request',d:'Which day?',s:'Time',sBr:'Breakfast',sLu:'Lunch',sEv:'Evening',sNone:'No free time left for {p} people on this day.',
- plan:'Choose your table',planN:'Layout inspired by Nirvana\'s dining room, dimensions approximate.',all:'Whole room',rot:'Rotate',flat:'Top view',d3:'3D',
+ plan:'Choose your table',planN:'Layout inspired by a real dining room, dimensions approximate.',all:'Whole room',rot:'Rotate',flat:'Top view',d3:'3D',
  lgOk:'available',lgBusy:'taken',lgNo:'wrong size for your party',lgSel:'selected',pickTime:'Pick a time first; suitable tables light up green.',
  buf:'Buffet & display',grill:'Grill',entr:'Entrance',park:'Car park',closed:'Closed in winter · April–October',
  tb:'Table {n}',tbS:'{s} seats',comb:'tables joined',free:'Available at this time',busy:'Taken at this time',noFit:'not suitable for {p}',choose:'Choose this table',chosen:'Selected',
@@ -2190,22 +2190,22 @@ en:{sub:'Restaurant & Cafe · Turkish cuisine',addr:'Alfredstraße 99 · 45131 E
  mineNone:'No booking on this device yet.',consMine:'My consents',consOn:'given',consOff:'not given',revoke:'Withdraw',give:'Give',tRev:'Consent withdrawn · data deleted',tGive:'Consent saved',
  brT:'Breakfast buffet',brP:'Adults €16.99 · unlimited tea',brK:'Children €9.99 (4–9) · under 4 free',brH:'Buffet hours estimated: Mon–Fri 8–12, Sat–Sun 8–14 (to be confirmed by the restaurant).',
  brA:'Adults',brC:'Children (4–9)',brB:'Toddlers (0–3)',brTot:'Estimated: {x} · pay at the till in the restaurant',brBtn:'Book breakfast table',brSl:'Start time (2 hours)',
- gT:'Group & event request',gS:'13+ people, birthdays, engagements, company dinners. Nirvana replies with an offer.',gP:'People',gDate:'Date',gTime:'Time',gOcc:'Occasion',gOccO:{bday:'Birthday',eng:'Engagement / henna night',biz:'Company dinner',grad:'Graduation',iftar:'Iftar',other:'Other'},
- gMenu:'Menu preference',gMenuO:{n4:'Nirvana menu (for 4)',n2:'Nirvana menu (for 2)',grill:'Mixed grill (for 4)',brk:'Breakfast buffet',alc:'À la carte'},gBud:'Budget per person (€)',gCake:'Cake note',gMail:'E-mail (optional)',
- gSug:'Suggestion: {x} · total about {y}',gBtn:'Send request',gOk:'Request received. Nirvana will get back to you with an offer and seating plan.',
+ gT:'Group & event request',gS:'13+ people, birthdays, engagements, company dinners. The restaurant replies with an offer.',gP:'People',gDate:'Date',gTime:'Time',gOcc:'Occasion',gOccO:{bday:'Birthday',eng:'Engagement / henna night',biz:'Company dinner',grad:'Graduation',iftar:'Iftar',other:'Other'},
+ gMenu:'Menu preference',gMenuO:{n4:'House menu (for 4)',n2:'House menu (for 2)',grill:'Mixed grill (for 4)',brk:'Breakfast buffet',alc:'À la carte'},gBud:'Budget per person (€)',gCake:'Cake note',gMail:'E-mail (optional)',
+ gSug:'Suggestion: {x} · total about {y}',gBtn:'Send request',gOk:'Request received. The restaurant will get back to you with an offer and seating plan.',
  wT:'Join the waitlist now',wS:'When a table is free you get a WhatsApp or SMS from the team\'s phone; you have 10 minutes.',wBtn:'Join',wOk:'You are number {n} · wait about {m} min',wLeave:'Leave list',
- oT:'Nirvana online ordering',oS:'Commission-free: your order goes straight into Nirvana\'s till.',oDel:'Delivery',oPick:'Pick-up',oAddr:'Delivery address',oTime:'Time',oAsap:'As soon as possible',oCart:'Basket',oEmpty:'Basket is empty',oSum:'Total {x}',oFee:'Delivery fee and minimum order are set by the restaurant (demo: €2.50 · min. €15, estimated).',
+ oT:'Online ordering',oS:'Commission-free: your order goes straight into the restaurant\'s till.',oDel:'Delivery',oPick:'Pick-up',oAddr:'Delivery address',oTime:'Time',oAsap:'As soon as possible',oCart:'Basket',oEmpty:'Basket is empty',oSum:'Total {x}',oFee:'Delivery fee and minimum order are set by the restaurant (demo: €2.50 · min. €15, estimated).',
  oPay:'Pay on delivery or at the till when collecting. The app takes no payment and issues no invoice.',oBtn:'Send order',oMin:'Minimum order €15 (demo)',oOk:'Order sent to the till',oSteps:['Sending to Lightspeed K-Series (example) …','Till confirmed · ticket {b}','Kitchen ticket printed by the till'],
- oCmp:'On Lieferando, Wolt or Uber Eats this order would cost Nirvana about {x} in commission (~30%, estimated). Here: €0.',oNote:'Same channel as ordering on Nirvana\'s website and app; delivery daily from 12:00.',
+ oCmp:'On Lieferando, Wolt or Uber Eats this order would cost the restaurant about {x} in commission (~30%, estimated). Here: €0.',oNote:'Same channel as ordering on the restaurant\'s website and app; delivery daily from 12:00.',
  mT:'Menu',mS:'Letters are allergen codes; their meaning is still to be confirmed by the restaurant. Numbers are additives.',mF:{v:'Vegetarian',V:'Vegan',g:'May be gluten-free',n:'Nut-free'},mFN:'Filters are estimates from the recipes. If you have an allergy, please ask the staff.',mAll:'All',mSearch:'Search dishes',mNo:'No dishes with these filters.',
  dCodes:'Labels',dAl:'Allergen codes',dAlN:'Meaning of the letters to be confirmed by the restaurant.',dAdd:'Additives',dNone:'No codes listed on the website',dAsk:'Ask the waiter',dAskAi:'Ask the assistant',dAskPh:'Your question, e.g. Can it be made gluten-free?',dTable:'Table no. (optional)',dSend:'Send',dSent:'Question sent to the waiter',
  dDesc:{kah:'Breakfast buffet with unlimited tea.',cor:'Fresh soup of the day, served with bread.',mez:'Cold meze or side.',sal:'Freshly made salad.',sic:'Hot starter.',pid:'Pide from the stone oven.',piz:'Oven-baked pizza.',sef:'Chef\'s recommendation.',tav:'Served in a sizzling saç pan.',mak:'Pasta.',coc:'Kids\' portion.',bal:'Fish and seafood.',dur:'Rolled in lavash.',izg:'From the charcoal grill.',tat:'Homemade and classic desserts.',ic:'Drink.'},
  vg:'vegetarian',vn:'vegan',sp:'spicy',kid:'kids',
- cT:'Nirvana Assistant',cS:'Menu, allergens, hours, directions, breakfast and bookings. Türkçe, Deutsch, English.',cPh:'Ask a question …',cSend:'Send',cNoteAI:'Answers with Claude (on your Claude account; permission is asked the first time). The app checks booking proposals against live table status. Facts the restaurant must confirm are flagged.',cNote:'Demo: the assistant answers from the menu and live table status (simulated). Facts the restaurant still has to confirm are marked.',
+ cT:'Restaurant assistant',cS:'Menu, allergens, hours, directions, breakfast and bookings. Türkçe, Deutsch, English.',cPh:'Ask a question …',cSend:'Send',cNoteAI:'Answers with Claude (on your Claude account; permission is asked the first time). The app checks booking proposals against live table status. Facts the restaurant must confirm are flagged.',cNote:'Demo: the assistant answers from the menu and live table status (simulated). Facts the restaurant still has to confirm are marked.',
  cQ:['Tomorrow 7:30 pm for 6 people','What is gluten-free?','Are there nuts in the künefe?','What is vegetarian?','How much is the breakfast buffet?','Is there parking?','How late are you open?','Can we bring a birthday cake?'],
  rT:'Rate your visit',rS:'Goes to the restaurant first; the owner personally follows up on low ratings.',rPh:'What did you like, what could we do better?',rName:'Your name (optional)',rBtn:'Send',rOk:'Thank you!',rG:'Would you also share it on Google?',rGb:'Share on Google',rLow:'We are sorry. The owner will get back to you shortly.',
  qrB:'Table {n} · opened from QR code',qrCall:'Call waiter',qrBill:'Ask for the bill',qrMenu:'Menu',qrCalled:'A waiter is coming',qrBilled:'Bill request sent · the bill is made at the till',qrDemo:'Try the table QR code:',qrOff:'Exit QR mode',
- sw:'Change area',seats:'{n} seats',f3h:'3D model · drag to turn',v3d:'3D view',feat:'Highlights',cred:'Images: Magnific (sample images for the demo; the real version uses Nirvana\'s own photos).',h3d:'One finger: move · two fingers: turn, zoom · tap a table',ai:'AI',sim:'Simulation',typing:'typing …'}
+ sw:'Change area',seats:'{n} seats',f3h:'3D model · drag to turn',v3d:'3D view',feat:'Highlights',cred:'Images: Magnific (sample images for the demo; the real version uses the restaurant\'s own photos).',h3d:'One finger: move · two fingers: turn, zoom · tap a table',ai:'AI',sim:'Simulation',typing:'typing …'}
 };
 
 // --- YEMEK GÖRSELLERİ: tek yerden değiştirme / Gerichtfotos zentral austauschen ---
@@ -2213,7 +2213,7 @@ en:{sub:'Restaurant & Cafe · Turkish cuisine',addr:'Alfredstraße 99 · 45131 E
 //   adana:'https://…/adana.jpg',  kunefe:'https://…/kunefe.jpg'
 // Boş kalan her yemek için aşağıdaki SVG illüstrasyon kullanılır. Kimlikler MENU listesindeki 2. alandır (ör. 'adana', 'kunefe', 'kahv').
 const FOTO={
- // Magnific örnek görselleri (demo); gerçek sürümde Nirvana'nın kendi fotoğrafları
+ // Magnific örnek görselleri (demo); gerçek sürümde restoranın kendi fotoğrafları
  lahs:__IMG["lahmacun.jpg"],lah:__IMG["lahmacun.jpg"],antep:__IMG["lahmacun.jpg"],minilah:__IMG["lahmacun.jpg"],
  pkasar:__IMG["pide_lahmacun.jpg"],pkiy:__IMG["pide_kiymali.jpg"],pkus:__IMG["pide_kiymali.jpg"],psuc:__IMG["pide_lahmacun.jpg"],pispa:__IMG["pide_lahmacun.jpg"],pseb:__IMG["pide_lahmacun.jpg"],
  adana:__IMG["adana_bakir.jpg"],urfa:__IMG["adana_bakir.jpg"],karis:__IMG["adana_bakir.jpg"],
@@ -2419,7 +2419,7 @@ const GL3=(()=>{
  return {GB,M,create,orbit,hex,rotY,rotZ,canvasTex}
 })();
 
-// --- Nirvana 3D salon (kendi WebGL motoru) / 3D-Gastraum ---
+// --- Demo 3D salon (kendi WebGL motoru) / 3D-Gastraum ---
 // Koordinatlar plandakiyle aynı: x → X, plan y → Z, yükseklik Y (1 birim ≈ 10 cm)
 const S3={E:null,O:null,el:null,tops:null,rng:{},labels:[],ok:null,zone:'all',flat:0};
 const S3C={wood:'#9a6a40',ok:'#3fae6d',busy:'#a7a39d',no:'#c6a47c',sel:'#f2b53a',cl:'#8f8c87'};
@@ -2579,14 +2579,14 @@ function f3Show(d,box){f3Dispose();if(!s3Supported()||!box)return false;
 function f3Dispose(){if(F3.O)F3.O.stop();if(F3.E){try{F3.E.dispose()}catch(e){}F3.E=null;F3.O=null}}
 
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
-// --- Nirvana Asistan: gerçek yapay zekâ (Claude, izleyicinin hesabıyla); olmazsa simülasyon ---
+// --- Restoran Asistanı: gerçek yapay zekâ (Claude, izleyicinin hesabıyla); olmazsa simülasyon ---
 let SAMPLE=null,AIOK=false,AIBUSY=false;
 (async()=>{try{if(window.claude&&typeof claude.use==='function'){const s=await claude.use('sample');if(s){SAMPLE=s;AIOK=true;if(mode==='guest'&&S.gp==='chat')gPage()}}}catch(e){}})();
 const AIHIDE=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','session_expired'];
 function aiFreeNow(){const out={};ZK.forEach(z=>{out[z]=TB.filter(x=>x.z===z&&!(x.z==='T'&&!tOpen(0))&&!busy(x.id,0,NOW,NOW+90)).map(x=>x.id+'('+x.s+')')});return out}
 function aiRules(){const menu=[...D,...DR].map(d=>[d.code,d.k,d.n.tr,d.n.de,d.n.en,d.p.toFixed(2),d.a||'-',d.f||'-',CATS.find(c=>c[0]===d.cat)[1]].join('|')).join('\n');
  const fr=aiFreeNow();
- return `You are "Nirvana Asistan", the guest assistant of Nirvana Restaurant & Cafe (Turkish cuisine), Alfredstraße 99, 45131 Essen, Germany. You chat with restaurant guests on the restaurant's guest page.
+ return `You are the guest assistant of a demo restaurant (Turkish cuisine), Musterstraße 1, 45127 Essen, Germany. You chat with restaurant guests on the restaurant's guest page.
 NOW: Saturday 12 December 2026, 12:40 (Europe/Berlin). Next days: ${[0,1,2,3,4,5,6].map(d=>ymd(dayDate(d))+' '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dayDate(d).getDay()]).join(', ')}.
 
 RULES
@@ -2596,10 +2596,10 @@ RULES
 - Prices in euro, written like 19,99 € (German/Turkish) or €19.99 (English).
 - Booking: if the guest wants a table, put a structured proposal in "booking" (people, date YYYY-MM-DD within the next 7 days, time HH:MM in 30-minute steps between 08:00 and 22:30, zone code or null). The app checks real availability and shows the button; in "reply" say you are checking / suggest it, do not claim it is booked. If people > 12, do not book: recommend the group request form. If date or time or people is missing, ask for it and set booking to null.
 - If you mention specific dishes, list up to 3 of their keys in "dishes".
-- The app does not take payments; the bill is made at the till in the restaurant. Orders without commission: Nirvana's own online ordering (Order tab).
+- The app does not take payments; the bill is made at the till in the restaurant. Orders without commission: the restaurant's own online ordering (Order tab).
 
 FACTS
-Opening hours: Mon–Thu 08:00–00:00, Fri–Sat 08:00–01:00, Sun 08:00–00:00. Delivery daily from 12:00 via Nirvana's own online ordering (website/app, no commission), Wolt, Lieferando, Uber Eats.
+Opening hours: Mon–Thu 08:00–00:00, Fri–Sat 08:00–01:00, Sun 08:00–00:00. Delivery daily from 12:00 via the restaurant's own online ordering (website/app, no commission), Wolt, Lieferando, Uber Eats.
 Breakfast: open breakfast buffet 16,99 € incl. unlimited tea; children's buffet 9,99 € (up to 9 years); 0–3 years free. Weekends are very busy, booking recommended. Buffet times not confirmed.
 Parking: a car park is next to the restaurant behind the terrace; fees/capacity to be confirmed.
 Dining room zones (code: name): W entrance area; K banquette row along the full glass wall (tables can be joined for groups); G next to the open grill and the dessert/breakfast display; F wooden arched niches, family area (more private, 6–8 seat tables); T terrace in front of the glass wall (open April–October, closed now). About 160 seats inside.
@@ -2635,7 +2635,7 @@ const gDay=d=>d===0?{tr:'Bugün',de:'Heute',en:'Today'}[gl]:d===1?{tr:'Yarın',d
 const gDayL=d=>dayDate(d).toLocaleDateString(gloc(),{weekday:'long',day:'numeric',month:'long'});
 const gTb=u=>{const c=typeof tCommOf==='function'&&tCommOf(u);return c?c.n:u.map(id=>g('tb',{n:(TBy(id)&&TBy(id).lab)||id})).join(' + ')};
 const zName=z=>ZN[z][gl];
-const MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('Nirvana Restaurant, Alfredstraße 99, 45131 Essen');
+const MAPS='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('Musterstraße 1, 45127 Essen');
 Object.assign(S,{gp:'book',mine:[],gCons:null,qr:null,ocart:{},omode:'del',ocat:'all',mcat:'all',mf:{},mq:'',gchat:[],cctx:{},br:{a:2,c:0,b:0,d:0,s:null},iso:{z:'all',r:0,flat:0},rvSent:null,wlMine:null,ownOrd:0,ownSum:0});
 let feedN=0;
 function pushFeed(kind,txt,o={}){feedN++;S.feed.unshift({id:'f'+feedN,t:fm(NOW+feedN),kind,txt,...o});S.seen.own++;S.seen.wait++;
@@ -2705,8 +2705,8 @@ function isoHtml(){const I=S.iso;
 function renderGuest(){gl=S.gl||(lang==='en'?'en':lang);const A=$('gApp');if(!A)return;
  const nav=['book','brunch','menu','chat','order','wait','group','mine','review'];
  const qr=S.qr?`<div class="gqr"><b>${esc(g('qrB',{n:S.qr}))}</b><div class="gchips"><button class="gch" data-gqr="menu">${esc(g('qrMenu'))}</button><button class="gch" data-gqr="call">${esc(g('qrCall'))}</button><button class="gch" data-gqr="bill">${esc(g('qrBill'))}</button><button class="gch" data-gqr="off">${esc(g('qrOff'))}</button></div></div>`:'';
- A.innerHTML=`<header class="gHead gHc"><div class="gHr"><h2>Nirvana</h2><div class="gHb"><a class="gHl" href="${MAPS}" target="_blank" rel="noopener">➤ ${esc(g('route'))}</a><a class="gHl" href="tel:+492015550410" aria-label="${esc({tr:'Ara',de:'Anrufen',en:'Call'}[gl])} ${NV_TEL}">✆ ${esc({tr:'Ara',de:'Anrufen',en:'Call'}[gl])}</a></div></div><p class="gA">${esc(g('addr'))}</p></header>
- ${qr}${tblOrdHtml()}<nav class="gNav" aria-label="Nirvana">${nav.map(k=>`<button data-gpg="${k}" aria-current="${S.gp===k}">${esc(g('nav')[k])}</button>`).join('')}</nav>
+ A.innerHTML=`<header class="gHead gHc"><div class="gHr"><h2>${esc({tr:'Restoranınız',de:'Dein Restaurant',en:'Your restaurant'}[gl])}</h2><div class="gHb"><a class="gHl" href="${MAPS}" target="_blank" rel="noopener">➤ ${esc(g('route'))}</a><a class="gHl" href="tel:+492015550410" aria-label="${esc({tr:'Ara',de:'Anrufen',en:'Call'}[gl])} ${NV_TEL}">✆ ${esc({tr:'Ara',de:'Anrufen',en:'Call'}[gl])}</a></div></div><p class="gA">${esc(g('addr'))}</p></header>
+ ${qr}${tblOrdHtml()}<nav class="gNav" aria-label="Navigation">${nav.map(k=>`<button data-gpg="${k}" aria-current="${S.gp===k}">${esc(g('nav')[k])}</button>`).join('')}</nav>
  <div class="gLive" id="gLive" role="status"></div><div id="gPage"></div>
  <p class="gnote" style="margin-top:18px">${esc(g('qrDemo'))} <button class="glink" data-gqrd="6">${esc(g('tb',{n:6}))}</button> · <button class="glink" data-gqrd="44">${esc(g('tb',{n:44}))}</button></p>`;
  gPage()}
@@ -2749,7 +2749,7 @@ function sugHtml(){const G=S.G,F=gAvail();if(!F)return `<p class="gnote">${esc(g
  if(z!=='all'&&!inZ.length){const c={};F.forEach(o=>c[o.z]=(c[o.z]||0)+1);const bz=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];h+=`<div class="gsug w"><span>${esc(g('zoneNone',{z:zName(bz),n:c[bz]}))}</span><button class="gb sm o" data-iz="${bz}">${esc(g('zoneGo'))}</button></div>`}
  return h}
 function icsOf(r){const d=dayDate(r.d),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),tm=fm(r.s).replace(':','')+'00';
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nirvana demo//DE','BEGIN:VEVENT','UID:'+r.id+'@nirvana-demo','DTSTAMP:20261212T114000Z','DTSTART;TZID=Europe/Berlin:'+ds+'T'+tm,'DURATION:PT'+r.dur+'M','SUMMARY:Nirvana · '+r.p+' P.','LOCATION:Nirvana Restaurant & Cafe\\, Alfredstraße 99\\, 45131 Essen','DESCRIPTION:'+gTb(r.t),'BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Nirvana','END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Nirvana','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Akilly demo//DE','BEGIN:VEVENT','UID:'+r.id+'@akilly-demo','DTSTAMP:20261212T114000Z','DTSTART;TZID=Europe/Berlin:'+ds+'T'+tm,'DURATION:PT'+r.dur+'M','SUMMARY:Restaurant · '+r.p+' P.','LOCATION:Musterstraße 1\\, 45127 Essen','DESCRIPTION:'+gTb(r.t),'BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Restaurant','END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Restaurant','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function confHtml(r){const gg=guestBy(r.g),CSN={tr:{hist:'ziyaret geçmişi',pref:'tercihler',mkt:'reklam',bd:'doğum günü',hl:'alerji (Art. 9)'},de:{hist:'Besuchshistorie',pref:'Vorlieben',mkt:'Werbung',bd:'Geburtstag',hl:'Allergien (Art. 9)'},en:{hist:'visit history',pref:'preferences',mkt:'marketing',bd:'birthday',hl:'allergies (Art. 9)'}}[gl],cs=gg?['hist','pref','mkt','bd','hl'].filter(k=>gg.c[k]).map(k=>CSN[k]):[];
  return `<div class="gconf"><h3>${esc(g('okT',{d:gDayL(r.d),t:fm(r.s)}))}</h3><p>${esc(g('okS',{p:r.p,u:gTb(r.t),z:zName(TBy(r.t[0]).z)}))}</p><ul><li>${esc(g('ok1'))}</li><li>${esc(g('ok2'))}</li><li>${esc(g('okC',{l:cs.length?cs.join(', '):g('none')}))}</li></ul></div>
  <div class="gacts"><button class="gb o" data-gcal="${r.id}">${esc(g('cal'))}</button><a class="gb o" href="${MAPS}" target="_blank" rel="noopener">${esc(g('route'))}</a></div>
@@ -2831,31 +2831,31 @@ function pgChat(){return `<section class="gcard"><h3>${esc(g('cT'))} <span class
  <div class="gchips">${g('cQ').map((q,i)=>`<button class="gch q" data-cq="${i}">${esc(q)}</button>`).join('')}</div>
  <form class="gask" id="gcF"><input id="gcIn" type="text" autocomplete="off" placeholder="${esc(g('cPh'))}" aria-label="${esc(g('cPh'))}"><button type="submit">${esc(g('cSend'))}</button></form><p class="gnote">${esc(AIOK?g('cNoteAI'):g('cNote'))}</p></section>`}
 
-// --- Nirvana Asistan: anahtar kelime ve kalıp eşleştirmesi (simülasyon) ---
+// --- Restoran Asistanı: anahtar kelime ve kalıp eşleştirmesi (simülasyon) ---
 const CW={de:/\b(ich|ist|sind|gibt|habt|haben|wann|uhr|personen|morgen|heute|tisch|was|wie|für|nüsse|glutenfrei|parkplatz|reservier|frühstück|torte|geöffnet|wo)\b/i,en:/\b(is|are|do|have|what|when|people|tomorrow|today|table|book|how|gluten|nuts|parking|open|breakfast|cake|where|for)\b/i,tr:/(\bvar\b|\bmı\b|\bmi\b|\bmu\b|kişi|yarın|bugün|saat|\bne\b|nerede|kaça|rezervasyon|kahvaltı|fıstık|glutensiz|otopark|pasta|açık)/i};
 function detLang(q){const sc=['tr','de','en'].map(l=>[l,(q.match(new RegExp(CW[l].source,'gi'))||[]).length]).sort((a,b)=>b[1]-a[1]);return sc[0][1]>0?sc[0][0]:gl}
 const AT={
  tr:{hi:'Merhaba! Menü, alerjen, saatler, yol, kahvaltı ya da rezervasyon hakkında sorabilirsiniz.',price:'{n}: {p}.',gf:'Tarife göre glutensiz olabilecekler (tahmini): {l}. Lavaş, pide ve ekmek gluten içerir; ızgaralar ekmeksiz istenebilir. Lütfen siparişte garsona alerjinizi söyleyin.',nut:'{n}: {x} Kodları: {c}. Alerjen harflerinin anlamı restorandan teyit edilecek; ciddi alerjide lütfen garsona da söyleyin.',nutY:'Tarifte fıstık/kuruyemiş var (ör. Antep fıstığı).',nutN:'Tarifte kuruyemiş görünmüyor, yine de mutfakta iz olabilir.',
   veg:'Vejetaryen seçenekler (tahmini): {l}.',vegan:'Vegan seçenekler (tahmini): {l}.',hours:'Açılış saatleri: Pazartesi–Perşembe 08:00–00:00, Cuma ve Cumartesi 08:00–01:00, Pazar 08:00–00:00. Teslimat her gün 12:00\'den itibaren.',
-  addr:'Adres: Alfredstraße 99, 45131 Essen. Yol tarifi için haritayı açın.',park:'Restoranın önünde otopark var (iç mekân videosunda görünüyor). Ücret ve kapasite restoran tarafından teyit edilecek.',
+  addr:'Adres: Musterstraße 1, 45127 Essen. Yol tarifi için haritayı açın.',park:'Restoranın önünde otopark var (iç mekân videosunda görünüyor). Ücret ve kapasite restoran tarafından teyit edilecek.',
   brk:'Açık büfe kahvaltı 16,99 € (sınırsız çay). Çocuk 9,99 € (4–9 yaş), 0–3 yaş ücretsiz. Hafta sonu çok yoğun, rezervasyon öneriyoruz.',grp:'Gruplar ve doğum günleri için grup talebi formunu kullanın; pasta notunu da yazabilirsiniz. Dışarıdan pasta getirme kuralını restoran teyit edecek. 12 kişiye kadar doğrudan masa ayırabilirsiniz; büyük gruplar için banket sırası ve kemerli aile bölümü birleştirilebilir.',
-  del:'Teslimat her gün 12:00\'den itibaren. Komisyonsuz en iyi yol: Nirvana\'nın kendi online siparişi (bu paneldeki Sipariş sekmesi). Ayrıca Wolt, Lieferando ve Uber Eats\'te.',pay:'Bu uygulama ödeme almaz; hesap restoranda kasada kesilir. Ödeme yöntemlerini restoran teyit edecek.',
+  del:'Teslimat her gün 12:00\'den itibaren. Komisyonsuz en iyi yol: restoranın kendi online siparişi (bu paneldeki Sipariş sekmesi). Ayrıca Wolt, Lieferando ve Uber Eats\'te.',pay:'Bu uygulama ödeme almaz; hesap restoranda kasada kesilir. Ödeme yöntemlerini restoran teyit edecek.',
   kids:'Çocuk menüsü: nuggets, hamburger, mini köfte ve çocuk pizzası. Mama sandalyesini rezervasyonda işaretleyebilirsiniz.',
   resAsk:'Memnuniyetle! Kaç kişi, hangi gün ve saat kaçta? Örneğin: "Yarın 19:30\'da 6 kişi".',resOk:'{d} {t}, {p} kişi için uygun: {u} ({z}). Ayırayım mı?',resNo:'{d} {t} için {p} kişilik masa kalmadı. En yakın boş saatler:',resBook:'Ayır',resNm:'Adınız ve telefonunuz',resDone:'Tamamdır! {d} {t}, {p} kişi, {u}. Onay personelin telefonundan WhatsApp ya da SMS ile gelecek.',
   fb:'Bunu tam anlayamadım. Menü, fiyat, alerjen, saatler, yol, otopark, kahvaltı, grup ya da rezervasyon hakkında sorabilirsiniz.',more:'Menüde göster',grpBtn:'Grup talebi'},
  de:{hi:'Hallo! Frag mich zu Speisekarte, Allergenen, Öffnungszeiten, Anfahrt, Frühstück oder Reservierung.',price:'{n}: {p}.',gf:'Laut Rezept eventuell glutenfrei (geschätzt): {l}. Lavash, Pide und Brot enthalten Gluten; Grillgerichte gibt es auf Wunsch ohne Brot. Bitte sag dem Service bei der Bestellung deine Allergie.',nut:'{n}: {x} Kennzeichnung: {c}. Die Bedeutung der Buchstaben bestätigt das Restaurant noch; bei schweren Allergien bitte auch den Service informieren.',nutY:'Im Rezept sind Nüsse (z. B. Pistazien).',nutN:'Im Rezept sind keine Nüsse, Spuren in der Küche sind möglich.',
   veg:'Vegetarisch (geschätzt): {l}.',vegan:'Vegan (geschätzt): {l}.',hours:'Öffnungszeiten: Mo–Do 08:00–00:00, Fr und Sa 08:00–01:00, So 08:00–00:00. Lieferung täglich ab 12:00.',
-  addr:'Adresse: Alfredstraße 99, 45131 Essen. Für die Route einfach die Karte öffnen.',park:'Vor dem Restaurant gibt es Parkplätze (im Video vom Innenraum zu sehen). Gebühr und Anzahl bestätigt das Restaurant noch.',
+  addr:'Adresse: Musterstraße 1, 45127 Essen. Für die Route einfach die Karte öffnen.',park:'Vor dem Restaurant gibt es Parkplätze (im Video vom Innenraum zu sehen). Gebühr und Anzahl bestätigt das Restaurant noch.',
   brk:'Frühstücksbuffet 16,99 € (Tee unbegrenzt). Kinder 9,99 € (4–9 Jahre), 0–3 Jahre frei. Am Wochenende sehr voll, Reservierung empfohlen.',grp:'Für Gruppen und Geburtstage gibt es die Gruppenanfrage, dort auch die Tortennotiz. Ob eigene Torten erlaubt sind, bestätigt das Restaurant. Bis 12 Personen kannst du direkt reservieren; für große Gruppen werden Tische an der Bankreihe oder in den Bogennischen zusammengestellt.',
-  del:'Lieferung täglich ab 12:00. Ohne Provision am besten über die eigene Online-Bestellung des Nirvana (Reiter Bestellen). Außerdem bei Wolt, Lieferando und Uber Eats.',pay:'Diese App nimmt keine Zahlungen an; die Rechnung macht die Kasse im Restaurant. Zahlungsarten bestätigt das Restaurant.',
+  del:'Lieferung täglich ab 12:00. Ohne Provision am besten über die eigene Online-Bestellung des Restaurants (Reiter Bestellen). Außerdem bei Wolt, Lieferando und Uber Eats.',pay:'Diese App nimmt keine Zahlungen an; die Rechnung macht die Kasse im Restaurant. Zahlungsarten bestätigt das Restaurant.',
   kids:'Kindermenü: Nuggets, Hamburger, Mini-Köfte und Kinderpizza. Einen Kinderstuhl kannst du bei der Reservierung ankreuzen.',
   resAsk:'Gern! Für wie viele Personen, an welchem Tag und um wie viel Uhr? Zum Beispiel: „Morgen 19:30 für 6 Personen“.',resOk:'{d} {t} für {p} Personen ist frei: {u} ({z}). Soll ich reservieren?',resNo:'{d} {t} ist für {p} Personen nichts mehr frei. Nächste freie Zeiten:',resBook:'Reservieren',resNm:'Name und Handynummer',resDone:'Erledigt! {d} {t}, {p} Personen, {u}. Die Bestätigung kommt per WhatsApp oder SMS vom Telefon des Teams.',
   fb:'Das habe ich nicht ganz verstanden. Frag mich zu Speisekarte, Preisen, Allergenen, Zeiten, Anfahrt, Parken, Frühstück, Gruppen oder Reservierung.',more:'In der Karte zeigen',grpBtn:'Gruppenanfrage'},
  en:{hi:'Hello! Ask me about the menu, allergens, opening hours, directions, breakfast or bookings.',price:'{n}: {p}.',gf:'Possibly gluten-free according to the recipes (estimate): {l}. Lavash, pide and bread contain gluten; grills can be served without bread. Please tell the waiter about your allergy when ordering.',nut:'{n}: {x} Codes: {c}. The meaning of the allergen letters is still to be confirmed by the restaurant; with a severe allergy please also tell the waiter.',nutY:'The recipe contains nuts (e.g. pistachios).',nutN:'The recipe shows no nuts, but traces in the kitchen are possible.',
   veg:'Vegetarian (estimate): {l}.',vegan:'Vegan (estimate): {l}.',hours:'Opening hours: Mon–Thu 8 am–midnight, Fri and Sat 8 am–1 am, Sun 8 am–midnight. Delivery daily from 12:00.',
-  addr:'Address: Alfredstraße 99, 45131 Essen. Open the map for directions.',park:'There is a car park in front of the restaurant (visible in the interior video). Fees and capacity to be confirmed by the restaurant.',
+  addr:'Address: Musterstraße 1, 45127 Essen. Open the map for directions.',park:'There is a car park in front of the restaurant (visible in the interior video). Fees and capacity to be confirmed by the restaurant.',
   brk:'Breakfast buffet €16.99 (unlimited tea). Children €9.99 (4–9), under 4 free. Weekends are very busy, booking recommended.',grp:'For groups and birthdays use the group request; you can add a cake note there. Whether you may bring your own cake is to be confirmed by the restaurant. Up to 12 people can book directly; for large groups tables at the banquette row or in the arches are joined.',
-  del:'Delivery daily from 12:00. Commission-free: Nirvana\'s own online ordering (Order tab here). Also on Wolt, Lieferando and Uber Eats.',pay:'This app takes no payment; the bill is made at the till in the restaurant. Payment methods to be confirmed by the restaurant.',
+  del:'Delivery daily from 12:00. Commission-free: the restaurant\'s own online ordering (Order tab here). Also on Wolt, Lieferando and Uber Eats.',pay:'This app takes no payment; the bill is made at the till in the restaurant. Payment methods to be confirmed by the restaurant.',
   kids:'Kids\' menu: nuggets, hamburger, mini meatballs and kids pizza. You can tick "high chair" when booking.',
   resAsk:'Happy to help! How many people, which day and what time? For example: "Tomorrow 7:30 pm for 6 people".',resOk:'{d} {t} for {p} people is available: {u} ({z}). Shall I book it?',resNo:'Nothing left for {p} people on {d} {t}. Next free times:',resBook:'Book',resNm:'Your name and mobile',resDone:'Done! {d} {t}, {p} people, {u}. Confirmation comes by WhatsApp or SMS from the team\'s phone.',
   fb:'I did not quite get that. Ask about the menu, prices, allergens, hours, directions, parking, breakfast, groups or bookings.',more:'Show in menu',grpBtn:'Group request'}};
@@ -3048,7 +3048,7 @@ const GIC={book:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10
 const GMORE=['brunch','wait','group','chat','review'];
 function gTabs(){const qr=!!S.qr,keys=qr?['menu','call','bill','mine','more']:['book','order','menu','mine','more'];
  const cur=k=>k==='more'?GMORE.includes(S.gp):S.gp===k;
- return `<nav class="gTab" aria-label="Nirvana">${keys.map(k=>`<button type="button" ${k==='more'?'data-gmo="open"':k==='call'||k==='bill'?`data-gqr="${k}"`:`data-gpg="${k}"`} aria-current="${cur(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${GIC[k]}</svg><span>${esc(GTx(k))}</span></button>`).join('')}</nav>`}
+ return `<nav class="gTab" aria-label="Navigation">${keys.map(k=>`<button type="button" ${k==='more'?'data-gmo="open"':k==='call'||k==='bill'?`data-gqr="${k}"`:`data-gpg="${k}"`} aria-current="${cur(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${GIC[k]}</svg><span>${esc(GTx(k))}</span></button>`).join('')}</nav>`}
 function gBanner(){const o=S.myOrd&&S.myOrd.find(o=>Math.floor((Date.now()-o.at)/7000)+1<4);
  if(o&&S.gp!=='order'&&S.gp!=='mine'){const st=Math.min(4,Math.floor((Date.now()-o.at)/7000)+1),lab=(TRK[gl]||TRK.tr)[o.mode==='del'?'home':'pick'][st].replace('{b}',o.b);return `<button type="button" class="gBan" data-gpg="mine"><span>${esc(GTx('ordL').replace('{s}',lab))}</span><b>${esc(GTx('trk'))}</b></button>`}
  const r=(S.mine||[]).map(id=>S.res.find(x=>x.id===id)).filter(x=>x&&x.st!=='cx')[0];
@@ -3065,19 +3065,19 @@ const V2D={tr:{min:'dk',ppl:'kişi',opt:'isteğe bağlı',wAhead:'Önünüzde {n
  rS:'Yorumunuz doğrudan restorana gider; sahip her yoruma döner. İsterseniz Google\'da da paylaşabilirsiniz.',rTagQ:'Ne öne çıktı?',rTags:['Yemek','Servis','Ambiyans','Fiyat / performans','Temizlik','Bekleme süresi'],rThx:'Yorumunuz restorana ulaştı.',rLow:'Yorumunuz sahibe ulaştı; size kısa sürede dönecek.',rPub:'Deneyiminizi Google\'da da paylaşabilirsiniz; puanınız ne olursa olsun.',
  oInfoD:'~35 dk · teslimat 2,50 € · minimum 15 € · ödeme kapıda',oInfoP:'~20 dk · ücretsiz · ödeme kasada',oSearch:'Yemek ara',reT:'Tekrar sipariş ver',reB:'Sepete ekle',
  mT:'Benim',mAct:'Aktif',mRes:'Rezervasyonlarım',mOrd:'Geçmiş siparişler',mMe:'Bilgilerim',mMeS:'Formlar bu bilgilerle otomatik dolar; yalnızca bu cihazda.',mNone:'Henüz bir şey yok. Masa ayırın ya da sipariş verin.',mEdit:'Değiştir',mClear:'Bu cihazdan sil',
- gWho:'Kaç kişi?',gWhen:'Ne zaman?',gOther:'Başka tarih',gWhy:'Vesile',gMenu:'Menü',gMore:'Bütçe, pasta notu, e-posta',gBtn:'Teklif iste',gRule:'Nirvana 24 saat içinde teklifle döner. Bağlayıcı değildir.',
+ gWho:'Kaç kişi?',gWhen:'Ne zaman?',gOther:'Başka tarih',gWhy:'Vesile',gMenu:'Menü',gMore:'Bütçe, pasta notu, e-posta',gBtn:'Teklif iste',gRule:'Restoran 24 saat içinde teklifle döner. Bağlayıcı değildir.',
  cHuman:'Bir çalışana sor',cHumanOk:'Sorunuz personele iletildi; cevap SMS ile gelir.'},
  de:{min:'Min.',ppl:'Pers.',opt:'optional',wAhead:'{n} Gruppen vor dir',wPos:'Deine Position',wOtw:'Bin unterwegs',wOtwOk:'Das Team weiß, dass du kommst',
  rS:'Deine Bewertung geht direkt an das Restaurant; der Inhaber antwortet auf jede. Du kannst sie auch bei Google teilen.',rTagQ:'Was ist aufgefallen?',rTags:['Essen','Service','Ambiente','Preis/Leistung','Sauberkeit','Wartezeit'],rThx:'Deine Bewertung ist beim Restaurant angekommen.',rLow:'Deine Bewertung ist beim Inhaber; er meldet sich bald.',rPub:'Du kannst deine Erfahrung auch bei Google teilen, egal mit wie vielen Sternen.',
  oInfoD:'~35 Min. · Lieferung 2,50 € · ab 15 € · Zahlung an der Tür',oInfoP:'~20 Min. · kostenlos · Zahlung an der Kasse',oSearch:'Gericht suchen',reT:'Nochmal bestellen',reB:'In den Warenkorb',
  mT:'Meins',mAct:'Aktiv',mRes:'Meine Reservierungen',mOrd:'Frühere Bestellungen',mMe:'Meine Angaben',mMeS:'Formulare füllen sich damit automatisch; nur auf diesem Gerät.',mNone:'Noch nichts da. Reserviere einen Tisch oder bestelle.',mEdit:'Ändern',mClear:'Von diesem Gerät löschen',
- gWho:'Wie viele Personen?',gWhen:'Wann?',gOther:'Anderes Datum',gWhy:'Anlass',gMenu:'Menü',gMore:'Budget, Tortennotiz, E-Mail',gBtn:'Angebot anfragen',gRule:'Das Nirvana meldet sich innerhalb von 24 Stunden mit einem Angebot. Unverbindlich.',
+ gWho:'Wie viele Personen?',gWhen:'Wann?',gOther:'Anderes Datum',gWhy:'Anlass',gMenu:'Menü',gMore:'Budget, Tortennotiz, E-Mail',gBtn:'Angebot anfragen',gRule:'Das Restaurant meldet sich innerhalb von 24 Stunden mit einem Angebot. Unverbindlich.',
  cHuman:'Mitarbeiter fragen',cHumanOk:'Deine Frage ist beim Team; die Antwort kommt per SMS.'},
  en:{min:'min',ppl:'people',opt:'optional',wAhead:'{n} parties ahead of you',wPos:'Your place',wOtw:'I\'m on my way',wOtwOk:'The team knows you\'re coming',
  rS:'Your review goes straight to the restaurant; the owner replies to every one. You can also share it on Google.',rTagQ:'What stood out?',rTags:['Food','Service','Atmosphere','Value','Cleanliness','Waiting time'],rThx:'Your review reached the restaurant.',rLow:'The owner has your review and will reply soon.',rPub:'You can also share your experience on Google, whatever your rating.',
  oInfoD:'~35 min · delivery €2.50 · min. €15 · pay at the door',oInfoP:'~20 min · free · pay at the till',oSearch:'Search dishes',reT:'Order again',reB:'Add to basket',
  mT:'Mine',mAct:'Active',mRes:'My bookings',mOrd:'Past orders',mMe:'My details',mMeS:'Forms fill in with these; stored on this device only.',mNone:'Nothing here yet. Book a table or order.',mEdit:'Edit',mClear:'Remove from this device',
- gWho:'How many people?',gWhen:'When?',gOther:'Other date',gWhy:'Occasion',gMenu:'Menu',gMore:'Budget, cake note, email',gBtn:'Request a quote',gRule:'Nirvana replies with a quote within 24 hours. No commitment.',
+ gWho:'How many people?',gWhen:'When?',gOther:'Other date',gWhy:'Occasion',gMenu:'Menu',gMore:'Budget, cake note, email',gBtn:'Request a quote',gRule:'The restaurant replies with a quote within 24 hours. No commitment.',
  cHuman:'Ask a staff member',cHumanOk:'Your question went to the team; the reply comes by SMS.'}};
 const V2=k=>(V2D[gl]||V2D.tr)[k];
 function gCounter(v,attr,mn,mx,lab){return `<div class="gctr"><span>${esc(lab||g('p'))}</span><div class="gcr"><button type="button" class="gcb s" ${attr}="-1" aria-label="−" ${v<=mn?'disabled':''}>−</button><output class="gcn s"><b>${v}</b></output><button type="button" class="gcb s" ${attr}="1" aria-label="+" ${v>=mx?'disabled':''}>+</button></div></div>`}
@@ -3186,7 +3186,7 @@ const zChips=(id,cur)=>`<div class="seg sc" id="${id}">${['all',...ZK].map(z=>`<
 function feedHtml(role){const F=S.feed.filter(f=>role==='own'||['res','change','cancel','wl','call','bill','ask','order','group'].includes(f.kind));
  if(!F.length)return `<p class="sample">${esc(t('feedNone'))}</p>`;
  return `<div class="feed">${F.slice(0,8).map(f=>{let act='';
-  if(f.kind==='group'&&role==='own'){const txt={tr:`Merhaba ${f.n}, grup talebiniz için teşekkürler! Teklifimizi hazırladık; kısa bir telefon görüşmesi için uygun bir saat yazar mısınız? Nirvana`,de:`Hallo ${f.n}, danke für eure Gruppenanfrage! Unser Angebot ist fertig; wann passt ein kurzer Anruf? Nirvana`}[f.lg||'de'];act=`<a class="mini" href="https://wa.me/${intl(f.ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${esc(t('feedReply'))}</a>`}
+  if(f.kind==='group'&&role==='own'){const txt={tr:`Merhaba ${f.n}, grup talebiniz için teşekkürler! Teklifimizi hazırladık; kısa bir telefon görüşmesi için uygun bir saat yazar mısınız? Restoranınız`,de:`Hallo ${f.n}, danke für eure Gruppenanfrage! Unser Angebot ist fertig; wann passt ein kurzer Anruf? Dein Restaurant`}[f.lg||'de'];act=`<a class="mini" href="https://wa.me/${intl(f.ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${esc(t('feedReply'))}</a>`}
   if((f.kind==='call'||f.kind==='ask'||f.kind==='bill')&&!f.done)act=`<button class="mini" data-fdone="${f.id}">${esc(t('feedOk'))}</button>`;
   if(f.rid&&f.kind!=='cancel')act+=`<button class="mini" data-r="${f.rid}">${esc(t('feedOpen'))}</button>`;
   return `<div class="${f.done?'dn':''}"><span><b>${esc(f.t)}</b> · ${esc(f.txt[lang]||f.txt.de)}</span><span class="fa">${act}</span></div>`}).join('')}</div>`}
@@ -3252,7 +3252,7 @@ const ALT={tr:{
  scT:'Fatura okunuyor',scDone:'Okundu',scSup:'Örnek toptancı faturası (demo)',scMatch:'eşleşti',scNew:'yeni fiyat',
  scSum:'{n} satır okundu · {m}/{n} ürün eşleşti · {r} reçete yeniden hesaplandı',scDoc:'Belge PDF olarak muhasebe klasörüne kaydedilir (GoBD). Steuerberater\'a tek dokunuşla gider.',
  scOk:'Onayla ve kaydet',scFix:'Satıra dokunup düzelt',tScan:'Fatura kaydedildi · stok ve reçeteler güncellendi',
- net:'Net',vat:'KDV 7 %',gross:'Toplam',today:'bugün',sample:'Örnek veri: Nirvana\'nın tahmini bir yılı.'
+ net:'Net',vat:'KDV 7 %',gross:'Toplam',today:'bugün',sample:'Örnek veri: bir restoranın tahmini bir yılı.'
 },de:{
  gvA:'Einkauf',kMon:'Einkauf November',kMat:'Wareneinsatzquote',kInv:'Rechnungen diese Woche',
  scan:'Rechnung fotografieren',scanS:'Papier- oder PDF-Rechnung: Positionen werden gelesen und den Rezepten zugeordnet.',
@@ -3265,7 +3265,7 @@ const ALT={tr:{
  scT:'Rechnung wird gelesen',scDone:'Gelesen',scSup:'Beispiel-Großhandelsrechnung (Demo)',scMatch:'zugeordnet',scNew:'neuer Preis',
  scSum:'{n} Positionen gelesen · {m}/{n} Artikel zugeordnet · {r} Rezepte neu berechnet',scDoc:'Beleg wird als PDF im Buchhaltungsordner abgelegt (GoBD). Mit einem Tippen an den Steuerberater.',
  scOk:'Bestätigen und speichern',scFix:'Zum Korrigieren Position antippen',tScan:'Rechnung gespeichert · Lager und Rezepte aktualisiert',
- net:'Netto',vat:'MwSt. 7 %',gross:'Gesamt',today:'heute',sample:'Beispieldaten: ein geschätztes Jahr im Nirvana.'
+ net:'Netto',vat:'MwSt. 7 %',gross:'Gesamt',today:'heute',sample:'Beispieldaten: ein geschätztes Jahr in einem Restaurant.'
 }};
 const AX=(k,v)=>{let s=(ALT[lang]||ALT.tr)[k]||k;if(v)for(const [a,b] of Object.entries(v))s=s.split('{'+a+'}').join(b);return s};
 const ACAT=[['et','Et ve tavuk','Fleisch & Geflügel','#8a3b2a'],['bal','Balık','Fisch','#2f6f8f'],['seb','Sebze ve meyve','Gemüse & Obst','#5b8a3a'],['sut','Süt ve peynir','Milch & Käse','#d8b74e'],['kah','Kahvaltılık','Frühstückswaren','#c9803a'],['ekm','Ekmek ve hamur','Brot & Teig','#a0704a'],['kur','Kuru gıda, yağ','Trockenware, Öl','#7a6a55'],['ice','İçecek','Getränke','#1e5654']];
@@ -3336,7 +3336,7 @@ function scanSheet(){const n=AIL.length,net=AIL.reduce((a,l)=>a+l[2]*l[4],0);
 }
 function ordSheet(){const low=aStock().filter(x=>x.q/Math.max(.1,x.use)<3.5),by={};
  for(const x of low)(by[x.s]=by[x.s]||[]).push(x);
- openSheet(`<h3 id="sheetTitle">${esc(AX('ordT'))}</h3><p class="sample" style="margin:0 0 8px">${esc(AX('ordS'))}</p>${Object.entries(by).map(([s,l])=>{const msg=(lang==='de'?`Hallo, Bestellung Nirvana für morgen:\n`:`Merhaba, yarın için Nirvana siparişi:\n`)+l.map(x=>`- ${x.n[lang==='de'?1:0]}: ${Math.ceil((x.use*3-x.q*.5)/(x.u==='Stk.'?10:1))*(x.u==='Stk.'?10:1)} ${x.u}`).join('\n')+(lang==='de'?'\nDanke!':'\nTeşekkürler!');return `<div class="card"><b>${esc(s)}</b><pre class="amsg">${esc(msg)}</pre><div class="btns"><button class="btn" type="button" data-asend="1">${esc(AX('ordSend'))}</button></div></div>`}).join('')}${closeBtn()}`)}
+ openSheet(`<h3 id="sheetTitle">${esc(AX('ordT'))}</h3><p class="sample" style="margin:0 0 8px">${esc(AX('ordS'))}</p>${Object.entries(by).map(([s,l])=>{const msg=(lang==='de'?`Hallo, Bestellung für morgen:\n`:`Merhaba, yarın için sipariş:\n`)+l.map(x=>`- ${x.n[lang==='de'?1:0]}: ${Math.ceil((x.use*3-x.q*.5)/(x.u==='Stk.'?10:1))*(x.u==='Stk.'?10:1)} ${x.u}`).join('\n')+(lang==='de'?'\nDanke!':'\nTeşekkürler!');return `<div class="card"><b>${esc(s)}</b><pre class="amsg">${esc(msg)}</pre><div class="btns"><button class="btn" type="button" data-asend="1">${esc(AX('ordSend'))}</button></div></div>`}).join('')}${closeBtn()}`)}
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-at],[data-av],[data-scan],[data-scok],[data-aord],[data-asend]');if(!el)return;
  if(el.dataset.at){S.at=el.dataset.at;renderAlis();return}
  if(el.dataset.av){S.av=el.dataset.av;renderAlis();return}
@@ -3905,8 +3905,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // --- Ortak masa adları: öneriyi uygulama verir, restoran değiştirir ---
 Object.assign(TLD.tr,{ren:'Adını değiştir',renL:'Ortak masanın adı (müşteri ve personel bu adı görür)',renS:'Adı kaydet',renOk:'Ad kaydedildi'});
 Object.assign(TLD.de,{ren:'Umbenennen',renL:'Name des Gemeinschaftstischs (Gäste und Team sehen ihn)',renS:'Namen speichern',renOk:'Name gespeichert'});
-const TCN={tr:{K:['Banket Sofrası','Kadife Sofra','Uzun Banket'],W:['Giriş Sofrası','Kapı Önü Sofrası'],G:['Ocak Başı Sofrası','Mangal Sofrası'],F:['Kemer Altı Sofrası','Aile Sofrası'],T:['Teras Sofrası','Cam Önü Sofrası'],mix:['Büyük Sofra','Nirvana Sofrası','Bereket Sofrası','Orta Sofra']},
- de:{K:['Banketttafel','Samttafel','Lange Bank'],W:['Eingangstafel','Tafel am Eingang'],G:['Grilltafel','Feuertafel'],F:['Tafel unter den Bögen','Familientafel'],T:['Terrassentafel','Fenstertafel'],mix:['Große Tafel','Nirvana-Tafel','Lange Tafel','Mitteltafel']}};
+const TCN={tr:{K:['Banket Sofrası','Kadife Sofra','Uzun Banket'],W:['Giriş Sofrası','Kapı Önü Sofrası'],G:['Ocak Başı Sofrası','Mangal Sofrası'],F:['Kemer Altı Sofrası','Aile Sofrası'],T:['Teras Sofrası','Cam Önü Sofrası'],mix:['Büyük Sofra','Ev Sofrası','Bereket Sofrası','Orta Sofra']},
+ de:{K:['Banketttafel','Samttafel','Lange Bank'],W:['Eingangstafel','Tafel am Eingang'],G:['Grilltafel','Feuertafel'],F:['Tafel unter den Bögen','Familientafel'],T:['Terrassentafel','Fenstertafel'],mix:['Große Tafel','Haus-Tafel','Lange Tafel','Mitteltafel']}};
 function tcIdeas(ids){const N=TCN[lang]||TCN.tr,zs=[...new Set(ids.map(id=>TBy(id).z))];const mid=ids.some(id=>id>=18&&id<=23);
  let L=zs.length===1&&!(zs[0]==='K'&&mid)?N[zs[0]]:N.mix;if(zs.length===1&&zs[0]==='K'&&mid&&!ids.some(id=>id<18))L=[N.mix[3],N.mix[1],N.mix[0]];return L.slice(0,4)}
 function tcName(ids){const used=S.tcfg.comm.map(c=>c.n);const L=tcIdeas(ids);const n=L.find(x=>!used.includes(x));if(n)return n;let i=2;while(used.includes(L[0]+' '+i))i++;return L[0]+' '+i}
@@ -4144,7 +4144,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // --- Ramazan: ön ödeme (PayPal, kart, havale), menüleri sahip/şef belirler, sarı=ödeme bekleniyor, kırmızı=kesin ---
 // Para doğrudan restoranın PayPal/Stripe hesabına ya da banka hesabına gider; uygulama parayı tutmaz.
 // Ödeme gelince tutar kasaya "Anzahlung" olarak işlenir (TSE); akşam hesabından düşülür.
-S.rmz.dep=S.rmz.dep||{on:true,per:10,full:true,h:24,pp:true,card:true,iban:true,ppMe:'paypal.me/nirvana-essen',ibanNo:'DE00 0000 0000 0000 0000 00',holder:'Nirvana Restaurant (Demo)'};
+S.rmz.dep=S.rmz.dep||{on:true,per:10,full:true,h:24,pp:true,card:true,iban:true,ppMe:'paypal.me/dein-restaurant',ibanNo:'DE00 0000 0000 0000 0000 00',holder:'Dein Restaurant (Demo)'};
 S.rmz.menus=S.rmz.menus||[{k:'et',n:{tr:'Et menüsü',de:'Fleischmenü'},d:{tr:'Hurma, mercimek çorbası, salata, kuzu tandır, pilav, künefe, çay',de:'Datteln, Linsensuppe, Salat, Lamm-Tandır, Reis, Künefe, Tee'},p:24.9,on:true},
  {k:'tavuk',n:{tr:'Tavuk menüsü',de:'Hähnchenmenü'},d:{tr:'Hurma, çorba, salata, tavuk şiş, pilav, sütlaç, çay',de:'Datteln, Suppe, Salat, Hähnchenspieß, Reis, Milchreis, Tee'},p:21.9,on:true},
  {k:'veg',n:{tr:'Sebze menüsü',de:'Gemüsemenü'},d:{tr:'Hurma, çorba, salata, zeytinyağlı sebze, bulgur, tatlı, çay',de:'Datteln, Suppe, Salat, Gemüse in Olivenöl, Bulgur, Dessert, Tee'},p:19.9,on:true},
@@ -4158,13 +4158,13 @@ S3C.pay='#f2c94c';S3C.paid='#d64545';
 function rAssign(i){const L=S.rres.filter(r=>r.i===i&&r.st!=='cx').sort((a,b)=>b.p-a.p),used=new Set();
  const U=units().filter(u=>u.every(id=>TBy(id)&&TBy(id).z!=='T'));L.forEach(r=>{const c=U.filter(u=>!u.some(id=>used.has(id))&&seats(u)>=r.p).sort((a,b)=>(seats(a)-r.p)-(seats(b)-r.p)||a.length-b.length)[0];r.t=c||[];(c||[]).forEach(id=>used.add(id))});return L}
 const PT2={tr:{payT:'Ön ödeme',wait:'Ödeme bekleniyor',paid:'Ödendi · kesin',none:'Ödeme gerekmiyor',amt:'{x} · son ödeme {d}',pp:'PayPal ile öde',card:'Kartla öde (kredi / banka kartı)',iban:'Havale (Überweisung)',ibanS:'Alıcı: {h}\nIBAN: {i}\nAçıklama: {r}',copy:'Bilgileri kopyala',copied:'Kopyalandı',
-  msgT:'Size gönderilen WhatsApp/SMS',msg:'Nirvana: İftar rezervasyonunuz alındı ({n}). Ön ödeme {x}, {h} saat içinde: PayPal veya kart {l} · Havale {i}, açıklama {r}. Ödeme gelince rezervasyonunuz ve siparişiniz kesinleşir. Ödenmezse yer başkasına açılır.',
+  msgT:'Size gönderilen WhatsApp/SMS',msg:'Restoranınız: İftar rezervasyonunuz alındı ({n}). Ön ödeme {x}, {h} saat içinde: PayPal veya kart {l} · Havale {i}, açıklama {r}. Ödeme gelince rezervasyonunuz ve siparişiniz kesinleşir. Ödenmezse yer başkasına açılır.',
   ban:'⚠️ Ödeme bekleniyor: {n} gece · {x} · son gün {d}',banOk:'✓ İftar rezervasyonunuz kesin',order:'Siparişiniz ödeme gelince mutfağa geçer.',demoPaid:'Ödeme geldi (demo: PayPal/banka bildirimi)',paidT:'Ödeme alındı · {x} kasaya "Anzahlung" olarak işlendi',
   rule:'Siparişli rezervasyon ödeme gelince kabul edilir.',lgW:'Ödeme bekleniyor',lgP:'Ödendi, kesin',lgF:'Boş',mark:'Havale geldi',markOk:'{n}: ödeme işaretlendi',
   dep:'Ön ödeme',depOn:'Rezervasyonda ön ödeme iste',per:'Kişi başı kapora',full:'Ön siparişte siparişin tamamını iste',h:'Ödeme süresi (saat)',meth:'Ödeme yolları',ppS:'Restoranın PayPal hesabına gider',cardS:'Restoranın Stripe/PayPal hesabına gider; uygulama parayı tutmaz',ibanS2:'Restoranın banka hesabına; personel "Havale geldi" der',
   menus:'İftar menüleri',menusS:'Sahip ve vardiya şefi belirler; müşteri rezervasyonda bunlardan seçer.',mAdd:'+ Menü ekle',mNew:'Yeni menü',mDel:'Kaldır',mSave:'Kaydet',mN:'Menü adı',mD:'İçerik',mP:'Fiyat (€)',mOn:'Satışta'},
  de:{payT:'Anzahlung',wait:'Zahlung offen',paid:'Bezahlt · fest',none:'Keine Zahlung nötig',amt:'{x} · zahlbar bis {d}',pp:'Mit PayPal zahlen',card:'Mit Karte zahlen (Kredit-/Debitkarte)',iban:'Überweisung',ibanS:'Empfänger: {h}\nIBAN: {i}\nVerwendungszweck: {r}',copy:'Daten kopieren',copied:'Kopiert',
-  msgT:'Ihre WhatsApp/SMS',msg:'Nirvana: Ihre Iftar-Reservierung ist eingegangen ({n}). Anzahlung {x} innerhalb von {h} Std.: PayPal oder Karte {l} · Überweisung {i}, Verwendungszweck {r}. Nach Zahlungseingang sind Reservierung und Bestellung fest. Ohne Zahlung wird der Platz frei.',
+  msgT:'Ihre WhatsApp/SMS',msg:'Dein Restaurant: Ihre Iftar-Reservierung ist eingegangen ({n}). Anzahlung {x} innerhalb von {h} Std.: PayPal oder Karte {l} · Überweisung {i}, Verwendungszweck {r}. Nach Zahlungseingang sind Reservierung und Bestellung fest. Ohne Zahlung wird der Platz frei.',
   ban:'⚠️ Zahlung offen: {n} Abende · {x} · bis {d}',banOk:'✓ Ihre Iftar-Reservierung ist fest',order:'Ihre Bestellung geht nach Zahlungseingang an die Küche.',demoPaid:'Zahlung eingegangen (Demo: PayPal/Bank meldet)',paidT:'Zahlung erhalten · {x} als Anzahlung in der Kasse gebucht',
   rule:'Reservierungen mit Bestellung gelten erst nach Zahlung.',lgW:'Zahlung offen',lgP:'Bezahlt, fest',lgF:'Frei',mark:'Überweisung da',markOk:'{n}: Zahlung markiert',
   dep:'Anzahlung',depOn:'Anzahlung bei Reservierung verlangen',per:'Anzahlung pro Person',full:'Bei Vorbestellung den ganzen Betrag verlangen',h:'Zahlungsfrist (Stunden)',meth:'Zahlungswege',ppS:'Geht auf das PayPal-Konto des Restaurants',cardS:'Geht auf das Stripe/PayPal-Konto des Restaurants; die App hält kein Geld',ibanS2:'Aufs Bankkonto des Restaurants; das Team markiert „Überweisung da“',
@@ -4181,7 +4181,7 @@ pgIftar=(function(orig){return function(){let h=orig();if(S.R.done)return payHtm
  return h}})(pgIftar);
 function payHtml(ref){const L=S.rres.filter(r=>r.ref===ref&&r.st!=='cx');if(!L.length)return '';const D=S.rmz.dep,wait=L.filter(r=>r.pay==='wait'),x=wait.reduce((a,r)=>a+r.amt,0);
  if(!wait.length)return `<section class="gcard rpaid"><b>${esc(PX2('banOk'))}</b><p class="gnote">${L.map(r=>esc(rLbl(r.i))).join(' · ')}</p></section>`;
- const msg=PX2('msg').replace('{n}',L.map(r=>rLbl(r.i)).join(', ')).replace('{x}',geur(x)).replace('{h}',D.h).replace('{l}','nirvana.app/p/'+ref).replace('{i}',D.ibanNo).replace('{r}',ref);
+ const msg=PX2('msg').replace('{n}',L.map(r=>rLbl(r.i)).join(', ')).replace('{x}',geur(x)).replace('{h}',D.h).replace('{l}','akilly.de/p/'+ref).replace('{i}',D.ibanNo).replace('{r}',ref);
  return `<section class="gcard rpay"><div class="rpayh"><b>${esc(PX2('wait'))}</b><span>${esc(PX2('amt').replace('{x}',geur(x)).replace('{d}',dueS(wait[0].due)))}</span></div>
  ${D.pp?`<button type="button" class="gb rpp" data-rpay="pp" data-ref="${ref}">${esc(PX2('pp'))}</button>`:''}${D.card?`<button type="button" class="gb o" data-rpay="card" data-ref="${ref}">💳 ${esc(PX2('card'))}</button>`:''}
  ${D.iban?`<details class="gopt"><summary>🏦 ${esc(PX2('iban'))}</summary><pre class="riban">${esc(PX2('ibanS').replace('{h}',D.holder).replace('{i}',D.ibanNo).replace('{r}',ref))}</pre><button type="button" class="gb sm o" data-rcopy="${ref}">${esc(PX2('copy'))}</button></details>`:''}
@@ -4234,13 +4234,13 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 // --- Kişisel müşteri linki: SMS/WhatsApp'taki link → müşterinin kendi sayfası (onay, değişiklik, ödeme, masa) ---
 // Kimlik: telefon numarası tek başına yeterli değil; müşteri yalnızca kendisine gönderilen linkle (tahmin edilemez belirteç) tanınır.
 // Link açıldığı cihaz hatırlanır; başka cihazda açılırsa telefona tek kullanımlık kod gider. Belirteç sunucuda özetlenmiş (hash) saklanır.
-const GLD={tr:{sentT:'Misafire link gönderildi',say:'Misafire söyleyin: "Telefonunuza bir link geldi; rezervasyonunuzu oradan onaylayın. Masanızı da oradan görebilirsiniz."',msg:'Nirvana: {n}, rezervasyonunuz alındı: {d} {t}, {p} kişi. Onaylamak, değiştirmek ve masanızı görmek için: {l}',open:'Linki müşteri gibi aç (demo)',wa:'WhatsApp ile gönder',sms:'SMS ile gönder',
+const GLD={tr:{sentT:'Misafire link gönderildi',say:'Misafire söyleyin: "Telefonunuza bir link geldi; rezervasyonunuzu oradan onaylayın. Masanızı da oradan görebilirsiniz."',msg:'Restoranınız: {n}, rezervasyonunuz alındı: {d} {t}, {p} kişi. Onaylamak, değiştirmek ve masanızı görmek için: {l}',open:'Linki müşteri gibi aç (demo)',wa:'WhatsApp ile gönder',sms:'SMS ile gönder',
   hi:'Merhaba {n} 👋',hiS:'Bu sayfa size özel. Rezervasyonlarınızı buradan onaylar, değiştirir ve masanızı görürsünüz.',save:'Bu sayfayı telefonunuza kaydedin',saveI:'iPhone: Paylaş ⬆️ › "Ana Ekrana Ekle"',saveA:'Android: ⋮ menü › "Ana ekrana ekle"',saveX:'Tamam',
   need:'Onayınız bekleniyor',needS:'{d} {t} · {p} kişi · {u}',ok:'Onaylıyorum',cx:'Gelemeyeceğim',okT:'Teşekkürler, rezervasyonunuz onaylandı',cxT:'Rezervasyon iptal edildi; masa başkasına açıldı',
   tbl:'Masanız',tblChg:'Başka boş masaya geç',late:'Rezervasyona 2 saatten az kaldı; değişiklik için lütfen arayın.',call:'Ara',
   rec:'Bu numarada rezervasyon var. Size özel giriş linkini telefonunuza gönderelim mi?',recB:'Link gönder',recOk:'Link {ph} numarasına gönderildi.',recOpen:'Demo: gelen linki aç',
   stU:'Misafir onayı bekleniyor',stOk:'Misafir linkten onayladı',dev:'Bu cihaz hatırlandı'},
- de:{sentT:'Link an den Gast gesendet',say:'Sagen Sie dem Gast: „Sie bekommen einen Link aufs Handy; bitte bestätigen Sie dort. Dort sehen Sie auch Ihren Tisch.“',msg:'Nirvana: {n}, Ihre Reservierung: {d} {t}, {p} Pers. Bestätigen, ändern, Tisch ansehen: {l}',open:'Link wie der Gast öffnen (Demo)',wa:'Per WhatsApp senden',sms:'Per SMS senden',
+ de:{sentT:'Link an den Gast gesendet',say:'Sagen Sie dem Gast: „Sie bekommen einen Link aufs Handy; bitte bestätigen Sie dort. Dort sehen Sie auch Ihren Tisch.“',msg:'Dein Restaurant: {n}, Ihre Reservierung: {d} {t}, {p} Pers. Bestätigen, ändern, Tisch ansehen: {l}',open:'Link wie der Gast öffnen (Demo)',wa:'Per WhatsApp senden',sms:'Per SMS senden',
   hi:'Hallo {n} 👋',hiS:'Diese Seite ist nur für Sie. Hier bestätigen und ändern Sie Reservierungen und sehen Ihren Tisch.',save:'Seite auf dem Handy speichern',saveI:'iPhone: Teilen ⬆️ › „Zum Home-Bildschirm“',saveA:'Android: ⋮ Menü › „Zum Startbildschirm hinzufügen“',saveX:'OK',
   need:'Ihre Bestätigung fehlt',needS:'{d} {t} · {p} Pers. · {u}',ok:'Ich bestätige',cx:'Ich kann nicht kommen',okT:'Danke, Ihre Reservierung ist bestätigt',cxT:'Reservierung storniert; der Tisch ist wieder frei',
   tbl:'Ihr Tisch',tblChg:'Anderen freien Tisch wählen',late:'Weniger als 2 Stunden bis zur Reservierung; für Änderungen bitte anrufen.',call:'Anrufen',
@@ -4252,7 +4252,7 @@ S.links=S.links||{};
 const tokNew=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(10)):Array.from({length:10},()=>Math.random()*255);for(const x of r)s+=a[x%a.length];return s};
 const phKey=ph=>phNorm(ph||'');
 function linkFor(r){const ph=phOf(r);let t=Object.keys(S.links).find(k=>S.links[k].ph===phKey(ph));if(!t){t=tokNew();S.links[t]={ph:phKey(ph),n:r.n,at:Date.now()}}r.tok=t;return t}
-const linkUrl=t=>'https://nirvana.app/r/'+t;
+const linkUrl=t=>'https://akilly.de/r/'+t;
 // personel: telefon rezervasyonundan sonra link sayfası
 function linkSheet(r){const t=linkFor(r),msg=GLS('msg').replace('{n}',r.n).replace('{d}',dayName(r.d)).replace('{t}',fm(r.s)).replace('{p}',r.p).replace('{l}',linkUrl(t)),ph=phOf(r),enc=encodeURIComponent(msg);
  openSheet(`<div class="sh-h"><h3 id="sheetTitle">📲 ${esc(GLS('sentT'))}</h3>${closeBtn()}</div><p class="glsay">${esc(GLS('say'))}</p><p class="glmsg">${esc(msg)}</p>
@@ -4299,7 +4299,7 @@ Object.assign(GLD.en,{perm:'This link is yours permanently; every booking uses t
 {const _gh=glHead;glHead=function(){const h=_gh();if(!h)return h;return h.replace('</section>',`<p class="gnote">🔒 ${esc(GLX('perm'))}</p><button type="button" class="glink" data-glrenew="1">${esc(GLX('renew'))}</button></section>`)}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#gApp [data-glrenew]');if(!b||!S.gSess)return;e.stopPropagation();e.preventDefault();const old=S.gSess.tok,L=S.links[old],t=tokNew();S.links[t]=L;delete S.links[old];S.res.forEach(r=>{if(r.tok===old)r.tok=t});S.gSess.tok=t;try{localStorage.setItem('nvLinks',JSON.stringify(S.links))}catch(x){}toast(GLX('renewOk'))},true);
 // iftar mesajındaki link de müşterinin kalıcı linki olsun
-{const _ph=payHtml;payHtml=function(ref){const L=S.rres.filter(r=>r.ref===ref);let h=_ph(ref);if(!L.length||!L[0].ph)return h;const ph=phKey(L[0].ph);let t=Object.keys(S.links).find(k=>S.links[k].ph===ph);if(!t){t=tokNew();S.links[t]={ph,n:L[0].n,at:Date.now()}}return h.replace('nirvana.app/p/'+ref,linkUrl(t).replace('https://',''))}}
+{const _ph=payHtml;payHtml=function(ref){const L=S.rres.filter(r=>r.ref===ref);let h=_ph(ref);if(!L.length||!L[0].ph)return h;const ph=phKey(L[0].ph);let t=Object.keys(S.links).find(k=>S.links[k].ph===ph);if(!t){t=tokNew();S.links[t]={ph,n:L[0].n,at:Date.now()}}return h.replace('akilly.de/p/'+ref,linkUrl(t).replace('https://',''))}}
 // --- İsteğe bağlı koruma: şifre (4–6 rakam) ya da Face ID / parmak izi (passkey) ---
 Object.assign(GLD.tr,{lock:'🔐 Sayfamı koru (isteğe bağlı)',lockS:'Telefonunuz başkasının eline geçse bile sayfanız açılmaz.',pk:'Face ID / parmak izi',pkS:'En güvenli ve en kolay yol; şifre hatırlamanız gerekmez.',pin:'Şifre (4–6 rakam)',pin1:'Şifre',pin2:'Şifre (tekrar)',pinSave:'Şifreyi kaydet',pinErr:'Şifreler aynı değil ya da 4–6 rakam değil',pinOk:'Sayfanız şifreyle korunuyor',pkOk:'Face ID / parmak izi açıldı (demo)',on:'Koruma açık: {m}',off:'Korumayı kaldır',offOk:'Koruma kaldırıldı',
   enter:'Sayfanız korunuyor',enterS:'Devam etmek için şifrenizi girin.',go:'Aç',wrong:'Şifre yanlış',forgot:'Şifremi unuttum: SMS ile kod gönder',forgotOk:'Kod telefonunuza gönderildi (demo: 123456)',code:'SMS kodu',useBio:'Face ID / parmak izi ile aç',demoAgain:'Demo: linki yeni bir telefonda açılmış gibi tekrar aç'});
@@ -4437,7 +4437,7 @@ function setMode(m){mode=m;S.role=m==='guest'?'own':m;for(const b of $('mode').c
  if(m==='guest'){$('v-guest').classList.add('on');renderGuest()}else if(m==='wait'||m==='lead'){$('v-wait').classList.add('on');renderWait()}else{const cur=[...$('tabs').children].find(b=>b.getAttribute('aria-current')==='true');$('v-'+(cur?cur.dataset.v:'res')).classList.add('on');renderRes();renderGst();renderKi()}
  $('screen').scrollTop=0;closeSheet()}
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.gl=b.dataset.l;if(b.dataset.l!=='en')lang=b.dataset.l;try{localStorage.setItem('nirvana-lang',lang)}catch(x){}closeSheet();all()});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.gl=b.dataset.l;if(b.dataset.l!=='en')lang=b.dataset.l;try{localStorage.setItem('akilly-demo-lang',lang)}catch(x){}closeSheet();all()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.v==='new'){newSheet();return}
  for(const x of $('tabs').children)x.setAttribute('aria-current',x===b);
@@ -4666,7 +4666,7 @@ function cpUpd(){if(!$('cT'))return;if(!cpBak)cpBak={...S.cp};Object.assign(S.cp
  $('cV').disabled=!['pct','fix'].includes(S.cp.type);
  const d=fillTpl('bday','de'),tr=fillTpl('bday','tr'),gd=segs(d),gt=segs(tr);$('cpPd').textContent=d;$('cpPt').textContent=tr;
  $('cpS').textContent='DE: '+t('segL',{c:gd.n,s:gd.s,x:eur2(gd.s*S.sms.price),e:t('gsm')})+' · TR: '+t('segL',{c:gt.n,s:gt.s,x:eur2(gt.s*S.sms.price),e:gt.u?t('ucs'):t('gsm')})}
-const GM={de:n=>`Liebe/r ${n}, alles Gute zum Geburtstag! Diesen Monat geht dein Dessert bei uns aufs Haus. Wir freuen uns auf dich. Dein Team von Nirvana`,tr:n=>`Sevgili ${n}, doğum günün kutlu olsun! Bu ay tatlın bizden. Seni görmeyi dört gözle bekliyoruz. Nirvana ekibi`};
+const GM={de:n=>`Liebe/r ${n}, alles Gute zum Geburtstag! Diesen Monat geht dein Dessert bei uns aufs Haus. Wir freuen uns auf dich. Dein Restaurant-Team`,tr:n=>`Sevgili ${n}, doğum günün kutlu olsun! Bu ay tatlın bizden. Seni görmeyi dört gözle bekliyoruz. Restoran ekibi`};
 function greetSheet(id){
  const g=guestBy(id);if(!g||!g.c.bd)return;
  if(!S.cp.set){toast(t('tNeedCp'));wzStart();return}
