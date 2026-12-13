@@ -22,9 +22,9 @@ T = {
   "tr": "Akilly · Küçük ve orta işletmeler için yapay zekâlı yazılım",
   "en": "Akilly · AI software for small and medium-sized businesses"},
  "meta_desc": {
-  "de": "Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in Frankfurt.",
-  "tr": "Mesaj, telefon, fotoğraf ya da sesle gelen sipariş, rezervasyon ve fişler: Akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, geliştirilmekte olan muhasebe. Sunucular Frankfurt'ta.",
-  "en": "Orders, bookings and receipts by message, phone, photo or voice: Akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping in development. Servers in Frankfurt."},
+  "de": "Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: Akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung in Entwicklung. Server in der EU.",
+  "tr": "Mesaj, telefon, fotoğraf ya da sesle gelen sipariş, rezervasyon ve fişler: Akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, geliştirilmekte olan muhasebe. Sunucular AB'de.",
+  "en": "Orders, bookings and receipts by message, phone, photo or voice: Akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping in development. Servers in the EU."},
  "skip": {"de": "Zum Inhalt", "tr": "İçeriğe geç", "en": "Skip to content"},
  "nav_label": {"de": "Hauptmenü", "tr": "Ana menü", "en": "Main menu"},
  "nav_flow": {"de": "So arbeitet Akilly", "tr": "Nasıl çalışır", "en": "How it works"},
@@ -369,9 +369,9 @@ CUST = {
 }
 
 PRIN = {
- "de": [("Ergänzt statt ersetzt", "Akilly ist kein ERP. Es macht aus Nachrichten, Fotos und Sprache freigabefertige Arbeit und gibt die Daten an Kasse, Bank und DATEV weiter."), ("Mensch entscheidet", "Die KI füllt aus und schlägt vor. Bestellt, gebucht und bezahlt wird erst nach Bestätigung."), ("Daten in Frankfurt", "Server in der EU, Vertrag zur Auftragsverarbeitung nach DSGVO."), ("Ohne IT-Abteilung", "Läuft im Browser auf dem Handy. Wir richten ein und schulen."), ("In Ihrer Sprache", "Die Oberfläche öffnet sich in der Sprache des Handys: Deutsch, Türkisch, Englisch, weitere folgen.")],
- "tr": [("Yerine geçmez, tamamlar", "Akilly bir ERP değil. Mesaj, fotoğraf ve sesi onaya hazır işe çevirir, verileri kasa, banka ve DATEV'e aktarır."), ("Karar insanda", "Yapay zekâ doldurur ve önerir. Sipariş, rezervasyon ve ödeme ancak onaydan sonra yapılır."), ("Veriler Frankfurt'ta", "Sunucular AB'de, GDPR'a (DSGVO) uygun veri işleme sözleşmesi."), ("BT departmanı gerekmez", "Telefonda tarayıcıda çalışır. Kurulumu ve eğitimi biz yaparız."), ("Sizin dilinizde", "Arayüz telefonun dilinde açılır: Almanca, Türkçe, İngilizce; diğerleri gelecek.")],
- "en": [("Adds, doesn't replace", "Akilly is not an ERP. It turns messages, photos and voice into work ready to approve, and passes the data to your till, bank and DATEV."), ("People decide", "The AI fills in and suggests. Nothing is ordered, booked or paid without confirmation."), ("Data in Frankfurt", "Servers in the EU, data processing agreement under GDPR."), ("No IT department needed", "Runs in the browser on your phone. We set it up and train you."), ("In your language", "The app opens in your phone's language: German, Turkish, English, more to come.")],
+ "de": [("Ergänzt statt ersetzt", "Akilly ist kein ERP. Es macht aus Nachrichten, Fotos und Sprache freigabefertige Arbeit und gibt die Daten an Kasse, Bank und DATEV weiter."), ("Mensch entscheidet", "Die KI füllt aus und schlägt vor. Bestellt, gebucht und bezahlt wird erst nach Bestätigung."), ("Daten in der EU", "Server in der EU, Vertrag zur Auftragsverarbeitung nach DSGVO."), ("Ohne IT-Abteilung", "Läuft im Browser auf dem Handy. Wir richten ein und schulen."), ("In Ihrer Sprache", "Die Oberfläche öffnet sich in der Sprache des Handys: Deutsch, Türkisch, Englisch, weitere folgen.")],
+ "tr": [("Yerine geçmez, tamamlar", "Akilly bir ERP değil. Mesaj, fotoğraf ve sesi onaya hazır işe çevirir, verileri kasa, banka ve DATEV'e aktarır."), ("Karar insanda", "Yapay zekâ doldurur ve önerir. Sipariş, rezervasyon ve ödeme ancak onaydan sonra yapılır."), ("Veriler AB'de", "Sunucular AB'de, GDPR'a (DSGVO) uygun veri işleme sözleşmesi."), ("BT departmanı gerekmez", "Telefonda tarayıcıda çalışır. Kurulumu ve eğitimi biz yaparız."), ("Sizin dilinizde", "Arayüz telefonun dilinde açılır: Almanca, Türkçe, İngilizce; diğerleri gelecek.")],
+ "en": [("Adds, doesn't replace", "Akilly is not an ERP. It turns messages, photos and voice into work ready to approve, and passes the data to your till, bank and DATEV."), ("People decide", "The AI fills in and suggests. Nothing is ordered, booked or paid without confirmation."), ("Data in the EU", "Servers in the EU, data processing agreement under GDPR."), ("No IT department needed", "Runs in the browser on your phone. We set it up and train you."), ("In your language", "The app opens in your phone's language: German, Turkish, English, more to come.")],
 }
 
 # ---------------- Assistent ----------------
@@ -481,9 +481,9 @@ TOPICS = [
   "tr": "<p>Akilly bilerek her şeyin yerine geçen bir <b>ERP değil</b>. Gücü, mesaj, fotoğraf ve sesten gelen dağınık talebi ekibinizin tek dokunuşla onaylayacağı işe çevirmek. Verileri mevcut kasanıza, bankanıza ve DATEV'e aktarır.</p>",
   "en": "<p>Akilly is deliberately <b>not an ERP</b> that replaces everything. Its strength: turning scattered requests from messages, photos and voice into work your team approves with one tap. It passes the data on to your existing till, bank and DATEV.</p>"},
  {"kw": ["datenschutz", "dsgvo", "gdpr", "daten", "server", "sicher", "gizlilik", "veri", "güvenli", "guvenli", "privacy", "data", "secure"],
-  "de": "<p>Server in der EU (Frankfurt), Vertrag zur Auftragsverarbeitung nach DSGVO. Die KI schlägt nur vor, entschieden wird von Menschen. <a href=\"/datenschutz.html\">Datenschutz</a></p>",
-  "tr": "<p>Sunucular AB'de (Frankfurt), GDPR'a (DSGVO) uygun veri işleme sözleşmesi. Yapay zekâ sadece önerir, kararı insanlar verir. <a href=\"/datenschutz.html\">Gizlilik (Almanca)</a></p>",
-  "en": "<p>Servers in the EU (Frankfurt), data processing agreement under GDPR. The AI only suggests, people decide. <a href=\"/datenschutz.html\">Privacy (German)</a></p>"},
+  "de": "<p>Server in der EU, Vertrag zur Auftragsverarbeitung nach DSGVO. Die KI schlägt nur vor, entschieden wird von Menschen. <a href=\"/datenschutz.html\">Datenschutz</a></p>",
+  "tr": "<p>Sunucular AB'de, GDPR'a (DSGVO) uygun veri işleme sözleşmesi. Yapay zekâ sadece önerir, kararı insanlar verir. <a href=\"/datenschutz.html\">Gizlilik (Almanca)</a></p>",
+  "en": "<p>Servers in the EU, data processing agreement under GDPR. The AI only suggests, people decide. <a href=\"/datenschutz.html\">Privacy (German)</a></p>"},
  {"kw": ["sprache", "türkisch", "tuerkisch", "englisch", "dil", "türkçe", "turkce", "ingilizce", "language", "turkish", "english", "polnisch", "russisch"],
   "de": "<p>Die Oberfläche öffnet sich in der Sprache des Handys: Deutsch, Türkisch und Englisch; Arabisch ist in Entwicklung. Nachrichten und Sprachnachrichten versteht die KI in vielen Sprachen.</p>",
   "tr": "<p>Arayüz telefonun dilinde açılır: Almanca, Türkçe ve İngilizce; Arapça geliştiriliyor. Yapay zekâ mesajları ve sesli mesajları birçok dilde anlar.</p>",
