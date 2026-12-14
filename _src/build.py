@@ -27,10 +27,10 @@ def build(lang):
         f'<a href="{C.PATHS[l]}{"?lang=de" if l=="de" else ""}" hreflang="{l}" lang="{l}" title="{names[l]}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>'
         for l in C.LANGS)
     v["flow_tabs"] = "".join(
-        f'<li><button role="tab" aria-selected="{"true" if i==0 else "false"}" data-s="{i}"><i>{i+1}</i><span>{t}<small>{s}</small></span></button></li>'
+        f'<li role="presentation"><button role="tab" aria-selected="{"true" if i==0 else "false"}" data-s="{i}"><i>{i+1}</i><span>{t}<small>{s}</small></span></button></li>'
         for i, (t, s) in enumerate(C.FLOW_TABS[lang]))
     v["ki_cards"] = "".join(
-        f'<article class="ai"><div class="shot"><img src="/img/{img}.webp" width="780" height="910" alt="{alt}" loading="lazy"></div><div class="tx"><div class="kind">{kind}</div><h3>{h}</h3><p>{p}</p></div></article>'
+        f'<article class="ai"><div class="shot"><img src="/img/{img}.webp" srcset="/img/{img}-400.webp 400w, /img/{img}.webp 780w" sizes="(max-width:620px) 66vw, 340px" width="780" height="910" alt="{alt}" loading="lazy"></div><div class="tx"><div class="kind">{kind}</div><h3>{h}</h3><p>{p}</p></div></article>'
         for img, alt, kind, h, p in C.KI_CARDS[lang])
     v["t3_feats"] = "".join(f'<li><span class="ic" aria-hidden="true">{icon}</span><div><b>{b}</b><span>{s}</span></div></li>' for icon, b, s in C.T3_FEATS[lang])
     v["t3_legend"] = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in C.T3_LEGEND[lang])
@@ -47,7 +47,7 @@ def build(lang):
     oh, op, octa = C.MOD_OWN[lang]
     mods.append(f'<article class="mo own"><div><h3>{oh}</h3><p>{op}</p></div><a class="btn o" href="#kontakt">{octa}</a></article>')
     v["mods_cards"] = "".join(mods)
-    v["cust_rows"] = "".join(f'<tr><td>{n}</td><td>{b}</td><td>{w}</td><td><a href="{u}" target="_blank" rel="noopener">{l}</a></td></tr>' for n, b, w, u, l in C.CUST[lang])
+    v["cust_rows"] = "".join(f'<tr><th scope="row">{n}</th><td>{b}</td><td>{w}</td><td><a href="{u}" target="_blank" rel="noopener">{l}</a></td></tr>' for n, b, w, u, l in C.CUST[lang])
     v["jtl_cards"] = "".join(
         f'<article><span class="badge live">{C.JTL_STATUS[lang]}</span><h3>{h}</h3><p>{p}</p><div class="via wi"><small>{v["jtl_with"]}</small>{wi}</div><div class="via wo"><small>{v["jtl_without"]}</small>{wo}</div></article>'
         for h, p, wi, wo in C.JTL_MODS[lang])
@@ -61,6 +61,12 @@ def build(lang):
     v["feed_json"] = js(C.FEED[lang])
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
+    v["jsonld"] = js({"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": "https://akilly.de/#org", "name": "akilly", "legalName": "Terras Vertriebs- und Marketing GmbH",
+         "url": "https://akilly.de/", "logo": "https://akilly.de/img/logo.png", "email": "info@akilly.de", "telephone": "+49 2064 4571335",
+         "address": {"@type": "PostalAddress", "streetAddress": "Dieselstraße 25", "postalCode": "46539", "addressLocality": "Dinslaken", "addressCountry": "DE"}},
+        {"@type": "WebSite", "@id": "https://akilly.de/#site", "url": "https://akilly.de/", "name": "akilly", "inLanguage": list(C.LANGS), "publisher": {"@id": "https://akilly.de/#org"}},
+        {"@type": "WebPage", "url": "https://akilly.de" + C.PATHS[lang], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]})
 
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     def sub(m):
