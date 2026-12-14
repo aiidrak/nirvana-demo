@@ -7,6 +7,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import content as C
 import pages as PG
+import i18n
+i18n.install(C, PG)
 from urllib.parse import quote
 
 DARK = """--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
@@ -20,6 +22,7 @@ def js(o):
 
 def build(lang, page="home"):
     pg = PG.PAGES[page]
+    meta = i18n.LANG_META
     v = {k: d[lang] for k, d in C.T.items()}
     v.update({k: d[lang] for k, d in PG.X.items()})
     v.update(PG.P[page][lang])
@@ -30,7 +33,7 @@ def build(lang, page="home"):
     nav = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"])]
     v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav) + f'<a href="#assistent">{v["nav_chat"]}</a>'
     v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
-    v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} →</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
+    v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} {"←" if meta[lang][2] == "rtl" else "→"}</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
     sel = pg.get("branch", "")
     v["branch_options"] = "".join(f'<option value="{b}"' + (" selected" if b == sel else "") + f'>{v["f_b_" + b]}</option>' for b in ["gastro", "trade", "accounting", "other"])
     v["wa_number"] = PG.WA_NUMBER
@@ -40,10 +43,15 @@ def build(lang, page="home"):
     v["path"] = C.PATHS[lang]
     v["og_locale"] = C.OG[lang]
     v["dark_vars"] = DARK_CSS
-    names = {"de": "Deutsch", "tr": "Türkçe", "en": "English"}
+    meta = i18n.LANG_META
+    v["dir"] = meta[lang][2]
+    v["lang_code"] = lang.upper()
+    v["lang_name"] = meta[lang][0]
+    v["paths_json"] = js(C.PATHS)
     v["lang_links"] = "".join(
-        f'<a href="{C.PATHS[l]}{pg["slug"]}{"?lang=de" if l=="de" and page=="home" else ""}" hreflang="{l}" lang="{l}" title="{names[l]}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>'
+        f'<li><a href="{C.PATHS[l]}{pg["slug"]}{"?lang=de" if l=="de" and page=="home" else ""}" hreflang="{l}"' + (' aria-current="true"' if l == lang else "") + f'><span lang="{l}" dir="{meta[l][2]}">{meta[l][0]}</span><small>{l.upper()}</small></a></li>'
         for l in C.LANGS)
+    v["ai_note"] = f'<span class="ainote">{i18n.AI_NOTE.get(lang, "Translated with AI.")}</span>' if meta[lang][3] == "ki" else ""
     v["flow_tabs"] = "".join(
         f'<li role="presentation"><button role="tab" aria-selected="{"true" if i==0 else "false"}" data-s="{i}"><i>{i+1}</i><span>{t}<small>{s}</small></span></button></li>'
         for i, (t, s) in enumerate(C.FLOW_TABS[lang]))
@@ -95,6 +103,8 @@ def build(lang, page="home"):
         return v[key]
     tpl = re.sub(r"<!--@(\w+)-->(.*?)<!--/@\1-->\n?", lambda m: m.group(2) + "\n" if m.group(1) in pg["sections"] else "", tpl, flags=re.S)
     out = re.sub(r"\{\{(\w+)\}\}", sub, tpl)
+    if v["dir"] == "rtl":
+        out = out.replace('<span class=\\"chip', '<span dir=\\"auto\\" class=\\"chip')
     ids = set(re.findall(r'id="([\w-]+)"', out))
     out = re.sub(r'href=(\\?)"#([\w-]+)', lambda m: m.group(0) if m.group(2) in ids else f'href={m.group(1)}"{home}{PG.ANCHOR_PAGE.get(m.group(2), "")}#{m.group(2)}', out)
     dest = os.path.join(ROOT, v["page_path"].strip("/"), "index.html")
@@ -102,7 +112,18 @@ def build(lang, page="home"):
     open(dest, "w", encoding="utf-8").write(out)
     print("✓", os.path.relpath(dest, ROOT), len(out), "Bytes")
 
+def sitemap():
+    rows = []
+    for p in PG.PAGES.values():
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="https://akilly.de{C.PATHS[l]}{p["slug"]}"/>' for l in C.LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="https://akilly.de/{p["slug"]}"/>'
+        rows += [f'<url><loc>https://akilly.de{C.PATHS[l]}{p["slug"]}</loc>\n {alts}</url>' for l in C.LANGS]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(xml)
+    print("✓ sitemap.xml", len(rows), "URLs")
+
 if __name__ == "__main__":
     for p in PG.PAGES:
         for l in C.LANGS:
             build(l, p)
+    sitemap()
