@@ -326,9 +326,9 @@ CFG_CUT = {
 
 # Module: (Titel, Text, Status-Typ live/dev, Status-Text, extra)
 SEASON = {
- "de": '<p class="season" data-until="2027-03-10">🌙 Saisonmodul bis Ramadan-Ende: Iftar-Reservierung mit Anzahlung. <a href="/nirvana/">Ansehen</a></p>',
- "tr": '<p class="season" data-until="2027-03-10">🌙 Ramazan sonuna kadar sezon modülü: kaporalı iftar rezervasyonu. <a href="/nirvana/">Gör</a></p>',
- "en": '<p class="season" data-until="2027-03-10">🌙 Seasonal module until the end of Ramadan: iftar booking with deposit. <a href="/nirvana/">View</a></p>',
+ "de": '<p class="season" data-until="2027-03-10">🌙 Saisonmodul bis Ramadan-Ende: Iftar-Reservierung mit Anzahlung. <a href="https://app.akilly.de/demo/">Ansehen</a></p>',
+ "tr": '<p class="season" data-until="2027-03-10">🌙 Ramazan sonuna kadar sezon modülü: kaporalı iftar rezervasyonu. <a href="https://app.akilly.de/demo/">Gör</a></p>',
+ "en": '<p class="season" data-until="2027-03-10">🌙 Seasonal module until the end of Ramadan: iftar booking with deposit. <a href="https://app.akilly.de/demo/">View</a></p>',
 }
 MODS = {
  "de": [("Restaurant-Software", "Live: Online-Reservierung mit Anzahlung, Gäste-Link und 3D-Saalplan. Als Prototyp: Warteliste, Gästekartei, Anbindung an Ihre TSE-Kasse und Gewinnauswertung.", "live", "Reservierung live in Essen, Rest Prototyp", True),
