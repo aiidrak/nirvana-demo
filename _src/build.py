@@ -6,6 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import content as C
+import pages as PG
+from urllib.parse import quote
 
 DARK = """--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
  --ok-bg:rgba(124,242,198,.12);--ok-bd:rgba(124,242,198,.3);--ok-tx:#7CF2C6;--wa-bg:rgba(255,200,87,.12);--wa-bd:rgba(255,200,87,.35);--wa-tx:#FFD27A;--msg:rgba(124,242,198,.12);--shadow:0 14px 34px -16px rgba(0,0,0,.7);--ic:#22325C"""
@@ -16,15 +18,31 @@ DARK_CSS = (":root[data-theme=dark]{color-scheme:dark;" + DARK + "}\n"
 def js(o):
     return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
-def build(lang):
+def build(lang, page="home"):
+    pg = PG.PAGES[page]
     v = {k: d[lang] for k, d in C.T.items()}
+    v.update({k: d[lang] for k, d in PG.X.items()})
+    v.update(PG.P[page][lang])
+    v["page_path"] = C.PATHS[lang] + pg["slug"]
+    v["page_slug"] = pg["slug"]
+    home = C.PATHS[lang]
+    v["hreflang"] = "".join(f'<link rel="alternate" hreflang="{l}" href="https://akilly.de{C.PATHS[l]}{pg["slug"]}">' for l in C.LANGS) + f'<link rel="alternate" hreflang="x-default" href="https://akilly.de/{pg["slug"]}">'
+    nav = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"])]
+    v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav) + f'<a href="#assistent">{v["nav_chat"]}</a>'
+    v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
+    v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} →</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
+    sel = pg.get("branch", "")
+    v["branch_options"] = "".join(f'<option value="{b}"' + (" selected" if b == sel else "") + f'>{v["f_b_" + b]}</option>' for b in ["gastro", "trade", "accounting", "other"])
+    v["wa_number"] = PG.WA_NUMBER
+    v["wa_text_url"] = quote(v["wa_text"])
+    v["form_json"] = js({"url": PG.SUPABASE_URL, "key": PG.SUPABASE_KEY, **{k[2:]: v[k] for k in PG.X if k.startswith("f_") and k[2:] in ("sending", "ok", "err", "e_name", "e_contact", "e_consent", "e_rate")}})
     v["lang"] = lang
     v["path"] = C.PATHS[lang]
     v["og_locale"] = C.OG[lang]
     v["dark_vars"] = DARK_CSS
     names = {"de": "Deutsch", "tr": "Türkçe", "en": "English"}
     v["lang_links"] = "".join(
-        f'<a href="{C.PATHS[l]}{"?lang=de" if l=="de" else ""}" hreflang="{l}" lang="{l}" title="{names[l]}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>'
+        f'<a href="{C.PATHS[l]}{pg["slug"]}{"?lang=de" if l=="de" and page=="home" else ""}" hreflang="{l}" lang="{l}" title="{names[l]}"' + (' aria-current="true"' if l == lang else "") + f'>{l.upper()}</a>'
         for l in C.LANGS)
     v["flow_tabs"] = "".join(
         f'<li role="presentation"><button role="tab" aria-selected="{"true" if i==0 else "false"}" data-s="{i}"><i>{i+1}</i><span>{t}<small>{s}</small></span></button></li>'
@@ -58,7 +76,8 @@ def build(lang):
     k["topics"] = [({"kw": t["kw"], "id": t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for t in C.TOPICS]
     v["chat_json"] = js(k)
     v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
-    v["feed_json"] = js(C.FEED[lang])
+    feed = PG.FEED_BK[lang] if page == "buchhaltung" else C.FEED[lang] if not pg["feed"] else [f for f in C.FEED[lang] if pg["feed"] in (C.FEED["de"][C.FEED[lang].index(f)][3] + C.FEED["de"][C.FEED[lang].index(f)][0])]
+    v["feed_json"] = js(feed)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
     v["jsonld"] = js({"@context": "https://schema.org", "@graph": [
@@ -66,7 +85,7 @@ def build(lang):
          "url": "https://akilly.de/", "logo": "https://akilly.de/img/logo.png", "email": "info@akilly.de", "telephone": "+49 2064 4571335",
          "address": {"@type": "PostalAddress", "streetAddress": "Dieselstraße 25", "postalCode": "46539", "addressLocality": "Dinslaken", "addressCountry": "DE"}},
         {"@type": "WebSite", "@id": "https://akilly.de/#site", "url": "https://akilly.de/", "name": "akilly", "inLanguage": list(C.LANGS), "publisher": {"@id": "https://akilly.de/#org"}},
-        {"@type": "WebPage", "url": "https://akilly.de" + C.PATHS[lang], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]})
+        {"@type": "WebPage", "url": "https://akilly.de" + v["page_path"], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]})
 
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     def sub(m):
@@ -74,12 +93,16 @@ def build(lang):
         if key not in v:
             raise KeyError(f"[{lang}] fehlender Schlüssel: {key}")
         return v[key]
+    tpl = re.sub(r"<!--@(\w+)-->(.*?)<!--/@\1-->\n?", lambda m: m.group(2) + "\n" if m.group(1) in pg["sections"] else "", tpl, flags=re.S)
     out = re.sub(r"\{\{(\w+)\}\}", sub, tpl)
-    dest = os.path.join(ROOT, C.PATHS[lang].strip("/"), "index.html") if lang != "de" else os.path.join(ROOT, "index.html")
+    ids = set(re.findall(r'id="([\w-]+)"', out))
+    out = re.sub(r'href=(\\?)"#([\w-]+)', lambda m: m.group(0) if m.group(2) in ids else f'href={m.group(1)}"{home}{PG.ANCHOR_PAGE.get(m.group(2), "")}#{m.group(2)}', out)
+    dest = os.path.join(ROOT, v["page_path"].strip("/"), "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(out)
     print("✓", os.path.relpath(dest, ROOT), len(out), "Bytes")
 
 if __name__ == "__main__":
-    for l in C.LANGS:
-        build(l)
+    for p in PG.PAGES:
+        for l in C.LANGS:
+            build(l, p)
