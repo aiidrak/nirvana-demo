@@ -1,59 +1,747 @@
 {
 "_ai_note": "Questa pagina è stata tradotta con l'IA dal tedesco. Fa fede la versione tedesca.",
 "_kw": {
- "branch:gastro": ["ristorante", "trattoria", "pizzeria", "caffè", "prenotazione", "tavolo"],
- "branch:imbiss": ["panetteria", "panificio", "pasticceria", "rosticceria", "asporto", "kebab"],
- "branch:event": ["sala", "matrimonio", "eventi", "banchetti", "ricevimento"],
- "branch:wholesale": ["ingrosso", "grossista", "rivenditore", "distributore", "magazzino"],
- "branch:trade": ["artigiano", "artigianato", "montaggio", "finestre", "porte", "falegname", "idraulico", "elettricista", "edile"],
- "branch:beauty": ["parrucchiere", "barbiere", "estetista", "bellezza", "appuntamento"],
- "branch:retail": ["chiosco", "negozio", "alimentari", "dettaglio", "edicola"],
- "branch:service": ["servizi", "pulizie", "ufficio", "agenzia", "traslochi"],
- "branch:other": ["officina", "auto", "studio medico", "medico", "hotel"],
- "topic:crm": ["gestione clienti", "clienti"],
- "topic:3d": ["piantina", "pianta dei tavoli", "sala 3d"],
- "topic:buchhaltung": ["contabilità", "ricevuta", "scontrino", "fattura", "commercialista", "tasse"],
- "topic:preis": ["prezzo", "costo", "quanto costa"],
- "topic:erp": ["sostituisce", "integrazione", "banca"],
- "topic:datenschutz": ["privacy", "dati", "sicuro", "server"],
- "topic:sprache": ["lingua", "italiano", "tedesco", "inglese"],
- "topic:whatsapp": ["messaggio vocale", "telefono", "posta"],
- "topic:zahlung": ["pagamento", "acconto", "caparra", "bonifico"],
- "topic:kasse": ["cassa", "registratore"],
- "topic:website": ["sito", "sito web"],
- "topic:konfigurator": ["configuratore"],
- "topic:contact": ["contatto", "contatti", "chiamata", "colloquio"],
- "topic:dev": ["sviluppo", "in arrivo", "presto"],
- "topic:today": ["cosa può", "funzioni"],
- "topic:home": ["ciao", "buongiorno", "salve"]
+"branch:gastro": [
+"ristorante",
+"trattoria",
+"pizzeria",
+"caffè",
+"prenotazione",
+"tavolo"
+],
+"branch:imbiss": [
+"panetteria",
+"panificio",
+"pasticceria",
+"rosticceria",
+"asporto",
+"kebab"
+],
+"branch:event": [
+"sala",
+"matrimonio",
+"eventi",
+"banchetti",
+"ricevimento"
+],
+"branch:wholesale": [
+"ingrosso",
+"grossista",
+"rivenditore",
+"distributore",
+"magazzino"
+],
+"branch:trade": [
+"artigiano",
+"artigianato",
+"montaggio",
+"finestre",
+"porte",
+"falegname",
+"idraulico",
+"elettricista",
+"edile"
+],
+"branch:beauty": [
+"parrucchiere",
+"barbiere",
+"estetista",
+"bellezza",
+"appuntamento"
+],
+"branch:retail": [
+"chiosco",
+"negozio",
+"alimentari",
+"dettaglio",
+"edicola"
+],
+"branch:service": [
+"servizi",
+"pulizie",
+"ufficio",
+"agenzia",
+"traslochi"
+],
+"branch:other": [
+"officina",
+"auto",
+"studio medico",
+"medico",
+"hotel"
+],
+"topic:crm": [
+"gestione clienti",
+"clienti"
+],
+"topic:3d": [
+"piantina",
+"pianta dei tavoli",
+"sala 3d"
+],
+"topic:buchhaltung": [
+"contabilità",
+"ricevuta",
+"scontrino",
+"fattura",
+"commercialista",
+"tasse"
+],
+"topic:preis": [
+"prezzo",
+"costo",
+"quanto costa"
+],
+"topic:erp": [
+"sostituisce",
+"integrazione",
+"banca"
+],
+"topic:datenschutz": [
+"privacy",
+"dati",
+"sicuro",
+"server"
+],
+"topic:sprache": [
+"lingua",
+"italiano",
+"tedesco",
+"inglese"
+],
+"topic:whatsapp": [
+"messaggio vocale",
+"telefono",
+"posta"
+],
+"topic:zahlung": [
+"pagamento",
+"acconto",
+"caparra",
+"bonifico"
+],
+"topic:kasse": [
+"cassa",
+"registratore"
+],
+"topic:website": [
+"sito",
+"sito web"
+],
+"topic:konfigurator": [
+"configuratore"
+],
+"topic:contact": [
+"contatto",
+"contatti",
+"chiamata",
+"colloquio"
+],
+"topic:dev": [
+"sviluppo",
+"in arrivo",
+"presto"
+],
+"topic:today": [
+"cosa può",
+"funzioni"
+],
+"topic:home": [
+"ciao",
+"buongiorno",
+"salve"
+]
 },
-"C.BK_FACTS": [["Fatturazione elettronica sotto controllo", "Dal 2025 le aziende in Germania devono poter ricevere fatture elettroniche e dal 2027 e 2028 emetterle gradualmente. Prevediamo di leggere direttamente XRechnung e ZUGFeRD. <a href=\"https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590\" target=\"_blank\" rel=\"noopener\">Fonte: DIHK (in tedesco)</a>"], ["Decidono le persone", "L'IA propone. Nulla viene registrato o inviato prima che tu o il tuo commercialista lo approviate."], ["Per ogni settore", "Chiosco, parrucchiere, artigiano o ristorante: le ricevute sono uguali ovunque. L'app si apre nella lingua del tuo telefono."]],
-"C.BK_STEPS": [["Foto", "Fotografa scontrino, fattura o ricevuta con il telefono. Anche più pagine o come allegato e-mail.", "In programma"], ["PDF", "akilly raddrizza l'immagine, la rende leggibile e la archivia come PDF. L'IA legge data, importo, aliquota IVA e fornitore.", "Lettura fatture: attiva presso il grossista"], ["Commercialista", "Con un tocco va al tuo commercialista, raccolta mensilmente o subito. Il passaggio a DATEV funziona già presso il grossista.", "Passaggio a DATEV: attivo presso il grossista"], ["Contabilità", "La ricevuta viene preparata come registrazione: proposta di conto, imposta, pagata o aperta. Conta solo dopo l'approvazione.", "Riconciliazione bancaria: attiva presso il grossista"]],
-"C.BRANCHES[0]": {"l": "Ristorante e caffè", "today": ["Prenotazione online con acconto (carta, PayPal, bonifico)", "Link personale per l'ospite: confermare, scegliere il tavolo, disdire", "Pianta 3D della sala con assegnazione dei tavoli e prenotazioni telefoniche", "Testi WhatsApp che il tuo team invia con un tocco"], "adapt": ["Prenotazioni anche fuori dal Ramadan"], "dev": ["Lista d'attesa, schedario ospiti, collegamento alla cassa TSE, report sugli utili (prototipo)", "Contabilità per tutti"], "note": "Le prenotazioni sono attive in un ristorante a Essen. <a href=\"https://app.akilly.de/demo/gastro/\">Demo con dati di esempio</a>"},
-"C.BRANCHES[1]": {"l": "Asporto e panetteria", "today": ["Sito web con richiesta d'ordine e WhatsApp"], "adapt": ["Preordini con acconto, come le prenotazioni"], "dev": ["Ordini tramite QR, collegamento alla cassa (prototipo)", "Contabilità per tutti"], "note": "Adattiamo il software per ristoranti al ritiro e al banco. Un pacchetto pronto per l'asporto non esiste ancora."},
-"C.BRANCHES[2]": {"l": "Sala eventi e banchetti", "today": [], "adapt": ["Pianta 3D della sala con assegnazione dei tavoli", "Prenotazione con acconto", "Disposizione dei posti per matrimoni e feste"], "dev": ["Contabilità per tutti"], "note": ""},
-"C.BRANCHES[3]": {"l": "Commercio all'ingrosso", "today": ["Configuratore 3D con regole di verifica", "Distinte materiali e di taglio in PDF", "Portale rivenditori", "Acquisizione ordini con IA da testo, PDF, Excel, immagine e voce", "App per produzione e magazzino, collegamento all'ERP", "Lettura fatture in entrata, passaggio a DATEV, riconciliazione con la banca"], "adapt": ["Un configuratore per i tuoi prodotti e le tue regole", "Collegamento diretto al tuo JTL-Wawi", "CRM per richieste e preventivi"], "dev": ["Contabilità per tutti"], "note": "Attivo presso Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Vedi il configuratore</a>"},
-"C.BRANCHES[4]": {"l": "Artigianato e installazione", "today": ["Sito web con richiesta tramite foto e WhatsApp"], "adapt": ["Configuratore e preventivi per i tuoi prodotti, ad es. finestre, porte, recinzioni", "Preparare lavori da un messaggio vocale o una foto", "Regole di verifica per misure e fattibilità"], "dev": ["Contabilità per tutti"], "note": "La tecnologia funziona già nel commercio all'ingrosso. Adattiamo regole e prodotti al tuo mestiere."},
-"C.BRANCHES[5]": {"l": "Parrucchiere, barbiere ed estetica", "today": ["Sito web con WhatsApp e galleria"], "adapt": [], "dev": ["Appuntamenti online", "Scheda cliente", "Promemoria contro le poltrone vuote", "Contabilità per tutti"], "note": "Cerchiamo aziende pilota."},
-"C.BRANCHES[6]": {"l": "Chiosco e commercio al dettaglio", "today": ["Sito web con WhatsApp"], "adapt": [], "dev": ["Gestione magazzino dal telefono", "Collegamento alla cassa", "Riordino dalla foto dello scaffale", "Contabilità per tutti"], "note": "Cerchiamo aziende pilota."},
-"C.BRANCHES[7]": {"l": "Servizi e ufficio", "today": ["Sito web con modulo di richiesta, caricamento foto e WhatsApp"], "adapt": ["Raccogliere e preparare automaticamente le richieste dai messaggi"], "dev": ["Contabilità per tutti"], "note": ""},
-"C.BRANCHES[8]": {"l": "Altro settore", "today": ["Sito web con richiesta e WhatsApp"], "adapt": ["Un modulo su misura per il tuo lavoro quotidiano"], "dev": ["Contabilità per tutti"], "note": "Per il tuo settore non c'è ancora un modulo pronto. Raccontaci cosa si fa a mano ogni giorno: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"},
-"C.CFG_CUT": ["Pezzo", "Lunghezza", "Q.tà", [["Grondaia, antracite", "6200 mm", "1"], ["Trave", "3500 mm", "4"], ["Montante", "2500 mm", "4"], ["Vetro VSG 8 mm trasparente", "2040 × 3450", "3"], ["Cuneo laterale", "3500 mm", "2"]]],
-"C.CFG_LIST": ["Progettazione 3D con forme speciali come trapezio, bovindo e forma a L, con pareti laterali, pareti scorrevoli, tende e LED", "Verifica automatica di larghezza dei campi, distanza tra i montanti e altezza di passaggio", "Schizzo quotato, distinta materiali e di taglio con codici articolo in PDF", "Ordini da testo, PDF, Excel, immagine o voce, anche in turco, polacco e russo", "Portale rivenditori in tedesco, turco e inglese, con chat, preventivo PDF e vista in realtà aumentata", "App per produzione e magazzino con schede di lavoro QR, collegata all'ERP (JTL)"],
-"C.CHAT": {"hello": "<p>Ciao, sono l'assistente automatico di akilly: non una persona e non un'IA che scrive liberamente. Rispondo solo con informazioni verificate. Da dove iniziamo?</p>", "back": "← Indietro", "lbl": {"today": "Disponibile oggi", "adapt": "Adattabile per te", "dev": "In sviluppo"}, "start": [{"id": "today", "l": "Cosa sa fare akilly oggi?"}, {"id": "branches", "l": "Cosa c'è per il mio settore?"}, {"id": "dev", "l": "Cosa è in sviluppo?"}, {"id": "contact", "l": "Richiedi una chiamata"}], "after": [{"id": "branches", "l": "Altro settore"}, {"id": "home", "l": "Panoramica"}, {"id": "contact", "l": "Richiedi una chiamata"}], "a": {"home": "<p>Cosa vuoi sapere?</p>", "today": "<p>Già oggi in uso in aziende reali:</p><ul><li><b>Commercio all'ingrosso (Terrasmarkt):</b> portale rivenditori, configuratore 3D, ordini da testo, PDF, Excel e voce, app per produzione e magazzino, preparazione dei documenti per la contabilità, collegamento a JTL</li><li><b>Siti web</b> con richieste tramite foto, WhatsApp e calcolatori (Premlux)</li><li><b>Ristoranti:</b> prenotazione online con acconto, link per l'ospite e pianta 3D della sala, attivi in un ristorante a Essen</li><li><b>IA:</b> comprensione di messaggi, foto e messaggi vocali; bozze della sala da foto o video</li></ul>", "dev": "<p>Su cosa lavoriamo adesso, dichiarato onestamente <b>in sviluppo</b>:</p><ul><li><b>Contabilità per tutti:</b> foto della ricevuta → PDF → commercialista → registrazione. <a href=\"#buchhaltung\">Di più</a></li><li><b>Prototipo per ristoranti:</b> lista d'attesa, schedario ospiti, collegamento alla cassa TSE, report sugli utili (<a href=\"https://app.akilly.de/demo/gastro/\">demo</a>)</li><li><b>Chiosco e dettaglio:</b> magazzino, collegamento alla cassa, riordino dalla foto dello scaffale</li><li><b>Parrucchiere e barbiere:</b> appuntamenti online, scheda cliente, promemoria</li></ul><p>Non diamo date e cerchiamo aziende pilota.</p>", "branches": "<p>Qual è il tuo settore? Tocca o scrivilo semplicemente.</p>", "contact": "<p>Volentieri! 30 minuti, gratis e senza impegno:</p><ul><li><a href=\"mailto:info@akilly.de?subject=Call%20with%20akilly\">info@akilly.de</a></li><li><a href=\"tel:+4920644571335\">+49 2064 4571335</a></li></ul>", "fallback": "<p>Non ho una risposta verificata su questo. Scrivici a <a href=\"mailto:info@akilly.de\">info@akilly.de</a> oppure scegli un argomento:</p>"}},
-"C.CUST": [["Terrasmarkt", "Commercio all'ingrosso, Dinslaken", "Portale rivenditori, configuratore 3D, acquisizione ordini con IA da testo, PDF, Excel e voce, app per produzione e magazzino, collegamento a JTL, preparazione dei documenti per la contabilità. Ci lavorano più di 60 rivenditori specializzati. L'inserimento di un ordine è sceso da 10–20 minuti a 1–2 e, grazie a chat e configuratore, i rivenditori telefonano meno.", null, "Vedi"], ["Premlux", "Coperture per terrazze, Renania Settentrionale-Vestfalia", "Sito web con richiesta tramite foto, WhatsApp, galleria di progetti e calcolatore delle zone di carico neve.", null, "Vedi"]],
-"C.FEED": [["Messaggio vocale · Rivenditore", "Tetto 6,20 per 3,50, tre campi, antracite, vetro di sicurezza trasparente", null, "Ingrosso", ["620 × 350 cm", "RAL 7016", "VSG 8 mm", "Distinta di taglio pronta"]], ["Telefono · Ristorante", "Sabato sei persone alle 19, due bambini", null, "Ristorazione", ["Sab 19:00", "6 pers.", "Tavolo 18", "Conferma inviata"]], ["Foto · Fattura", "Fattura del grossista, 12 righe", null, "Ristorazione", ["12 righe lette", "Abbinate alle ricette"]], ["E-mail · Rivenditore", "Preventivo per tetto a lamelle 4 × 3 m con LED, grazie", null, "Ingrosso", ["400 × 300 cm", "LED", "Preventivo pronto"]], ["Google · Recensione", "2 stelle: 25 minuti di attesa", null, "Ristorazione", ["Risposta in bozza", "in attesa di approvazione"]], ["Messaggio vocale · Ospite", "Possiamo venire alle 19 invece che alle 20?", null, "Ristorazione", ["Spostato alle 19:00", "Tavolo libero", "Conferma inviata"]]],
-"C.FLOW_TABS": [["In arrivo", "E-mail, PDF, Excel, foto, voce, telefono"], ["Capire", "L'IA legge testo, immagini e voce"], ["Verificare", "Regole, magazzino, capacità"], ["Confermare", "Un tocco dal team"], ["Fatto", "Ordine, cassa, pagamento, messaggio"]],
-"C.JTL_MODS": [["Portale rivenditori e clienti", "Accesso, ordine rapido, prezzi rivenditore, stato di ordini e preventivi, consegna e spedizione, multilingue.", "Articoli, condizioni, giacenze e documenti arrivano da JTL; gli ordini finiscono in JTL.", "Articoli e prezzi da Excel o a mano; gli ordini arrivano come e-mail o PDF. Adattato per te."], ["Configuratore 3D", "Progettazione 3D secondo le regole di prodotto, regole di verifica, distinta pezzi e taglio, preventivo e piano di montaggio in PDF, link di condivisione, realtà aumentata.", "Prezzi e pezzi con i codici articolo JTL.", "Prezzi e pezzi dal tuo listino; impostato per famiglia di prodotti."], ["Ordini e chat con IA", "Bozze d'ordine da testo, PDF, Excel, immagine e voce; chat con i clienti; smistamento della posta e bozze di risposta. Approva una persona.", "La bozza viene abbinata agli articoli JTL e va in JTL dopo l'approvazione.", "La bozza resta in akilly ed esce come PDF o e-mail."], ["CRM e ufficio", "Storico cliente completo su una schermata, promemoria secondo il ritmo degli ordini, bacheca preventivi, assistente IA, profilo cliente appreso dalle e-mail, modelli, centro ordini, gestione rivenditori, newsletter.", "Clienti, ordini, fatture e pagamenti vengono letti da JTL.", "Con i tuoi dati su clienti e ordini. Adattato per te."], ["Produzione e magazzino", "Schede di lavoro QR, rilevazione dei tempi di produzione e di guida, lista di prelievo, stampa etichette.", "Le correzioni di giacenza vanno automaticamente in JTL.", "Senza magazzino o con un magazzino semplice. Adattato per te."], ["Acquisti", "Ordini ai fornitori, lettura di conferme d'ordine e bolle di consegna da una foto, approvazione del ricevimento merci.", "Il ricevimento merci con prezzo e giacenza va in JTL.", "Lettura e abbinamento dei documenti funzionano allo stesso modo; il ricevimento merci resta in akilly."], ["Preparazione contabile", "Lettura delle fatture in entrata (elettroniche e PDF), controllo di prezzo, IVA e doppioni, riconciliazione bancaria, libro cassa e pagamenti con carta, passaggio a DATEV e al commercialista.", "Fatture, pagamenti in contanti e con carta vengono abbinati ai documenti JTL.", "Documenti, banca e DATEV non richiedono JTL. Da qui nasce \"Contabilità per tutti\"."], ["Sito web e richieste", "Pagine prodotto, candidature rivenditori, richieste dei clienti finali, richieste tramite foto, guide (Terrasmarkt, Premlux).", "Le richieste possono essere collegate all'app per l'ufficio.", "Funziona in modo indipendente."]],
-"C.JTL_STATUS": "Attivo con JTL presso Terrasmarkt",
-"C.KI_CARDS": [[null, "Briefing mattutino con IA per il titolare", "Assistente", "Il briefing del mattino", "Cosa c'è oggi: orari di punta, prenotazioni non confermate, compleanni, perdite di ieri. Con un suggerimento su cosa fare."], [null, "Fotografare una fattura", "Riconoscimento immagini", "Fotografare le fatture", "Fattura del fornitore come foto o PDF. L'IA legge ogni riga e la abbina alle tue ricette."], [null, "Risposta a una recensione Google", "Scrittura", "Rispondere alle recensioni", "Ogni nuova recensione Google riceve una bozza di risposta adatta. Approvi con un tocco."], [null, "Dove si perdono soldi", "Report", "Dove si perdono soldi", "Sprechi, mancate presentazioni, differenze di cassa, pasti del personale: come importo in euro al mese, non come impressione."], [null, "Utile reale", "Report", "L'utile reale", "Cosa resta davvero a fine mese e cosa significa per ogni ora lavorata."], [null, "Tavoli e occupazione", "Pianificazione", "Tavoli e lista d'attesa", "Chi arriva quando, dove c'è posto, chi aspetta. Di più nella <a href=\"#tischplan\">pianta 3D dei tavoli</a>."]],
-"C.MODS": [["Software per ristoranti", "Attivo: prenotazione online con acconto, link per l'ospite e pianta 3D della sala. Prototipo: lista d'attesa, schedario ospiti, collegamento alla cassa TSE e report sugli utili.", null, "Prenotazioni attive a Essen, il resto prototipo", null], ["Ingrosso e artigianato", "Configuratore 3D, regole di verifica, distinte materiali e di taglio, portale rivenditori e acquisizione ordini con IA.", null, "In uso presso Terrasmarkt", null], ["Siti web", "Richieste con caricamento foto, WhatsApp, calcolatori e gallerie, collegati ai tuoi processi.", null, "In uso presso Premlux", null], ["CRM", "Storico cliente completo su una schermata, promemoria secondo il ritmo degli ordini, bacheca preventivi e assistente IA. <a href=\"#jtl\">Di più sul CRM</a>", null, "In uso presso Terrasmarkt", null], ["Contabilità per tutti", "Fotografa la ricevuta, PDF al commercialista, registrazione preparata. <a href=\"#buchhaltung\">Scopri di più</a>", null, "In sviluppo, cerchiamo aziende pilota", null], ["Chiosco e dettaglio", "Magazzino sul telefono, collegamento alla cassa, riordino dalla foto dello scaffale e dati di vendita.", null, "In sviluppo, cerchiamo aziende pilota", null], ["Parrucchiere e barbiere", "Appuntamenti online, scheda cliente, promemoria contro le poltrone vuote.", null, "In sviluppo, cerchiamo aziende pilota", null]],
-"C.MOD_OWN": ["Il tuo processo", "C'è qualcosa nella tua azienda che si fa a mano ogni giorno? Costruiamo il modulo giusto.", "Richiedi"],
-"C.PRIN": [["Integra, non sostituisce", "akilly non è un ERP. Trasforma messaggi, foto e voce in lavoro pronto da approvare e passa i dati a cassa, banca e DATEV."], ["Decidono le persone", "L'IA compila e propone. Nulla viene ordinato, registrato o pagato senza conferma."], ["Dati nell'UE", "Server nell'UE, accordo sul trattamento dei dati secondo il GDPR."], ["Senza reparto IT", "Funziona nel browser del telefono. Configuriamo tutto e formiamo il tuo team."], ["Nella tua lingua", "L'app si apre nella lingua del tuo telefono: tedesco, turco, inglese e arabo, altre in arrivo."]],
+"C.BK_FACTS": [
+[
+"Fatture elettroniche sotto controllo",
+"Dal 2025 le imprese in Germania devono poter ricevere fatture elettroniche e dal 2027 e 2028, gradualmente, anche emetterle. akilly legge direttamente XRechnung e ZUGFeRD. <a href=\"/it/e-rechnung/\">Guida alla fattura elettronica</a>"
+],
+[
+"Decidono le persone",
+"L'IA propone. Nulla viene registrato o inviato prima che tu o il tuo commercialista lo approviate."
+],
+[
+"Per ogni settore",
+"Chiosco, parrucchiere, artigiano o ristorante: le ricevute sono uguali ovunque. L'app si apre nella lingua del tuo telefono."
+]
+],
+"C.BK_STEPS": [
+[
+"Foto",
+"Fotografa scontrino, fattura o ricevuta con lo smartphone. Funziona anche con più pagine o come allegato e-mail.",
+"Acquisita in pochi secondi"
+],
+[
+"PDF",
+"akilly raddrizza l'immagine, la rende leggibile e la archivia come PDF. L'IA legge data, importo, aliquota IVA e fornitore.",
+"Sempre archiviata e leggibile"
+],
+[
+"Commercialista",
+"Con un tocco al tuo commercialista, raccolta mensilmente o subito, con passaggio a DATEV.",
+"Un tocco invece dei raccoglitori"
+],
+[
+"Contabilità",
+"La ricevuta viene preparata come registrazione: conto suggerito, imposta, pagata o aperta, riconciliata con la banca. Vale solo dopo l'approvazione.",
+"Meno digitazione"
+]
+],
+"C.BRANCHES[0]": {
+"l": "Ristorante e caffè",
+"today": [
+"Prenotazione online con acconto (carta, PayPal, bonifico)",
+"Link personale per l'ospite: confermare, scegliere il tavolo, disdire",
+"Pianta 3D della sala con assegnazione dei tavoli e prenotazioni telefoniche",
+"Testi WhatsApp che il tuo team invia con un tocco"
+],
+"adapt": [
+"Prenotazioni anche fuori dal Ramadan"
+],
+"dev": [
+"Lista d'attesa, schedario ospiti, collegamento alla cassa TSE, report sugli utili (prototipo)",
+"Contabilità per tutti"
+],
+"note": "Le prenotazioni sono attive in un ristorante a Essen. <a href=\"https://app.akilly.de/demo/gastro/\">Demo con dati di esempio</a>"
+},
+"C.BRANCHES[1]": {
+"l": "Asporto e panetteria",
+"today": [
+"Sito web con richiesta d'ordine e WhatsApp"
+],
+"adapt": [
+"Preordini con acconto, come le prenotazioni"
+],
+"dev": [
+"Ordini tramite QR, collegamento alla cassa (prototipo)",
+"Contabilità per tutti"
+],
+"note": "Adattiamo il software per ristoranti al ritiro e al banco. Un pacchetto pronto per l'asporto non esiste ancora."
+},
+"C.BRANCHES[2]": {
+"l": "Sala eventi e banchetti",
+"today": [],
+"adapt": [
+"Pianta 3D della sala con assegnazione dei tavoli",
+"Prenotazione con acconto",
+"Disposizione dei posti per matrimoni e feste"
+],
+"dev": [
+"Contabilità per tutti"
+],
+"note": ""
+},
+"C.BRANCHES[3]": {
+"l": "Commercio all'ingrosso",
+"today": [
+"Configuratore 3D con regole di verifica",
+"Distinte materiali e di taglio in PDF",
+"Portale rivenditori",
+"Acquisizione ordini con IA da testo, PDF, Excel, immagine e voce",
+"App per produzione e magazzino, collegamento all'ERP",
+"Lettura fatture in entrata, passaggio a DATEV, riconciliazione con la banca"
+],
+"adapt": [
+"Un configuratore per i tuoi prodotti e le tue regole",
+"Collegamento diretto al tuo JTL-Wawi",
+"CRM per richieste e preventivi"
+],
+"dev": [
+"Contabilità per tutti"
+],
+"note": "Attivo presso Terrasmarkt. <a href=\"https://terrasmarkt.de/planen/konfigurator/\" target=\"_blank\" rel=\"noopener\">Vedi il configuratore</a>"
+},
+"C.BRANCHES[4]": {
+"l": "Artigianato e installazione",
+"today": [
+"Sito web con richiesta tramite foto e WhatsApp"
+],
+"adapt": [
+"Configuratore e preventivi per i tuoi prodotti, ad es. finestre, porte, recinzioni",
+"Preparare lavori da un messaggio vocale o una foto",
+"Regole di verifica per misure e fattibilità"
+],
+"dev": [
+"Contabilità per tutti"
+],
+"note": "La tecnologia funziona già nel commercio all'ingrosso. Adattiamo regole e prodotti al tuo mestiere."
+},
+"C.BRANCHES[5]": {
+"l": "Parrucchiere, barbiere ed estetica",
+"today": [
+"Sito web con WhatsApp e galleria"
+],
+"adapt": [],
+"dev": [
+"Appuntamenti online",
+"Scheda cliente",
+"Promemoria contro le poltrone vuote",
+"Contabilità per tutti"
+],
+"note": "Cerchiamo aziende pilota."
+},
+"C.BRANCHES[6]": {
+"l": "Chiosco e commercio al dettaglio",
+"today": [
+"Sito web con WhatsApp"
+],
+"adapt": [],
+"dev": [
+"Gestione magazzino dal telefono",
+"Collegamento alla cassa",
+"Riordino dalla foto dello scaffale",
+"Contabilità per tutti"
+],
+"note": "Cerchiamo aziende pilota."
+},
+"C.BRANCHES[7]": {
+"l": "Servizi e ufficio",
+"today": [
+"Sito web con modulo di richiesta, caricamento foto e WhatsApp"
+],
+"adapt": [
+"Raccogliere e preparare automaticamente le richieste dai messaggi"
+],
+"dev": [
+"Contabilità per tutti"
+],
+"note": ""
+},
+"C.BRANCHES[8]": {
+"l": "Altro settore",
+"today": [
+"Sito web con richiesta e WhatsApp"
+],
+"adapt": [
+"Un modulo su misura per il tuo lavoro quotidiano"
+],
+"dev": [
+"Contabilità per tutti"
+],
+"note": "Per il tuo settore non c'è ancora un modulo pronto. Raccontaci cosa si fa a mano ogni giorno: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
+},
+"C.CFG_CUT": [
+"Pezzo",
+"Lunghezza",
+"Q.tà",
+[
+[
+"Grondaia, antracite",
+"6200 mm",
+"1"
+],
+[
+"Trave",
+"3500 mm",
+"4"
+],
+[
+"Montante",
+"2500 mm",
+"4"
+],
+[
+"Vetro VSG 8 mm trasparente",
+"2040 × 3450",
+"3"
+],
+[
+"Cuneo laterale",
+"3500 mm",
+"2"
+]
+]
+],
+"C.CFG_LIST": [
+"Progettazione 3D con forme speciali come trapezio, bovindo e forma a L, con pareti laterali, pareti scorrevoli, tende e LED",
+"Verifica automatica di larghezza dei campi, distanza tra i montanti e altezza di passaggio",
+"Schizzo quotato, distinta materiali e di taglio con codici articolo in PDF",
+"Ordini da testo, PDF, Excel, immagine o voce, anche in turco, polacco e russo",
+"Portale rivenditori in tedesco, turco e inglese, con chat, preventivo PDF e vista in realtà aumentata",
+"App per produzione e magazzino con schede di lavoro QR, collegata all'ERP (JTL)"
+],
+"C.CHAT": {
+"hello": "<p>Ciao, sono l'assistente automatico di akilly: non una persona e non un'IA che scrive liberamente. Rispondo solo con informazioni verificate. Da dove iniziamo?</p>",
+"back": "← Indietro",
+"lbl": {
+"today": "Cosa ottieni",
+"adapt": "Adattabile per te",
+"dev": "In sviluppo"
+},
+"start": [
+{
+"id": "today",
+"l": "Cosa sa fare akilly?"
+},
+{
+"id": "branches",
+"l": "Cosa c'è per il mio settore?"
+},
+{
+"id": "contact",
+"l": "Richiedi una chiamata"
+}
+],
+"after": [
+{
+"id": "branches",
+"l": "Altro settore"
+},
+{
+"id": "home",
+"l": "Panoramica"
+},
+{
+"id": "contact",
+"l": "Richiedi una chiamata"
+}
+],
+"a": {
+"home": "<p>Cosa vuoi sapere?</p>",
+"today": "<p>Ecco cosa ottieni con akilly:</p><ul><li><b>Ingrosso e artigianato:</b> portale rivenditori, configuratore 3D, ordini da testo, PDF, Excel e voce, app per produzione e magazzino, collegamento a JTL</li><li><b>Ristoranti:</b> prenotazione online con caparra, link per l'ospite, pianta della sala in 3D, lista d'attesa e schedario ospiti</li><li><b>Contabilità:</b> fotografare le ricevute, PDF al commercialista, lettura delle fatture elettroniche</li><li><b>Siti web</b> con richieste con foto, WhatsApp e calcolatori</li><li><b>IA</b> che capisce messaggi, foto e note vocali in molte lingue</li></ul>",
+"dev": "<p>Su cosa lavoriamo adesso, dichiarato onestamente <b>in sviluppo</b>:</p><ul><li><b>Contabilità per tutti:</b> foto della ricevuta → PDF → commercialista → registrazione. <a href=\"#buchhaltung\">Di più</a></li><li><b>Prototipo per ristoranti:</b> lista d'attesa, schedario ospiti, collegamento alla cassa TSE, report sugli utili (<a href=\"https://app.akilly.de/demo/gastro/\">demo</a>)</li><li><b>Chiosco e dettaglio:</b> magazzino, collegamento alla cassa, riordino dalla foto dello scaffale</li><li><b>Parrucchiere e barbiere:</b> appuntamenti online, scheda cliente, promemoria</li></ul><p>Non diamo date e cerchiamo aziende pilota.</p>",
+"branches": "<p>Qual è il tuo settore? Tocca o scrivilo semplicemente.</p>",
+"contact": "<p>Volentieri! 30 minuti, gratis e senza impegno:</p><ul><li><a href=\"mailto:info@akilly.de?subject=Call%20with%20akilly\">info@akilly.de</a></li><li><a href=\"tel:+4920644571335\">+49 2064 4571335</a></li></ul>",
+"fallback": "<p>Non ho una risposta verificata su questo. Scrivici a <a href=\"mailto:info@akilly.de\">info@akilly.de</a> oppure scegli un argomento:</p>"
+}
+},
+"C.CUST": [
+[
+"Terrasmarkt",
+"Commercio all'ingrosso, Dinslaken",
+"Portale rivenditori, configuratore 3D, acquisizione ordini con IA da testo, PDF, Excel e voce, app per produzione e magazzino, collegamento a JTL, preparazione dei documenti per la contabilità. Ci lavorano più di 60 rivenditori specializzati. L'inserimento di un ordine è sceso da 10–20 minuti a 1–2 e, grazie a chat e configuratore, i rivenditori telefonano meno.",
+null,
+"Vedi"
+],
+[
+"Premlux",
+"Coperture per terrazze, Renania Settentrionale-Vestfalia",
+"Sito web con richiesta tramite foto, WhatsApp, galleria di progetti e calcolatore delle zone di carico neve.",
+null,
+"Vedi"
+]
+],
+"C.FEED": [
+[
+"Messaggio vocale · Rivenditore",
+"Tetto 6,20 per 3,50, tre campi, antracite, vetro di sicurezza trasparente",
+null,
+"Ingrosso",
+[
+"620 × 350 cm",
+"RAL 7016",
+"VSG 8 mm",
+"Distinta di taglio pronta"
+]
+],
+[
+"Telefono · Ristorante",
+"Sabato sei persone alle 19, due bambini",
+null,
+"Ristorazione",
+[
+"Sab 19:00",
+"6 pers.",
+"Tavolo 18",
+"Conferma inviata"
+]
+],
+[
+"Foto · Fattura",
+"Fattura del grossista, 12 righe",
+null,
+"Ristorazione",
+[
+"12 righe lette",
+"Abbinate alle ricette"
+]
+],
+[
+"E-mail · Rivenditore",
+"Preventivo per tetto a lamelle 4 × 3 m con LED, grazie",
+null,
+"Ingrosso",
+[
+"400 × 300 cm",
+"LED",
+"Preventivo pronto"
+]
+],
+[
+"Google · Recensione",
+"2 stelle: 25 minuti di attesa",
+null,
+"Ristorazione",
+[
+"Risposta in bozza",
+"in attesa di approvazione"
+]
+],
+[
+"Messaggio vocale · Ospite",
+"Possiamo venire alle 19 invece che alle 20?",
+null,
+"Ristorazione",
+[
+"Spostato alle 19:00",
+"Tavolo libero",
+"Conferma inviata"
+]
+]
+],
+"C.FLOW_TABS": [
+[
+"In arrivo",
+"E-mail, PDF, Excel, foto, voce, telefono"
+],
+[
+"Capire",
+"L'IA legge testo, immagini e voce"
+],
+[
+"Verificare",
+"Regole, magazzino, capacità"
+],
+[
+"Confermare",
+"Un tocco dal team"
+],
+[
+"Fatto",
+"Ordine, cassa, pagamento, messaggio"
+]
+],
+"C.JTL_MODS": [
+[
+"Portale rivenditori e clienti",
+"Accesso, ordine rapido, prezzi rivenditore, stato di ordini e preventivi, consegna e spedizione, multilingue.",
+"Articoli, condizioni, giacenze e documenti arrivano da JTL; gli ordini finiscono in JTL.",
+"Articoli e prezzi da Excel o a mano; gli ordini arrivano come e-mail o PDF. Adattato per te."
+],
+[
+"Configuratore 3D",
+"Progettazione 3D secondo le regole di prodotto, regole di verifica, distinta pezzi e taglio, preventivo e piano di montaggio in PDF, link di condivisione, realtà aumentata.",
+"Prezzi e pezzi con i codici articolo JTL.",
+"Prezzi e pezzi dal tuo listino; impostato per famiglia di prodotti."
+],
+[
+"Ordini e chat con IA",
+"Bozze d'ordine da testo, PDF, Excel, immagine e voce; chat con i clienti; smistamento della posta e bozze di risposta. Approva una persona.",
+"La bozza viene abbinata agli articoli JTL e va in JTL dopo l'approvazione.",
+"La bozza resta in akilly ed esce come PDF o e-mail."
+],
+[
+"CRM e ufficio",
+"Storico cliente completo su una schermata, promemoria secondo il ritmo degli ordini, bacheca preventivi, assistente IA, profilo cliente appreso dalle e-mail, modelli, centro ordini, gestione rivenditori, newsletter.",
+"Clienti, ordini, fatture e pagamenti vengono letti da JTL.",
+"Con i tuoi dati su clienti e ordini. Adattato per te."
+],
+[
+"Produzione e magazzino",
+"Schede di lavoro QR, rilevazione dei tempi di produzione e di guida, lista di prelievo, stampa etichette.",
+"Le correzioni di giacenza vanno automaticamente in JTL.",
+"Senza magazzino o con un magazzino semplice. Adattato per te."
+],
+[
+"Acquisti",
+"Ordini ai fornitori, lettura di conferme d'ordine e bolle di consegna da una foto, approvazione del ricevimento merci.",
+"Il ricevimento merci con prezzo e giacenza va in JTL.",
+"Lettura e abbinamento dei documenti funzionano allo stesso modo; il ricevimento merci resta in akilly."
+],
+[
+"Preparazione contabile",
+"Lettura delle fatture in entrata (elettroniche e PDF), controllo di prezzo, IVA e doppioni, riconciliazione bancaria, libro cassa e pagamenti con carta, passaggio a DATEV e al commercialista.",
+"Fatture, pagamenti in contanti e con carta vengono abbinati ai documenti JTL.",
+"Documenti, banca e DATEV non richiedono JTL. Da qui nasce \"Contabilità per tutti\"."
+],
+[
+"Sito web e richieste",
+"Pagine prodotto, candidature rivenditori, richieste dei clienti finali, richieste tramite foto, guide.",
+"Le richieste possono essere collegate all'app per l'ufficio.",
+"Funziona in modo indipendente."
+]
+],
+"C.JTL_STATUS": "Con o senza JTL",
+"C.KI_CARDS": [
+[
+null,
+"Briefing mattutino con IA per il titolare",
+"Assistente",
+"Il briefing del mattino",
+"Cosa c'è oggi: orari di punta, prenotazioni non confermate, compleanni, perdite di ieri. Con un suggerimento su cosa fare."
+],
+[
+null,
+"Fotografare una fattura",
+"Riconoscimento immagini",
+"Fotografare le fatture",
+"Fattura del fornitore come foto o PDF. L'IA legge ogni riga e la abbina alle tue ricette."
+],
+[
+null,
+"Risposta a una recensione Google",
+"Scrittura",
+"Rispondere alle recensioni",
+"Ogni nuova recensione Google riceve una bozza di risposta adatta. Approvi con un tocco."
+],
+[
+null,
+"Dove si perdono soldi",
+"Report",
+"Dove si perdono soldi",
+"Sprechi, mancate presentazioni, differenze di cassa, pasti del personale: come importo in euro al mese, non come impressione."
+],
+[
+null,
+"Utile reale",
+"Report",
+"L'utile reale",
+"Cosa resta davvero a fine mese e cosa significa per ogni ora lavorata."
+],
+[
+null,
+"Tavoli e occupazione",
+"Pianificazione",
+"Tavoli e lista d'attesa",
+"Chi arriva quando, dove c'è posto, chi aspetta. Di più nella <a href=\"#tischplan\">pianta 3D dei tavoli</a>."
+]
+],
+"C.MODS": [
+[
+"Software per ristoranti",
+"Prenotazione online con caparra, link per l'ospite, pianta della sala in 3D, lista d'attesa, schedario ospiti, collegamento alla cassa e analisi dei profitti. <a href=\"/it/gastro/\">Scopri di più</a>",
+null,
+"Tavoli pieni, meno no-show",
+null
+],
+[
+"Ingrosso e artigianato",
+"Configuratore 3D, regole di controllo, liste materiali e di taglio, portale rivenditori e ricezione ordini con IA. <a href=\"/it/handel/\">Scopri di più</a>",
+null,
+"Un ordine in 1–2 minuti invece di 10–20",
+null
+],
+[
+"Contabilità",
+"Fotografa la ricevuta, PDF al commercialista, registrazione pronta, fatture elettroniche lette. <a href=\"/it/buchhaltung/\">Scopri di più</a>",
+null,
+"Mai più ricevute da cercare",
+null
+],
+[
+"CRM",
+"Tutta la storia del cliente in una schermata, promemoria in base al ritmo degli ordini, bacheca preventivi e assistente IA.",
+null,
+"Nessun cliente dimenticato",
+null
+],
+[
+"Siti web",
+"Richieste con caricamento foto, WhatsApp, calcolatori e gallerie, collegati ai tuoi processi.",
+null,
+"Le richieste arrivano complete",
+null
+],
+[
+"Chiosco e commercio al dettaglio",
+"Magazzino sullo smartphone, collegamento alla cassa, riordino da una foto dello scaffale e dati di vendita.",
+null,
+"Scaffali pieni senza scartoffie",
+null
+],
+[
+"Parrucchiere e barbiere",
+"Appuntamenti online, scheda cliente e promemoria via WhatsApp.",
+null,
+"Meno poltrone vuote",
+null
+]
+],
+"C.MOD_OWN": [
+"Il tuo processo",
+"C'è qualcosa nella tua azienda che si fa a mano ogni giorno? Costruiamo il modulo giusto.",
+"Richiedi"
+],
+"C.PRIN": [
+[
+"Integra, non sostituisce",
+"akilly non è un ERP. Trasforma messaggi, foto e voce in lavoro pronto da approvare e passa i dati a cassa, banca e DATEV."
+],
+[
+"Decidono le persone",
+"L'IA compila e propone. Nulla viene ordinato, registrato o pagato senza conferma."
+],
+[
+"Dati nell'UE",
+"Server nell'UE, accordo sul trattamento dei dati secondo il GDPR."
+],
+[
+"Senza reparto IT",
+"Funziona nel browser del telefono. Configuriamo tutto e formiamo il tuo team."
+],
+[
+"Nella tua lingua",
+"L'app si apre nella lingua del tuo telefono: tedesco, turco, inglese e arabo, altre in arrivo."
+]
+],
 "C.SEASON": "<p class=\"season\" data-until=\"2027-03-10\">🌙 Modulo stagionale fino alla fine del Ramadan: prenotazione dell'iftar con acconto. <a href=\"https://app.akilly.de/demo/\">Vedi</a></p>",
-"C.STEPS": [{"t": "In arrivo: i clienti scrivono come sempre", "p": "Nessuno deve imparare una nuova app. I messaggi arrivano dove arrivano già oggi.", "a": ["<div class=\"msg\">Tetto 6,20 per 3,50, tre campi, antracite, vetro di sicurezza trasparente, due cunei laterali. Consegna 46539.</div>", "<span class=\"chip\">E-mail</span><span class=\"chip\">Messaggio vocale 0:14</span>"], "b": ["<div class=\"msg\">Sabato sei persone alle 19, due bambini, uno festeggia il compleanno.</div>", "<span class=\"chip\">Telefono</span><span class=\"chip\">Link ospite</span>"]}, {"t": "Capire: l'IA legge con te", "p": "Testi, foto, PDF e registrazioni vocali diventano campi chiari, in qualsiasi lingua.", "a": ["<span class=\"chip\">Larghezza 620 cm</span><span class=\"chip\">Profondità 350 cm</span><span class=\"chip\">3 campi</span><span class=\"chip\">RAL 7016</span><span class=\"chip\">VSG 8 mm</span><span class=\"chip\">2 cunei laterali</span><span class=\"chip\">CAP 46539</span>"], "b": ["<span class=\"chip\">Sabato 19:00</span><span class=\"chip\">6 persone</span><span class=\"chip\">2 bambini</span><span class=\"chip\">Compleanno</span>"]}, {"t": "Verificare: regole, non sensazioni", "p": "Prima che qualcosa valga, akilly controlla le regole della tua azienda.", "a": ["<span class=\"chip ok\">Distanza montanti OK</span><span class=\"chip ok\">Altezza di passaggio 2,20 m</span><span class=\"chip warn\">Larghezza campo al limite</span><span class=\"chip ok\">Costi di consegna calcolati</span>"], "b": ["<span class=\"chip ok\">Tavolo 18 libero</span><span class=\"chip ok\">2 seggioloni disponibili</span><span class=\"chip warn\">L'ospite ha 1 mancata presentazione</span>"]}, {"t": "Confermare: un tocco dal team", "p": "L'IA non decide nulla da sola. Il tuo team vede tutto a colpo d'occhio e approva.", "a": ["<span class=\"chip\">Il rivenditore controlla la distinta</span><span class=\"chip ok\">Ordina</span>"], "b": ["<span class=\"chip\">Il servizio vede la proposta</span><span class=\"chip ok\">Tavolo 18 assegnato</span>"]}, {"t": "Fatto: il resto è pronto", "p": "Ordine, pagamento e messaggio sono pronti. Tutto ciò che esce, il tuo team lo invia con un tocco.", "a": ["<span class=\"chip ok\">Ordine in magazzino</span><span class=\"chip ok\">PDF di taglio</span><span class=\"chip ok\">Data di consegna dopo l'acconto</span>"], "b": ["<span class=\"chip ok\">Conferma WhatsApp con un tocco</span><span class=\"chip ok\">Promemoria preparato</span><span class=\"chip ok\">Candelina per il dolce annotata</span>"]}],
+"C.STEPS": [
+{
+"t": "In arrivo: i clienti scrivono come sempre",
+"p": "Nessuno deve imparare una nuova app. I messaggi arrivano dove arrivano già oggi.",
+"a": [
+"<div class=\"msg\">Tetto 6,20 per 3,50, tre campi, antracite, vetro di sicurezza trasparente, due cunei laterali. Consegna 46539.</div>",
+"<span class=\"chip\">E-mail</span><span class=\"chip\">Messaggio vocale 0:14</span>"
+],
+"b": [
+"<div class=\"msg\">Sabato sei persone alle 19, due bambini, uno festeggia il compleanno.</div>",
+"<span class=\"chip\">Telefono</span><span class=\"chip\">Link ospite</span>"
+]
+},
+{
+"t": "Capire: l'IA legge con te",
+"p": "Testi, foto, PDF e registrazioni vocali diventano campi chiari, in qualsiasi lingua.",
+"a": [
+"<span class=\"chip\">Larghezza 620 cm</span><span class=\"chip\">Profondità 350 cm</span><span class=\"chip\">3 campi</span><span class=\"chip\">RAL 7016</span><span class=\"chip\">VSG 8 mm</span><span class=\"chip\">2 cunei laterali</span><span class=\"chip\">CAP 46539</span>"
+],
+"b": [
+"<span class=\"chip\">Sabato 19:00</span><span class=\"chip\">6 persone</span><span class=\"chip\">2 bambini</span><span class=\"chip\">Compleanno</span>"
+]
+},
+{
+"t": "Verificare: regole, non sensazioni",
+"p": "Prima che qualcosa valga, akilly controlla le regole della tua azienda.",
+"a": [
+"<span class=\"chip ok\">Distanza montanti OK</span><span class=\"chip ok\">Altezza di passaggio 2,20 m</span><span class=\"chip warn\">Larghezza campo al limite</span><span class=\"chip ok\">Costi di consegna calcolati</span>"
+],
+"b": [
+"<span class=\"chip ok\">Tavolo 18 libero</span><span class=\"chip ok\">2 seggioloni disponibili</span><span class=\"chip warn\">L'ospite ha 1 mancata presentazione</span>"
+]
+},
+{
+"t": "Confermare: un tocco dal team",
+"p": "L'IA non decide nulla da sola. Il tuo team vede tutto a colpo d'occhio e approva.",
+"a": [
+"<span class=\"chip\">Il rivenditore controlla la distinta</span><span class=\"chip ok\">Ordina</span>"
+],
+"b": [
+"<span class=\"chip\">Il servizio vede la proposta</span><span class=\"chip ok\">Tavolo 18 assegnato</span>"
+]
+},
+{
+"t": "Fatto: il resto è pronto",
+"p": "Ordine, pagamento e messaggio sono pronti. Tutto ciò che esce, il tuo team lo invia con un tocco.",
+"a": [
+"<span class=\"chip ok\">Ordine in magazzino</span><span class=\"chip ok\">PDF di taglio</span><span class=\"chip ok\">Data di consegna dopo l'acconto</span>"
+],
+"b": [
+"<span class=\"chip ok\">Conferma WhatsApp con un tocco</span><span class=\"chip ok\">Promemoria preparato</span><span class=\"chip ok\">Candelina per il dolce annotata</span>"
+]
+}
+],
 "C.T.meta_title": "akilly · Software con IA per piccole e medie imprese",
-"C.T.meta_desc": "Ordini, prenotazioni e ricevute via messaggio, telefono, foto o voce: akilly capisce, verifica e prepara. Pianta 3D dei tavoli, configuratore, contabilità in sviluppo. Server nell'UE.",
+"C.T.meta_desc": "Ordini, prenotazioni e ricevute via messaggio, telefono, foto o voce: akilly li capisce, li controlla e li prepara. Pianta dei tavoli in 3D, configuratore, contabilità con una foto. Server nell'UE.",
 "C.T.skip": "Vai al contenuto",
 "C.T.nav_label": "Menu principale",
 "C.T.nav_flow": "Come funziona",
@@ -68,14 +756,14 @@
 "C.T.hero_sub": "Ordini, prenotazioni e richieste arrivano come messaggi, PDF, file Excel, foto, messaggi vocali o per telefono. akilly capisce, verifica e prepara tutto. Il tuo team deve solo confermare.",
 "C.T.hero_cta1": "Chiedi all'assistente",
 "C.T.hero_cta2": "Come funziona",
-"C.T.hero_proof": "In uso ogni giorno presso il grossista <b>Terrasmarkt</b> con oltre 60 rivenditori specializzati e presso <b>Premlux</b>, e attivo in un ristorante a Essen.",
+"C.T.hero_proof": "Funziona nel browser su qualsiasi smartphone. Server nell'UE. Configuriamo tutto noi e formiamo il tuo team.",
 "C.T.feed_label": "Esempio: i messaggi in arrivo vengono riconosciuti automaticamente",
 "C.T.feed_today": "In arrivo oggi · esempi",
 "C.T.flow_h": "Come lavora akilly",
 "C.T.flow_p": "Cinque passi, sempre uguali, che si tratti di un ordine di un tetto o della prenotazione di un tavolo. L'IA legge e calcola, la decisione resta al tuo team.",
 "C.T.ki_h": "L'IA nelle nostre app",
-"C.T.ki_p": "Schermate del nostro prototipo per ristoranti con dati di esempio. Queste funzioni sono in sviluppo; oggi sono attive la prenotazione con acconto e la pianta 3D della sala.",
-"C.T.t3_eyebrow": "Attivo in un ristorante a Essen",
+"C.T.ki_p": "L'IA lavora in background: legge le fatture, risponde alle recensioni, ogni mattina ti mostra cosa ti aspetta e calcola quanto resta davvero a fine mese.",
+"C.T.t3_eyebrow": "Software per ristoranti",
 "C.T.t3_h": "La pianta 3D dei tavoli",
 "C.T.t3_p": "La tua sala come modello 3D, direttamente nel browser. Team e ospiti vedono subito quale tavolo è libero e lo assegnano con un tocco.",
 "C.T.t3_legend_label": "Colori nella pianta",
@@ -85,13 +773,12 @@
 "C.T.t3_img1_cap": "Team: l'intera sala in 3D, con aree e stato dei pagamenti",
 "C.T.t3_img2_alt": "Vista dell'ospite: orario scelto, miglior tavolo suggerito, scelta in 3D",
 "C.T.t3_img2_cap": "Ospiti: viene suggerito un tavolo, oppure lo scelgono in 3D",
-"C.T.bk_badge": "In sviluppo",
+"C.T.bk_badge": "Contabilità",
 "C.T.bk_h": "Contabilità per tutti",
 "C.T.bk_lead": "Fotografa la ricevuta, fatto. akilly la trasforma in un PDF pulito, la invia al tuo commercialista e prepara la registrazione. Per ogni azienda, dal chiosco all'artigiano.",
-"C.T.bk_status_h": "Stato onesto: stiamo costruendo questo modulo proprio ora.",
-"C.T.bk_status_p": "Il nucleo funziona già ogni giorno presso il grossista Terrasmarkt: lettura delle fatture in entrata, passaggio a DATEV e riconciliazione con la banca. Con JTL la chiusura mensile richiede lì un giorno invece di due–quattro. Funziona con o senza JTL. La novità è la versione per ogni azienda, con la foto della ricevuta dal telefono. Cerchiamo aziende pilota che vogliano contribuire fin dal primo giorno.",
-"C.T.bk_mail_subject": "Bookkeeping%20pilot",
-"C.T.bk_cta": "Diventa azienda pilota",
+"C.T.bk_status_h": "Cosa ci guadagni",
+"C.T.bk_status_p": "Basta scatola delle ricevute: ogni ricevuta è acquisita in pochi secondi, archiviata in modo leggibile e arriva al tuo commercialista. Le fatture in entrata vengono lette, riconciliate con la banca e passate a DATEV. La chiusura mensile si accorcia molto e non cerchi mai più una ricevuta.",
+"C.T.bk_cta": "Richiedi una chiamata",
 "C.T.bk_anim_title": "Aggiungi ricevuta",
 "C.T.bk_anim_shop": "CANCELLERIA ESEMPIO",
 "C.T.bk_anim_l1": "Carta per stampante",
@@ -103,10 +790,10 @@
 "C.T.bk_anim_r2": "Importo",
 "C.T.bk_anim_r3": "Aliquota IVA",
 "C.T.bk_anim_send": "Invia al commercialista",
-"C.T.bk_anim_cap": "Vista concettuale con dati di esempio, non un prodotto finito",
+"C.T.bk_anim_cap": "Vista di esempio con dati di prova",
 "C.T.bk_note": "akilly non sostituisce il commercialista. Il software prepara; tu o il tuo commercialista verificate e approvate.",
 "C.T.cfg_h": "Il configuratore per coperture da terrazza",
-"C.T.cfg_p": "Sviluppato per Terrasmarkt e i suoi rivenditori. Progettare in 3D nel browser, ordinare a qualsiasi ora, anche via messaggio.",
+"C.T.cfg_p": "I tuoi rivenditori e clienti progettano in 3D nel browser e ordinano 24 ore su 24, anche via messaggio. Ogni progetto viene controllato automaticamente.",
 "C.T.cfg_cta": "Vedi il configuratore",
 "C.T.cfg_svg_label": "Illustrazione: copertura da terrazza con tre campi e distinta di taglio",
 "C.T.cfg_svg_ok": "Distanze verificate ✓",
@@ -115,7 +802,7 @@
 "C.T.mods_p": "Singolarmente o come pacchetto completo. Configuriamo tutto e formiamo il tuo team.",
 "C.T.chat_eyebrow": "Chiedici",
 "C.T.chat_h": "Cosa può fare akilly per la tua azienda?",
-"C.T.chat_p": "Il nostro assistente mostra cosa funziona già oggi, cosa possiamo adattare al tuo settore e cosa stiamo costruendo. Basta un tocco, oppure scrivi liberamente.",
+"C.T.chat_p": "Il nostro assistente mostra cosa può fare akilly per il tuo settore e cosa ci guadagni. Basta toccare, oppure scrivi liberamente.",
 "C.T.chat_groups_label": "Settori",
 "C.T.chat_name": "Assistente akilly",
 "C.T.chat_sub": "Risponde subito, da informazioni verificate",
@@ -125,12 +812,12 @@
 "C.T.chat_placeholder": "ad es. ho una panetteria",
 "C.T.chat_send": "Invia",
 "C.T.fab": "Domande?",
-"C.T.cust_h": "Progetti di riferimento",
+"C.T.cust_h": "Referenze",
 "C.T.cust_th1": "Progetto",
 "C.T.cust_th2": "Settore",
 "C.T.cust_th3": "Cosa funziona",
 "C.T.cust_th4": "Sito web",
-"C.T.cust_more": "Inoltre la nostra prenotazione online con acconto, link per l'ospite e pianta 3D della sala è attiva in un ristorante a Essen. Altre funzioni per ristoranti le mostriamo come prototipo: <a href=\"https://app.akilly.de/demo/gastro/\">Vedi la demo con dati di esempio</a>",
+"C.T.cust_more": "Inoltre un ristorante a Essen lavora con la prenotazione online con caparra, il link per l'ospite e la pianta della sala in 3D di akilly.",
 "C.T.prin_h": "Come usiamo l'IA",
 "C.T.end_h": "Cosa deve fare akilly per te?",
 "C.T.end_p": "Una chiamata di 30 minuti, gratuita e senza impegno.",
@@ -138,9 +825,9 @@
 "C.T.footer_copy": "© 2026 akilly, un servizio di Terras Vertriebs- und Marketing GmbH · Dieselstraße 25, 46539 Dinslaken, Germania",
 "C.T.footer_privacy": "Privacy (in tedesco)",
 "C.T.nav_jtl": "Per JTL",
-"C.T.jtl_eyebrow": "In uso presso il grossista Terrasmarkt",
+"C.T.jtl_eyebrow": "Per commercio all'ingrosso e artigianato",
 "C.T.jtl_h": "Moduli collaudati sul campo. Con o senza JTL.",
-"C.T.jtl_p": "Ciò che funziona ogni giorno presso Terrasmarkt lo offriamo come otto moduli singoli. Lì funzionano tutti oggi con JTL-Wawi: se usi JTL, siamo i più rapidi. Continui a ordinare, gestire il magazzino e registrare in JTL; akilly prepara il lavoro da messaggi, foto e voce. Senza JTL adattiamo gli stessi moduli ai tuoi processi. Da Terrasmarkt l'inserimento di un ordine è sceso da 10–20 minuti a 1–2.",
+"C.T.jtl_p": "Otto moduli, singoli o insieme. Se usi JTL-Wawi ci colleghiamo direttamente: continui a ordinare, gestire il magazzino e registrare in JTL, mentre akilly prepara il lavoro da messaggi, foto e voce. Senza JTL adattiamo gli stessi moduli ai tuoi processi. Da 10–20 minuti di inserimento per ordine a 1–2.",
 "C.T.jtl_q": "Usi JTL-Wawi?",
 "C.T.jtl_yes": "Sì, con JTL",
 "C.T.jtl_no": "No, senza JTL",
@@ -149,36 +836,152 @@
 "C.T.jtl_cta": "Parliamo della combinazione giusta",
 "C.T.jtl_mail_subject": "Modules%20with%20JTL",
 "C.T.jtl_note": "JTL e JTL-Wawi sono marchi di JTL-Software-GmbH. akilly è un'offerta indipendente.",
-"C.T3_FEATS": [[null, "Vero 3D nel browser", "Ruota, guarda dall'alto, ingrandisci. Funziona su qualsiasi telefono recente, senza installare app."], [null, "Colori, non elenchi", "Libero, occupato, misura sbagliata per il gruppo, acconto aperto o pagato: tutto visibile subito."], [null, "Gli ospiti scelgono", "Scegli l'orario, i tavoli adatti si illuminano, tocca quello che vuoi. Oppure accetta il suggerimento."], [null, "Clienti senza prenotazione e telefono", "Il team inserisce le prenotazioni telefoniche e assegna i tavoli direttamente nella pianta."], [null, "Area per area", "Mostra da sola la terrazza, la fila delle finestre o l'area famiglie, e chiudi le aree a seconda della stagione."], [null, "La tua sala, ricostruita", "Da foto o da un video l'IA crea una bozza della tua sala. Tu la controlli, la correggi e la salvi."]],
-"C.T3_LEGEND": [[null, "libero"], [null, "occupato"], [null, "acconto aperto"], [null, "pagato"], [null, "selezionato"]],
-"C.TOPICS[0]": "<p>Usi <b>JTL-Wawi</b>? Allora colleghiamo i nostri moduli direttamente: acquisizione ordini con IA, portale rivenditori, configuratore 3D, app per produzione e magazzino e contabilità (fatture in entrata → DATEV → riconciliazione bancaria). Così funziona da Terrasmarkt. Senza JTL adattiamo gli stessi moduli ai tuoi processi. <a href=\"#jtl\">Vedi le combinazioni</a></p>",
-"C.TOPICS[1]": "<p>Sì. Il nostro <b>CRM</b> funziona da Terrasmarkt con JTL: storico cliente completo su una schermata, promemoria secondo il ritmo degli ordini, bacheca preventivi, assistente IA e profili cliente appresi dalle e-mail. Senza JTL lo adattiamo ai tuoi dati. Parliamo di ciò che ti serve in una chiamata. <a href=\"#kontakt\">Contatto</a></p>",
+"C.T3_FEATS": [
+[
+null,
+"Vero 3D nel browser",
+"Ruota, guarda dall'alto, ingrandisci. Funziona su qualsiasi telefono recente, senza installare app."
+],
+[
+null,
+"Colori, non elenchi",
+"Libero, occupato, misura sbagliata per il gruppo, acconto aperto o pagato: tutto visibile subito."
+],
+[
+null,
+"Gli ospiti scelgono",
+"Scegli l'orario, i tavoli adatti si illuminano, tocca quello che vuoi. Oppure accetta il suggerimento."
+],
+[
+null,
+"Clienti senza prenotazione e telefono",
+"Il team inserisce le prenotazioni telefoniche e assegna i tavoli direttamente nella pianta."
+],
+[
+null,
+"Area per area",
+"Mostra da sola la terrazza, la fila delle finestre o l'area famiglie, e chiudi le aree a seconda della stagione."
+],
+[
+null,
+"La tua sala, ricostruita",
+"Da foto o da un video l'IA crea una bozza della tua sala. Tu la controlli, la correggi e la salvi."
+]
+],
+"C.T3_LEGEND": [
+[
+null,
+"libero"
+],
+[
+null,
+"occupato"
+],
+[
+null,
+"acconto aperto"
+],
+[
+null,
+"pagato"
+],
+[
+null,
+"selezionato"
+]
+],
+"C.TOPICS[0]": "<p>Usi <b>JTL-Wawi</b>? Allora colleghiamo direttamente i nostri moduli: ricezione ordini con IA, portale rivenditori, configuratore 3D, app per produzione e magazzino e contabilità (fatture in entrata → DATEV → riconciliazione bancaria). Senza JTL adattiamo gli stessi moduli ai tuoi processi. <a href=\"#jtl\">Vedi le combinazioni</a></p>",
+"C.TOPICS[1]": "<p>Sì. Il <b>CRM</b> di akilly mostra tutta la storia del cliente in una schermata, ti ricorda in base al ritmo degli ordini, ha una bacheca preventivi e un assistente IA e impara i profili dei clienti dalle e-mail. Con JTL o con i tuoi dati. <a href=\"#kontakt\">Contatto</a></p>",
 "C.TOPICS[2]": "<p>La <b>pianta 3D dei tavoli</b> mostra la tua sala nel browser: ruota, ingrandisci, i tavoli liberi si illuminano. Gli ospiti scelgono da soli, il team assegna i clienti senza prenotazione e le prenotazioni telefoniche direttamente nella pianta. <a href=\"#tischplan\">Di più</a> · <a href=\"https://app.akilly.de/demo/gastro/\">Demo</a></p>",
-"C.TOPICS[3]": "<p><b>Contabilità per tutti</b> è <b>in sviluppo</b>: fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
+"C.TOPICS[3]": "<p><b>Contabilità con una foto:</b> fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. akilly legge direttamente le fatture elettroniche. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
 "C.TOPICS[4]": "<p>Il costo di akilly dipende da quali processi configuriamo per te. Ne parliamo in una chiamata e ricevi un preventivo chiaro. <a href=\"mailto:info@akilly.de?subject=Quote\">Richiedi un preventivo</a></p>",
 "C.TOPICS[5]": "<p>akilly volutamente <b>non è un ERP</b> che sostituisce tutto. Il suo punto di forza: trasformare richieste sparse da messaggi, foto e voce in lavoro che il tuo team approva con un tocco. Passa i dati alla cassa, alla banca e a DATEV che già usi.</p>",
-"C.TOPICS[6]": "<p>Server nell'UE, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR (in tedesco). L'IA propone soltanto, decidono le persone. <a href=\"/datenschutz.html\">Privacy (in tedesco)</a></p>",
+"C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA si limita a proporre, decidono le persone. <a href=\"/it/sicherheit/\">Sicurezza e protezione dei dati</a></p>",
 "C.TOPICS[7]": "<p>L'app si apre nella lingua del tuo telefono: tedesco, turco, inglese e arabo. L'IA capisce messaggi e messaggi vocali in molte lingue.</p>",
 "C.TOPICS[8]": "<p>I clienti scrivono come sempre: testo, PDF, Excel, foto o messaggio vocale. Il tuo team invia testi WhatsApp pronti con un tocco. akilly legge con te, li trasforma in campi chiari e il tuo team conferma con un tocco. <a href=\"#ablauf\">Come funziona</a></p>",
 "C.TOPICS[9]": "<p>I pagamenti con carta (Stripe), PayPal o bonifico vanno <b>direttamente alla tua azienda</b>. akilly non trattiene mai denaro. Gli acconti sono facoltativi e disattivabili; la cassa li registra come acconti.</p>",
-"C.TOPICS[10]": "<p>akilly non vende una propria cassa. L'obiettivo è collegare la tua cassa TSE esistente (oggi un prototipo nella demo); lì gli acconti vengono registrati come acconti.</p>",
-"C.TOPICS[11]": "<p>Realizziamo siti web collegati ai tuoi processi: richieste con caricamento foto, WhatsApp, calcolatori e gallerie. Esempio: <a href=\"https://www.premlux.de/\" target=\"_blank\" rel=\"noopener\">Premlux</a></p>",
-"C.TOPICS[12]": "<p>Il configuratore 3D funziona da Terrasmarkt: progettazione in 3D, verifiche automatiche, distinta di taglio in PDF. <a href=\"#konfigurator\">Di più</a></p>",
-"C.UI": {"found": "{n} riconosciuti", "exA": "Ingrosso: ordine di un tetto", "exB": "Ristorante: prenotazione"},
-"PG.FEED_BK": [["Foto · Scontrino", "Cash & carry, 3 articoli", null, "Ricevuta", ["12/12/2026", "40,50 €", "19 %", "PDF creato"]], ["E-mail · Fornitore", "Fattura in PDF allegata", null, "Fattura", ["Getränke Müller", "318,00 €", "19 %", "al commercialista"]], ["Foto · Scontrino carburante", "Distributore, gasolio", null, "Ricevuta", ["11/12/2026", "62,40 €", "19 %", "registrazione preparata"]]],
-"PG.P.home": {"hero_h1": "Da ogni messaggio, un ordine pronto."},
-"PG.P.gastro": {"meta_title": "Software per ristoranti con IA · Prenotazioni, pianta 3D dei tavoli · akilly", "meta_desc": "Prenotazioni per telefono, WhatsApp o messaggio vocale: akilly le inserisce, il tuo team conferma. Prenotazione online con acconto e pianta 3D dei tavoli, attive in un ristorante a Essen.", "hero_eyebrow": "Ristorazione", "hero_h1": "Software per ristoranti che capisce le richieste.", "hero_sub": "Le prenotazioni arrivano per telefono, WhatsApp o messaggio vocale. akilly legge data, ora e numero di persone, suggerisce un tavolo nella pianta 3D e prepara la risposta. Il tuo team conferma con un tocco.", "hero_proof": "Attivo in un ristorante a Essen: prenotazione online con acconto, link per l'ospite e pianta 3D della sala."},
-"PG.P.handel": {"meta_title": "Software per ingrosso e artigianato · Ordini con IA, JTL · akilly", "meta_desc": "I rivenditori ordinano con messaggio vocale, e-mail o portale. akilly verifica misure e regole, crea distinte materiali e di taglio e le passa a JTL o al tuo sistema. In uso presso Terrasmarkt.", "hero_eyebrow": "Ingrosso e artigianato", "hero_h1": "Arriva la richiesta, esce l'ordine verificato.", "hero_sub": "Rivenditori e clienti ordinano con messaggio vocale, e-mail, foto o portale. akilly legge misure e varianti, le verifica secondo le tue regole e crea distinte materiali e di taglio. Con o senza JTL.", "hero_proof": "In uso ogni giorno presso il grossista <b>Terrasmarkt</b> con oltre 60 rivenditori e presso <b>Premlux</b>."},
-"PG.P.buchhaltung": {"meta_title": "Contabilità con una foto · Ricevute al commercialista · akilly", "meta_desc": "Fotografa la ricevuta: akilly crea un PDF pulito, lo invia al tuo commercialista e prepara la registrazione. In sviluppo, cerchiamo aziende pilota.", "hero_eyebrow": "Contabilità · in sviluppo", "hero_h1": "Fotografa la ricevuta. Al resto pensa akilly.", "hero_sub": "La foto diventa un PDF pulito. akilly legge data, importo e aliquota IVA, invia la ricevuta al tuo commercialista e prepara la registrazione. Cassa, banca e DATEV restano come sono.", "hero_proof": "Per chiarezza: questa funzione è in sviluppo. Cerchiamo aziende pilota, dal chiosco all'artigiano."},
+"C.TOPICS[10]": "<p>akilly non vende una propria cassa. Colleghiamo la tua cassa esistente con TSE; lì le caparre vengono registrate come caparre.</p>",
+"C.TOPICS[11]": "<p>Realizziamo siti web collegati ai tuoi processi: richieste con caricamento foto, WhatsApp, calcolatori e gallerie. Trovi esempi tra le nostre <a href=\"/it/referenzen/\">referenze</a>.</p>",
+"C.TOPICS[12]": "<p>Con il configuratore 3D rivenditori e clienti progettano in 3D nel browser; akilly controlla automaticamente e crea la lista di taglio in PDF. <a href=\"#konfigurator\">Di più</a></p>",
+"C.UI": {
+"found": "{n} riconosciuti",
+"exA": "Ingrosso: ordine di un tetto",
+"exB": "Ristorante: prenotazione"
+},
+"PG.FEED_BK": [
+[
+"Foto · Scontrino",
+"Cash & carry, 3 articoli",
+null,
+"Ricevuta",
+[
+"12/12/2026",
+"40,50 €",
+"19 %",
+"PDF creato"
+]
+],
+[
+"E-mail · Fornitore",
+"Fattura in PDF allegata",
+null,
+"Fattura",
+[
+"Getränke Müller",
+"318,00 €",
+"19 %",
+"al commercialista"
+]
+],
+[
+"Foto · Scontrino carburante",
+"Distributore, gasolio",
+null,
+"Ricevuta",
+[
+"11/12/2026",
+"62,40 €",
+"19 %",
+"registrazione preparata"
+]
+]
+],
+"PG.P.home": {
+"hero_h1": "Da ogni messaggio, un ordine pronto."
+},
+"PG.P.gastro": {
+"meta_title": "Software per ristoranti con IA · Prenotazioni, pianta 3D dei tavoli · akilly",
+"meta_desc": "Prenotazioni per telefono, WhatsApp o nota vocale: akilly le inserisce, il tuo team conferma. Prenotazione online con caparra, pianta dei tavoli in 3D, lista d'attesa e analisi dei profitti.",
+"hero_eyebrow": "Ristorazione",
+"hero_h1": "Software per ristoranti che capisce le richieste.",
+"hero_sub": "Le prenotazioni arrivano per telefono, WhatsApp o messaggio vocale. akilly legge data, ora e numero di persone, suggerisce un tavolo nella pianta 3D e prepara la risposta. Il tuo team conferma con un tocco.",
+"hero_proof": "Prenotazione online con caparra, link per l'ospite e pianta della sala in 3D in un'unica app, su qualsiasi smartphone."
+},
+"PG.P.handel": {
+"meta_title": "Software per ingrosso e artigianato · Ordini con IA, JTL · akilly",
+"meta_desc": "I rivenditori ordinano via nota vocale, e-mail o portale. akilly controlla misure e regole, crea liste materiali e di taglio e le passa a JTL o al tuo sistema.",
+"hero_eyebrow": "Ingrosso e artigianato",
+"hero_h1": "Arriva la richiesta, esce l'ordine verificato.",
+"hero_sub": "Rivenditori e clienti ordinano con messaggio vocale, e-mail, foto o portale. akilly legge misure e varianti, le verifica secondo le tue regole e crea distinte materiali e di taglio. Con o senza JTL.",
+"hero_proof": "Con o senza JTL-Wawi. I tuoi rivenditori ordinano 24 ore su 24, anche la sera e nel fine settimana."
+},
+"PG.P.buchhaltung": {
+"meta_title": "Contabilità con una foto · Ricevute al commercialista · akilly",
+"meta_desc": "Fotografa una ricevuta: akilly crea un PDF pulito, lo invia al tuo commercialista e prepara la registrazione. Fatture elettroniche incluse.",
+"hero_eyebrow": "Contabilità",
+"hero_h1": "Fotografa la ricevuta. Al resto pensa akilly.",
+"hero_sub": "La foto diventa un PDF pulito. akilly legge data, importo e aliquota IVA, invia la ricevuta al tuo commercialista e prepara la registrazione. Cassa, banca e DATEV restano come sono.",
+"hero_proof": "Per ogni attività, dal chiosco all'artigiano. Il tuo commercialista resta il tuo commercialista."
+},
 "PG.X.nav_gastro": "Ristorazione",
 "PG.X.nav_handel": "Ingrosso e artigianato",
 "PG.X.nav_bk2": "Contabilità",
 "PG.X.nav_home": "Home",
 "PG.X.zg_h": "Per chi è akilly?",
 "PG.X.zg_more": "Scopri",
-"PG.X.zg_gastro": "Prenotazioni per telefono e WhatsApp, pianta 3D dei tavoli, acconti. Attivo a Essen.",
-"PG.X.zg_handel": "Ordini con IA, configuratore, portale rivenditori, con o senza JTL. In uso presso Terrasmarkt.",
-"PG.X.zg_bk": "Fotografa la ricevuta, PDF al commercialista. In sviluppo, cerchiamo aziende pilota.",
+"PG.X.zg_gastro": "Prenotazioni per telefono e WhatsApp, pianta dei tavoli in 3D, caparre. Tavoli pieni, meno no-show.",
+"PG.X.zg_handel": "Ricezione ordini con IA, configuratore, portale rivenditori, con o senza JTL. Un ordine in 1–2 minuti.",
+"PG.X.zg_bk": "Fotografa la ricevuta, PDF al commercialista, fatture elettroniche incluse.",
 "PG.X.end_p2": "Una chiamata di 30 minuti, gratuita e senza impegno. Rispondiamo entro un giorno lavorativo.",
 "PG.X.wa_label": "Scrivici su WhatsApp",
 "PG.X.wa_text": "Buongiorno akilly, sono interessato a ",
@@ -201,5 +1004,160 @@
 "PG.X.f_e_contact": "Inserisci un indirizzo e-mail o un numero di telefono.",
 "PG.X.f_e_consent": "Conferma il consenso.",
 "PG.X.f_e_rate": "Troppe richieste in poco tempo. Riprova più tardi o scrivici su WhatsApp.",
-"PG.X.f_hp": "Sito web (lascia vuoto)"
+"PG.X.f_hp": "Sito web (lascia vuoto)",
+"PG.P.referenzen": {
+"meta_title": "Referenze · Configuratore, portale rivenditori, siti web · akilly",
+"meta_desc": "Come Terrasmarkt e Premlux lavorano con akilly: configuratore 3D, ordini con IA da e-mail e WhatsApp, preventivi con il proprio logo, sito web con calcolatore del carico neve.",
+"hero_eyebrow": "Referenze",
+"hero_h1": "Aziende che lavorano con akilly.",
+"hero_sub": "Un grossista con più di 60 rivenditori, uno specialista di coperture per terrazze e un ristorante a Essen. Ecco come appare il lavoro con akilly da loro.",
+"hero_proof": "Loghi e schermate pubblicati con il consenso delle aziende."
+},
+"PG.P.sicherheit": {
+"meta_title": "Sicurezza e protezione dei dati · Server nell'UE · akilly",
+"meta_desc": "Dove akilly conserva i tuoi dati, chi può accedervi, come facciamo i backup e cosa può fare l'IA: server nell'UE, accordo sul trattamento GDPR, backup giornalieri.",
+"hero_eyebrow": "Sicurezza e protezione dei dati",
+"hero_h1": "I tuoi dati restano nell'UE e nelle tue mani.",
+"hero_sub": "Dove akilly conserva i tuoi dati, chi può accedervi e cosa succede se qualcosa va storto. In parole semplici, senza clausole in piccolo.",
+"hero_proof": "Rispondiamo direttamente alle domande sulla sicurezza: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
+},
+"PG.P.erechnung": {
+"meta_title": "Fattura elettronica in Germania dal 2025 al 2028: cosa devono fare le imprese · Guida · akilly",
+"meta_desc": "Dal 2025 tutte le imprese in Germania devono poter ricevere fatture elettroniche; dal 2027 deve emetterle chi supera 800.000 euro di fatturato, dal 2028 tutti. Scadenze, formati, eccezioni e checklist.",
+"hero_eyebrow": "Guida · aggiornata a dicembre 2026",
+"hero_h1": "Fattura elettronica dal 2025 al 2028: cosa deve fare ora la tua attività.",
+"hero_sub": "Dal 2025 ogni impresa in Germania deve poter ricevere fatture elettroniche. Dal 1° gennaio 2027 molte devono anche emetterle. L'essenziale in una pagina.",
+"hero_proof": "Informazione generale, non consulenza fiscale. Per il tuo caso chiedi al tuo commercialista."
+},
+"PG.X.ft_solutions": "Soluzioni",
+"PG.X.ft_company": "Azienda",
+"PG.X.ft_contact": "Contatti",
+"PG.X.ft_legal": "Note legali",
+"PG.X.ft_about": "Chi siamo",
+"PG.X.ft_security": "Sicurezza e protezione dei dati",
+"PG.X.ft_erech": "Guida alla fattura elettronica",
+"PG.X.ft_updated": "Aggiornato",
+"PG.X.ft_legal_note": "Testi legali in tedesco",
+"PG.X.eb_h": "Uno sguardo all'app",
+"PG.X.eb_p": "Schermate reali dell'app per ristoranti, con dati di esempio. Il configuratore per grossisti puoi vederlo dal vivo.",
+"PG.X.ab_eyebrow": "Chi c'è dietro akilly",
+"PG.X.ab_h": "Da Dinslaken, per attività come la tua.",
+"PG.X.ab_p": "Un team di cinque persone tra sviluppo, design e consulenza realizza akilly a Dinslaken secondo standard software internazionali: mobile first, accessibile, in dieci lingue e con i dati nell'UE. Ogni funzione nasce insieme alle attività che la usano ogni giorno. Parli direttamente con noi, in tedesco, turco o inglese.",
+"PG.X.ab_s1": "persone nel team",
+"PG.X.ab_s2": "lingue",
+"PG.X.ab_s3": "server e dati",
+"PG.X.ab_s4": "accessibilità secondo WCAG",
+"PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Amministratore A. Selman Sen · Tribunale di Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
+"PG.X.ref_tm_quote": "I nostri rivenditori ora progettano da soli le loro coperture in 3D e inviano gli ordini semplicemente via e-mail o WhatsApp. Quello che prima richiedeva 10–20 minuti di inserimento oggi si fa in uno o due minuti.",
+"PG.X.ref_pl_quote": "I clienti inviano la richiesta con le foto direttamente dal sito o via WhatsApp. Abbiamo subito tutti i dati e possiamo fare più in fretta un'offerta adatta.",
+"PG.X.ref_tm_m1": "rivenditori lo usano",
+"PG.X.ref_tm_m2": "minuti per ordine invece di 10–20",
+"PG.X.ref_tm_c1": "Progettare ogni copertura in 3D",
+"PG.X.ref_tm_c2": "Ordine da e-mail o WhatsApp, l'IA compila",
+"PG.X.ref_tm_c3": "Preventivo con il logo del rivenditore",
+"PG.X.ref_pl_c": "Calcolatore del carico neve su premlux.de",
+"PG.X.ref_visit": "Visita il sito",
+"PG.X.ref_cfg_live": "Vedi il configuratore",
+"PG.X.ab_more": "Sicurezza e protezione dei dati",
+"PG.X.ef_h": "Come si parte",
+"PG.X.ef_p": "Prima di iniziare sai per iscritto cosa verrà configurato e quanto costa.",
+"PG.X.ef_price": "Cosa determina il prezzo: quali moduli usi, quante sedi hai e quanta configurazione serve. Tutti i prezzi sono netti, IVA esclusa.",
+"PG.X.sec_h": "Dieci risposte sui tuoi dati",
+"PG.X.sec_links": "I testi completi: <a href=\"/datenschutz.html\">informativa sulla privacy</a> e <a href=\"/avv.html\">accordo sul trattamento dei dati</a> (in tedesco).",
+"PG.X.er_tl_h": "Le scadenze",
+"PG.X.er_what_h": "Cosa conta come fattura elettronica",
+"PG.X.er_what_p": "XRechnung e ZUGFeRD dalla versione 2.0.1. Dal 2025 un PDF inviato per e-mail non è più una fattura elettronica, ma una \"altra fattura\".",
+"PG.X.er_exc_h": "Eccezioni",
+"PG.X.er_exc_p": "Fatture a clienti privati (B2C), fatture di piccolo importo fino a 250 euro, titoli di viaggio e alcune prestazioni esenti. Le piccole imprese in regime Kleinunternehmer non devono emettere fatture elettroniche, ma devono poterle ricevere.",
+"PG.X.er_check_h": "Checklist per la tua attività",
+"PG.X.er_akilly_h": "Dove aiuta akilly",
+"PG.X.er_akilly_p": "akilly legge le fatture in entrata come fatture elettroniche (XRechnung, ZUGFeRD) e come PDF, controlla prezzi, imposte e duplicati, le riconcilia con la banca e le passa a DATEV. Così rispetti l'obbligo di ricezione senza lavoro in più.",
+"PG.X.er_akilly_cta": "Vai alla contabilità",
+"PG.X.er_src": "Fonti",
+"PG.X.nav_refs": "Referenze",
+"PG.X.ref_more": "Tutte le referenze",
+"PG.X.ref_r_h": "Ristorante a Essen",
+"PG.X.ref_r_b": "Ristorazione",
+"PG.X.ref_r_p": "Prenotazione online con caparra, link personale per l'ospite e pianta della sala in 3D in cui il team assegna i tavoli.",
+"PG.X.ref_demo": "Apri la demo",
+"PG.EF_STEPS": [
+[
+"Colloquio",
+"30 minuti, gratis. Ci mostri dove oggi si perde tempo."
+],
+[
+"Offerta",
+"Ricevi un'offerta scritta con moduli, configurazione e prezzo mensile."
+],
+[
+"Configurazione",
+"Configuriamo akilly, importiamo i tuoi dati come articoli, tavoli o clienti e colleghiamo cassa, JTL o DATEV dove serve."
+],
+[
+"Formazione e avvio",
+"Formiamo il tuo team e ti restiamo vicini nelle prime settimane."
+]
+],
+"PG.SEC_ITEMS": [
+[
+"Server nell'UE",
+"I dati dell'app sono conservati presso Supabase in un data center in Irlanda (UE). I dati dei clienti non lasciano l'UE per questo."
+],
+[
+"Ogni attività vede solo i propri dati",
+"Regole di accesso direttamente nel database separano i dati di ogni attività, non solo l'interfaccia."
+],
+[
+"Cifrati",
+"Tutte le connessioni usano HTTPS. Il database è conservato cifrato presso il fornitore."
+],
+[
+"Backup ogni notte",
+"Ogni notte alle 3 facciamo anche un backup del database su un nostro sistema di archiviazione e verifichiamo che si possa ripristinare."
+],
+[
+"Accordo GDPR",
+"Ricevi un accordo sul trattamento dei dati (AVV) ai sensi dell'art. 28 GDPR."
+],
+[
+"Il denaro non passa mai da noi",
+"I pagamenti con carta (Stripe), PayPal o bonifico vanno direttamente alla tua attività. akilly non detiene denaro."
+],
+[
+"L'IA non decide nulla da sola",
+"L'IA propone, una persona approva. Nulla viene ordinato, registrato, pagato o inviato senza conferma."
+],
+[
+"Messaggi dalla tua linea",
+"Il tuo team invia i testi WhatsApp e SMS dal tuo telefono e dal tuo operatore. akilly non gestisce alcun servizio di messaggistica."
+],
+[
+"Cancellazione su richiesta",
+"Su richiesta cancelliamo i tuoi dati, salvo obblighi legali di conservazione."
+],
+[
+"Questo sito",
+"Nessun tracker pubblicitario. L'assistente non salva nulla; il modulo di contatto salva solo ciò che invii, nell'UE."
+]
+],
+"PG.ER_TL": [
+[
+"dal 1° gennaio 2025",
+"Tutte le imprese nazionali devono poter ricevere fatture elettroniche, comprese piccole imprese e associazioni. Non c'è periodo di transizione."
+],
+[
+"dal 1° gennaio 2027",
+"Chi ha avuto più di 800.000 euro di fatturato nel 2026 deve emettere fatture elettroniche per le vendite B2B nazionali. Le imprese più piccole possono usare ancora carta o PDF nel 2027, il PDF solo con il consenso del destinatario."
+],
+[
+"dal 1° gennaio 2028",
+"Tutte le imprese nazionali devono emettere fatture elettroniche per le vendite ad altre imprese."
+]
+],
+"PG.ER_CHECK": [
+"Stabilire una casella di posta in cui arrivano e vengono lette le fatture elettroniche.",
+"Verificare se la cassa o il programma di fatturazione può generare XRechnung o ZUGFeRD.",
+"Verificare il fatturato 2026: sopra 800.000 euro l'obbligo vale già dal 2027.",
+"Concordare con il commercialista come le fatture elettroniche vengono controllate, registrate e archiviate."
+]
 }
