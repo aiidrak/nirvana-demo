@@ -410,7 +410,7 @@
 [
 "Terrasmarkt",
 "Commercio all'ingrosso, Dinslaken",
-"Portale rivenditori, configuratore 3D, acquisizione ordini con IA da testo, PDF, Excel e voce, app per produzione e magazzino, collegamento a JTL, preparazione dei documenti per la contabilità. Ci lavorano più di 60 rivenditori specializzati. L'inserimento di un ordine è sceso da 10–20 minuti a 1–2 e, grazie a chat e configuratore, i rivenditori telefonano meno.",
+"Portale rivenditori, configuratore 3D, acquisizione ordini con IA da testo, PDF, Excel e voce, app per produzione e magazzino, collegamento a JTL, preparazione dei documenti per la contabilità. Ci lavorano 68 rivenditori specializzati.",
 null,
 "Vedi"
 ],
@@ -619,7 +619,7 @@ null
 "Ingrosso e artigianato",
 "Configuratore 3D, regole di controllo, liste materiali e di taglio, portale rivenditori e ricezione ordini con IA. <a href=\"/it/handel/\">Scopri di più</a>",
 null,
-"Un ordine in 1–2 minuti invece di 10–20",
+"Ordini 24 ore su 24",
 null
 ],
 [
@@ -827,7 +827,7 @@ null
 "C.T.nav_jtl": "Per JTL",
 "C.T.jtl_eyebrow": "Per commercio all'ingrosso e artigianato",
 "C.T.jtl_h": "Moduli collaudati sul campo. Con o senza JTL.",
-"C.T.jtl_p": "Otto moduli, singoli o insieme. Se usi JTL-Wawi ci colleghiamo direttamente: continui a ordinare, gestire il magazzino e registrare in JTL, mentre akilly prepara il lavoro da messaggi, foto e voce. Senza JTL adattiamo gli stessi moduli ai tuoi processi. Da 10–20 minuti di inserimento per ordine a 1–2.",
+"C.T.jtl_p": "Otto moduli, singoli o insieme. Se usi JTL-Wawi ci colleghiamo direttamente: continui a ordinare, gestire il magazzino e registrare in JTL, mentre akilly prepara il lavoro da messaggi, foto e voce. Senza JTL adattiamo gli stessi moduli ai tuoi processi.",
 "C.T.jtl_q": "Usi JTL-Wawi?",
 "C.T.jtl_yes": "Sì, con JTL",
 "C.T.jtl_no": "No, senza JTL",
@@ -980,7 +980,7 @@ null,
 "PG.X.zg_h": "Per chi è akilly?",
 "PG.X.zg_more": "Scopri",
 "PG.X.zg_gastro": "Prenotazioni per telefono e WhatsApp, pianta dei tavoli in 3D, caparre. Tavoli pieni, meno no-show.",
-"PG.X.zg_handel": "Ricezione ordini con IA, configuratore, portale rivenditori, con o senza JTL. Un ordine in 1–2 minuti.",
+"PG.X.zg_handel": "Ricezione ordini con IA, configuratore, portale rivenditori, con o senza JTL. Ordini 24 ore su 24.",
 "PG.X.zg_bk": "Fotografa la ricevuta, PDF al commercialista, fatture elettroniche incluse.",
 "PG.X.end_p2": "Una chiamata di 30 minuti, gratuita e senza impegno. Rispondiamo entro un giorno lavorativo.",
 "PG.X.wa_label": "Scrivici su WhatsApp",
@@ -1010,7 +1010,7 @@ null,
 "meta_desc": "Come Terrasmarkt e Premlux lavorano con akilly: configuratore 3D, ordini con IA da e-mail e WhatsApp, preventivi con il proprio logo, sito web con calcolatore del carico neve.",
 "hero_eyebrow": "Referenze",
 "hero_h1": "Aziende che lavorano con akilly.",
-"hero_sub": "Un grossista con più di 60 rivenditori, uno specialista di coperture per terrazze e un ristorante a Essen. Ecco come appare il lavoro con akilly da loro.",
+"hero_sub": "Un grossista con 68 rivenditori, uno specialista di coperture per terrazze e un ristorante a Essen. Ecco come appare il lavoro con akilly da loro.",
 "hero_proof": "Loghi e schermate pubblicati con il consenso delle aziende."
 },
 "PG.P.sicherheit": {
@@ -1048,11 +1048,11 @@ null,
 "PG.X.ab_s3": "server e dati",
 "PG.X.ab_s4": "accessibilità secondo WCAG",
 "PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Amministratore A. Selman Sen · Tribunale di Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
-"PG.X.ref_tm_quote": "I nostri rivenditori ora progettano da soli le loro coperture in 3D e inviano gli ordini semplicemente via e-mail o WhatsApp. Quello che prima richiedeva 10–20 minuti di inserimento oggi si fa in uno o due minuti.",
+"PG.X.ref_tm_quote": "I nostri rivenditori ora progettano da soli le loro coperture in 3D. L'ordine lo scrivono semplicemente, come un messaggio WhatsApp. L'IA in pochi secondi lo trasforma nella posizione finita con prezzo e immagine 3D.",
 "PG.X.ref_pl_quote": "I clienti inviano la richiesta con le foto direttamente dal sito o via WhatsApp. Abbiamo subito tutti i dati e possiamo fare più in fretta un'offerta adatta.",
 "PG.X.ref_tm_m1": "rivenditori lo usano",
-"PG.X.ref_tm_m2": "minuti per ordine invece di 10–20",
-"PG.X.ref_tm_c1": "Progettare ogni copertura in 3D",
+"PG.X.ref_tm_m2": "forme di tetto, dal rettangolo alla L",
+"PG.X.ref_tm_c1": "Configuratore con vista 3D, schizzo quotato e AR",
 "PG.X.ref_tm_c2": "Ordine da e-mail o WhatsApp, l'IA compila",
 "PG.X.ref_tm_c3": "Preventivo con il logo del rivenditore",
 "PG.X.ref_pl_c": "Calcolatore del carico neve su premlux.de",
@@ -1159,5 +1159,6 @@ null,
 "Verificare se la cassa o il programma di fatturazione può generare XRechnung o ZUGFeRD.",
 "Verificare il fatturato 2026: sopra 800.000 euro l'obbligo vale già dal 2027.",
 "Concordare con il commercialista come le fatture elettroniche vengono controllate, registrate e archiviate."
-]
+],
+"PG.X.ref_tm_c4": "Progettare dallo smartphone, anche in 3D"
 }

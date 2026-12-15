@@ -413,7 +413,7 @@
 [
 "Terrasmarkt",
 "Comerț en-gros, Dinslaken",
-"Portal pentru dealeri, configurator 3D, preluarea comenzilor cu IA din text, PDF, Excel și voce, aplicație pentru producție și depozit, conectare la JTL, pregătirea documentelor pentru contabilitate. Lucrează cu el peste 60 de dealeri specializați. Introducerea unei comenzi a scăzut de la 10–20 de minute la 1–2, iar datorită chatului și configuratorului dealerii sună mai rar.",
+"Portal pentru dealeri, configurator 3D, preluarea comenzilor cu IA din text, PDF, Excel și voce, aplicație pentru producție și depozit, conectare la JTL, pregătirea documentelor pentru contabilitate. Lucrează cu el 68 de dealeri specializați.",
 null,
 "Vezi"
 ],
@@ -622,7 +622,7 @@ null
 "Comerț en-gros și meserii",
 "Configurator 3D, reguli de verificare, liste de materiale și de tăiere, portal pentru dealeri și preluarea comenzilor cu IA. <a href=\"/ro/handel/\">Află mai multe</a>",
 null,
-"O comandă în 1–2 în loc de 10–20 de minute",
+"Comenzi non-stop",
 null
 ],
 [
@@ -830,7 +830,7 @@ null
 "C.T.nav_jtl": "Pentru JTL",
 "C.T.jtl_eyebrow": "Pentru comerț en-gros și meserii",
 "C.T.jtl_h": "Module testate în practică. Cu sau fără JTL.",
-"C.T.jtl_p": "Opt module, separat sau împreună. Dacă folosești JTL-Wawi, ne conectăm direct: continui să comanzi, să gestionezi stocul și să înregistrezi în JTL, iar akilly pregătește munca din mesaje, fotografii și voce. Fără JTL adaptăm aceleași module la procesele tale. Din 10–20 de minute de introducere pe comandă rămân 1–2.",
+"C.T.jtl_p": "Opt module, separat sau împreună. Dacă folosești JTL-Wawi, ne conectăm direct: continui să comanzi, să gestionezi stocul și să înregistrezi în JTL, iar akilly pregătește munca din mesaje, fotografii și voce. Fără JTL adaptăm aceleași module la procesele tale.",
 "C.T.jtl_q": "Folosești JTL-Wawi?",
 "C.T.jtl_yes": "Da, cu JTL",
 "C.T.jtl_no": "Nu, fără JTL",
@@ -983,7 +983,7 @@ null,
 "PG.X.zg_h": "Pentru cine este akilly?",
 "PG.X.zg_more": "Află mai mult",
 "PG.X.zg_gastro": "Rezervări prin telefon și WhatsApp, plan de mese 3D, avansuri. Mese pline, mai puține neprezentări.",
-"PG.X.zg_handel": "Preluarea comenzilor cu IA, configurator, portal pentru dealeri, cu sau fără JTL. O comandă în 1–2 minute.",
+"PG.X.zg_handel": "Preluarea comenzilor cu IA, configurator, portal pentru dealeri, cu sau fără JTL. Comenzi non-stop.",
 "PG.X.zg_bk": "Fotografiezi bonul, PDF la consultantul fiscal, facturi electronice incluse.",
 "PG.X.end_p2": "Un apel de 30 de minute, gratuit și fără obligații. Răspundem în cel mult o zi lucrătoare.",
 "PG.X.wa_label": "Scrie-ne pe WhatsApp",
@@ -1013,7 +1013,7 @@ null,
 "meta_desc": "Cum lucrează Terrasmarkt și Premlux cu akilly: configurator 3D, comenzi cu IA din e-mail și WhatsApp, oferte cu logoul propriu, site cu calculator de încărcare din zăpadă.",
 "hero_eyebrow": "Referințe",
 "hero_h1": "Firme care lucrează cu akilly.",
-"hero_sub": "Un angrosist cu peste 60 de dealeri, un specialist în copertine pentru terase și un restaurant din Essen. Așa arată munca cu akilly la ei.",
+"hero_sub": "Un angrosist cu 68 de dealeri, un specialist în copertine pentru terase și un restaurant din Essen. Așa arată munca cu akilly la ei.",
 "hero_proof": "Logouri și ecrane cu acordul firmelor."
 },
 "PG.P.sicherheit": {
@@ -1051,11 +1051,11 @@ null,
 "PG.X.ab_s3": "servere și date",
 "PG.X.ab_s4": "accesibilitate conform WCAG",
 "PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Director general A. Selman Sen · Judecătoria Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
-"PG.X.ref_tm_quote": "Dealerii noștri își proiectează acum singuri copertinele în 3D și trimit comenzile simplu, prin e-mail sau WhatsApp. Ce dura înainte 10–20 de minute de introdus se face azi în unul-două minute.",
+"PG.X.ref_tm_quote": "Dealerii noștri își proiectează acum singuri copertinele în 3D. Comanda o scriu pur și simplu, ca pe un mesaj WhatsApp. IA o transformă în câteva secunde în poziția finală, cu preț și imagine 3D.",
 "PG.X.ref_pl_quote": "Clienții trimit cererea cu fotografii direct de pe site sau prin WhatsApp. Avem imediat toate detaliile și putem face mai repede o ofertă potrivită.",
 "PG.X.ref_tm_m1": "dealeri lucrează cu el",
-"PG.X.ref_tm_m2": "minute pe comandă în loc de 10–20",
-"PG.X.ref_tm_c1": "Fiecare copertină proiectată în 3D",
+"PG.X.ref_tm_m2": "forme de acoperiș, de la dreptunghi la L",
+"PG.X.ref_tm_c1": "Configurator cu vizualizare 3D, schiță cu dimensiuni și AR",
 "PG.X.ref_tm_c2": "Comandă din e-mail sau WhatsApp, IA o completează",
 "PG.X.ref_tm_c3": "Ofertă cu logoul dealerului",
 "PG.X.ref_pl_c": "Calculator de încărcare din zăpadă pe premlux.de",
@@ -1162,5 +1162,6 @@ null,
 "Verifică dacă casa de marcat sau programul de facturare poate genera XRechnung sau ZUGFeRD.",
 "Verifică cifra de afaceri din 2026: peste 800.000 de euro, obligația se aplică deja din 2027.",
 "Stabilește cu consultantul fiscal cum sunt verificate, înregistrate și arhivate facturile electronice."
-]
+],
+"PG.X.ref_tm_c4": "Proiectare pe telefon, inclusiv în 3D"
 }

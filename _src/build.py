@@ -39,7 +39,7 @@ def extra(v, lang, home, meta):
     """Platzhalter für Einblick, Wer wir sind, Einführung, Sicherheit, E-Rechnung, Referenzen und Footer."""
     arrow = "←" if meta[lang][2] == "rtl" else "→"
     cards = C.KI_CARDS[lang]
-    eb = [f'<figure class="eb-w">{img("cfg-3d", 962, 540, v["ref_tm_c1"], "(max-width:760px) 86vw, 520px")}<figcaption><small>{v["cfg_h"]}</small><b>{v["ref_tm_c1"]}</b></figcaption></figure>']
+    eb = [f'<figure class="eb-w">{img("cfg-3d", 1200, 629, v["ref_tm_c1"], "(max-width:760px) 86vw, 520px")}<figcaption><small>{v["cfg_h"]}</small><b>{v["ref_tm_c1"]}</b></figcaption></figure>']
     for i in PG.EINBLICK:
         name, alt, kind, h, _ = cards[i]
         eb.append(f'<figure><img src="/img/{name}-400.webp" srcset="/img/{name}-400.webp 400w, /img/{name}.webp 780w" sizes="(max-width:760px) 60vw, 260px" width="780" height="910" alt="{alt}" loading="lazy" decoding="async"><figcaption><small>{kind}</small><b>{h}</b></figcaption></figure>')
@@ -57,11 +57,13 @@ def extra(v, lang, home, meta):
     tb, td, tu = cust["Terrasmarkt"]
     pb, pd, pu = cust["Premlux"]
     shots = "".join(f'<figure>{img(n, w, h, c, "(max-width:760px) 86vw, 360px")}<figcaption>{c}</figcaption></figure>'
-                    for n, w, h, c in [("cfg-3d", 962, 540, v["ref_tm_c1"]), ("cfg-ki", 964, 546, v["ref_tm_c2"]), ("cfg-angebot", 920, 948, v["ref_tm_c3"])])
+                    for n, w, h, c in [("cfg-desk", 1200, 750, v["ref_tm_c1"]), ("cfg-ki", 1200, 521, v["ref_tm_c2"]), ("cfg-angebot", 900, 816, v["ref_tm_c3"])])
+    phones = "".join(f'<img src="/img/{n}.webp" srcset="/img/{n}-240.webp 240w, /img/{n}.webp 480w" sizes="(max-width:760px) 42vw, 170px" width="480" height="821" alt="{v["ref_tm_c4"]}" loading="lazy" decoding="async">' for n in ("cfg-handy1", "cfg-handy2"))
+    shots += f'<figure class="ph"><div>{phones}</div><figcaption>{v["ref_tm_c4"]}</figcaption></figure>'
     v["ref_cards"] = (
-        f'<article class="rc" id="terrasmarkt"><div class="rc-hd"><div class="lg"><img src="/img/logo-terrasmarkt.png" width="195" height="144" alt="Terrasmarkt"></div>'
+        f'<article class="rc" id="terrasmarkt"><div class="rc-hd"><div class="lg"><img src="/img/logo-terrasmarkt.svg" width="153" height="115" alt="Terrasmarkt"></div>'
         f'<div><span class="eyebrow">{tb}</span><h2>Terrasmarkt</h2></div></div>'
-        f'<div class="rc-bd"><div><p>{td}</p><div class="met"><div><b>60+</b><span>{v["ref_tm_m1"]}</span></div><div><b>1–2</b><span>{v["ref_tm_m2"]}</span></div></div>'
+        f'<div class="rc-bd"><div><p>{td}</p><div class="met"><div><b>68</b><span>{v["ref_tm_m1"]}</span></div><div><b>7</b><span>{v["ref_tm_m2"]}</span></div></div>'
         f'<blockquote><p>{v["ref_tm_quote"]}</p><footer>Terrasmarkt Team</footer></blockquote>'
         f'<p class="lk"><a href="{tu}" target="_blank" rel="noopener">{v["ref_visit"]} {arrow}</a><a href="https://terrasmarkt.de/planen/konfigurator/" target="_blank" rel="noopener">{v["ref_cfg_live"]} {arrow}</a></p></div>'
         f'<div class="shots">{shots}</div></div></article>'
@@ -73,7 +75,7 @@ def extra(v, lang, home, meta):
         f'<article class="rc small" id="restaurant"><div class="rc-hd"><div><span class="eyebrow">{v["ref_r_b"]}</span><h2>{v["ref_r_h"]}</h2></div></div>'
         f'<div class="rc-bd"><div><p>{v["ref_r_p"]}</p><p class="lk"><a href="https://app.akilly.de/demo/gastro/">{v["ref_demo"]} {arrow}</a></p></div></div></article>')
     v["ref_teaser"] = (
-        f'<div class="rt"><div class="logos"><a href="{v["ref_link"]}#terrasmarkt"><img src="/img/logo-terrasmarkt.png" width="195" height="144" alt="Terrasmarkt" loading="lazy"></a>'
+        f'<div class="rt"><div class="logos"><a href="{v["ref_link"]}#terrasmarkt"><img src="/img/logo-terrasmarkt.svg" width="153" height="115" alt="Terrasmarkt" loading="lazy"></a>'
         f'<a href="{v["ref_link"]}#premlux"><img src="/img/logo-premlux.png" width="600" height="164" alt="Premlux" loading="lazy"></a></div>'
         f'<blockquote><p>{v["ref_tm_quote"]}</p><footer>Terrasmarkt Team</footer></blockquote></div>'
         f'<p class="more"><a href="{v["ref_link"]}">{v["ref_more"]} {arrow}</a></p>')

@@ -412,7 +412,7 @@
 [
 "Terrasmarkt",
 "Handel hurtowy, Dinslaken",
-"Portal dealerski, konfigurator 3D, przyjmowanie zamówień z AI z tekstu, PDF, Excela i głosu, aplikacja dla produkcji i magazynu, połączenie z JTL, przygotowanie dokumentów dla księgowości. Pracuje z nim ponad 60 wyspecjalizowanych dealerów. Wprowadzenie zamówienia skróciło się z 10–20 minut do 1–2, a dzięki czatowi i konfiguratorowi dealerzy rzadziej dzwonią.",
+"Portal dealerski, konfigurator 3D, przyjmowanie zamówień z AI z tekstu, PDF, Excela i głosu, aplikacja dla produkcji i magazynu, połączenie z JTL, przygotowanie dokumentów dla księgowości. Pracuje z nim 68 wyspecjalizowanych dealerów.",
 null,
 "Zobacz"
 ],
@@ -621,7 +621,7 @@ null
 "Hurt i rzemiosło",
 "Konfigurator 3D, reguły kontroli, listy materiałów i cięcia, portal dealera i przyjmowanie zamówień przez AI. <a href=\"/pl/handel/\">Więcej</a>",
 null,
-"Zamówienie w 1–2 zamiast 10–20 minut",
+"Zamówienia przez całą dobę",
 null
 ],
 [
@@ -829,7 +829,7 @@ null
 "C.T.nav_jtl": "Dla JTL",
 "C.T.jtl_eyebrow": "Dla hurtu i rzemiosła",
 "C.T.jtl_h": "Moduły sprawdzone w praktyce. Z JTL lub bez.",
-"C.T.jtl_p": "Osiem modułów, osobno lub razem. Jeśli używasz JTL-Wawi, łączymy się bezpośrednio: dalej zamawiasz, magazynujesz i księgujesz w JTL, a akilly przygotowuje pracę z wiadomości, zdjęć i głosu. Bez JTL dopasowujemy te same moduły do Twoich procesów. Z 10–20 minut wprowadzania na zamówienie robi się 1–2.",
+"C.T.jtl_p": "Osiem modułów, osobno lub razem. Jeśli używasz JTL-Wawi, łączymy się bezpośrednio: dalej zamawiasz, magazynujesz i księgujesz w JTL, a akilly przygotowuje pracę z wiadomości, zdjęć i głosu. Bez JTL dopasowujemy te same moduły do Twoich procesów.",
 "C.T.jtl_q": "Używasz JTL-Wawi?",
 "C.T.jtl_yes": "Tak, z JTL",
 "C.T.jtl_no": "Nie, bez JTL",
@@ -982,7 +982,7 @@ null,
 "PG.X.zg_h": "Dla kogo jest akilly?",
 "PG.X.zg_more": "Zobacz",
 "PG.X.zg_gastro": "Rezerwacje przez telefon i WhatsApp, plan stolików 3D, zaliczki. Pełne stoliki, mniej nieobecności.",
-"PG.X.zg_handel": "Przyjmowanie zamówień przez AI, konfigurator, portal dealera, z JTL lub bez. Zamówienie w 1–2 minuty.",
+"PG.X.zg_handel": "Przyjmowanie zamówień przez AI, konfigurator, portal dealera, z JTL lub bez. Zamówienia przez całą dobę.",
 "PG.X.zg_bk": "Zdjęcie paragonu, PDF do doradcy podatkowego, e-faktury w zestawie.",
 "PG.X.end_p2": "30-minutowa rozmowa, bezpłatnie i niezobowiązująco. Odpowiadamy w ciągu jednego dnia roboczego.",
 "PG.X.wa_label": "Napisz do nas na WhatsApp",
@@ -1012,7 +1012,7 @@ null,
 "meta_desc": "Jak Terrasmarkt i Premlux pracują z akilly: konfigurator 3D, zamówienia przez AI z e-maili i WhatsApp, oferty z własnym logo, strona z kalkulatorem obciążenia śniegiem.",
 "hero_eyebrow": "Referencje",
 "hero_h1": "Firmy, które pracują z akilly.",
-"hero_sub": "Hurtownik z ponad 60 dealerami, specjalista od zadaszeń tarasów i restauracja w Essen. Tak wygląda u nich praca z akilly.",
+"hero_sub": "Hurtownik z 68 dealerami, specjalista od zadaszeń tarasów i restauracja w Essen. Tak wygląda u nich praca z akilly.",
 "hero_proof": "Logo i ekrany za zgodą firm."
 },
 "PG.P.sicherheit": {
@@ -1050,11 +1050,11 @@ null,
 "PG.X.ab_s3": "serwery i dane",
 "PG.X.ab_s4": "dostępność według WCAG",
 "PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Prezes zarządu A. Selman Sen · Sąd rejonowy Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
-"PG.X.ref_tm_quote": "Nasi dealerzy sami projektują teraz zadaszenia w 3D i po prostu wysyłają zamówienia e-mailem lub przez WhatsApp. To, co kiedyś zajmowało 10–20 minut wprowadzania, dziś trwa minutę lub dwie.",
+"PG.X.ref_tm_quote": "Nasi dealerzy sami projektują teraz zadaszenia w 3D. Zamówienie po prostu wpisują, jak wiadomość na WhatsApp. AI w kilka sekund zamienia je w gotową pozycję z ceną i obrazem 3D.",
 "PG.X.ref_pl_quote": "Klienci wysyłają zapytanie ze zdjęciami prosto ze strony lub przez WhatsApp. Od razu mamy wszystkie dane i szybciej przygotowujemy dopasowaną ofertę.",
 "PG.X.ref_tm_m1": "dealerów z tego korzysta",
-"PG.X.ref_tm_m2": "minuty na zamówienie zamiast 10–20",
-"PG.X.ref_tm_c1": "Każde zadaszenie zaprojektowane w 3D",
+"PG.X.ref_tm_m2": "kształtów dachu, od prostokąta po literę L",
+"PG.X.ref_tm_c1": "Konfigurator z widokiem 3D, szkicem wymiarów i AR",
 "PG.X.ref_tm_c2": "Zamówienie z e-maila lub WhatsApp, AI wypełnia",
 "PG.X.ref_tm_c3": "Oferta z logo dealera",
 "PG.X.ref_pl_c": "Kalkulator obciążenia śniegiem na premlux.de",
@@ -1161,5 +1161,6 @@ null,
 "Sprawdź, czy Twoja kasa lub program do faktur potrafi tworzyć XRechnung lub ZUGFeRD.",
 "Sprawdź obrót za 2026 rok: powyżej 800 000 euro obowiązek dotyczy Cię już od 2027.",
 "Ustal z doradcą podatkowym, jak e-faktury są sprawdzane, księgowane i archiwizowane."
-]
+],
+"PG.X.ref_tm_c4": "Projektowanie w telefonie, także w 3D"
 }

@@ -1,3 +1,4 @@
+import re
 # Positionierung ab Dezember 2026: Produkte werden über ihren Nutzen vorgestellt.
 # Keine Status-Etiketten ("in Entwicklung", "Prototyp") und keine Einsatzorte in den
 # Produkttexten; Kunden stehen auf der Seite /referenzen/.
@@ -215,3 +216,42 @@ def apply(C, PG):
         for l, vals in langs.items():
             PG.P[page].setdefault(l, {}).update(vals)
     PG.X.update(X)
+    apply_terrasmarkt(C, PG)
+
+
+# Terrasmarkt-Angaben, von Terrasmarkt am 15.12.2026 im System geprüft:
+# 68 Fachhändler; eine Zeitersparnis ist nicht gemessen und steht deshalb nirgends.
+TM = {
+ "ref_tm_quote": {"de": "Unsere Händler planen ihre Dächer jetzt selbst in 3D. Eine Bestellung schreiben sie einfach hinein, wie eine WhatsApp. Die KI macht daraus in Sekunden die fertige Position mit Preis und 3D-Bild.", "tr": "Bayilerimiz artık çatılarını kendileri 3D olarak planlıyor. Siparişi bir WhatsApp mesajı gibi yazmaları yeterli. Yapay zekâ bunu saniyeler içinde fiyatı ve 3D görseliyle hazır bir kaleme dönüştürüyor.", "en": "Our dealers now plan their roofs themselves in 3D. They simply type in an order, like a WhatsApp message. The AI turns it into the finished item with price and 3D image in seconds."},
+ "ref_tm_m2": {"de": "Dachformen, von Rechteck bis L-Form", "tr": "çatı biçimi, dikdörtgenden L biçimine", "en": "roof shapes, from rectangle to L-shape"},
+ "ref_tm_c1": {"de": "Konfigurator mit 3D-Ansicht, Maßskizze und AR", "tr": "3D görünüm, ölçü çizimi ve AR'li konfigüratör", "en": "Configurator with 3D view, dimension sketch and AR"},
+ "ref_tm_c4": {"de": "Planen am Handy, auch in 3D", "tr": "Telefonda planlama, 3D dahil", "en": "Planning on the phone, in 3D too"},
+}
+TM_BADGE = {"de": "Bestellungen rund um die Uhr", "tr": "Günün her saati sipariş", "en": "Orders around the clock"}
+TM_68 = [["mehr als 60", "68"], ["Mehr als 60", "68"], ["60'tan fazla", "68"], ["more than 60", "68"], ["More than 60", "68"], ["أكثر من 60", "68"], ["più di 60", "68"], ["περισσότερους από 60", "68"], ["πάνω από 60", "68"], ["ponad 60", "68"], ["peste 60", "68"], ["более чем 60", "68"], ["более 60", "68"], ["понад 60", "68"]]
+
+
+def _sentences(s):
+    return re.split(r"(?<=[.])\s+", s.strip())
+
+
+def n68(s):
+    for a, b in TM_68:
+        s = s.replace(a, b)
+    return s
+
+
+def apply_terrasmarkt(C, PG):
+    for k, d in TM.items():
+        PG.X[k] = dict(d)
+    for l in ("de", "tr", "en"):
+        rows = [list(r) for r in C.MODS[l]]
+        rows[1][3] = TM_BADGE[l]
+        C.MODS[l] = [tuple(r) for r in rows]
+        zg = _sentences(PG.X["zg_handel"][l])
+        PG.X["zg_handel"][l] = " ".join(zg[:-1] + [TM_BADGE[l] + "."])
+        C.T["jtl_p"][l] = " ".join(_sentences(C.T["jtl_p"][l])[:-1])
+        PG.P["referenzen"][l]["hero_sub"] = n68(PG.P["referenzen"][l]["hero_sub"])
+        cust = [list(r) for r in C.CUST[l]]
+        cust[0][2] = n68(" ".join(_sentences(cust[0][2])[:2]))
+        C.CUST[l] = [tuple(r) for r in cust]
