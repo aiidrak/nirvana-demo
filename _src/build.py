@@ -162,6 +162,8 @@ def build(lang, page="home"):
     v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
     feed = PG.FEED_BK[lang] if page == "buchhaltung" else C.FEED[lang] if not pg["feed"] else [f for f in C.FEED[lang] if pg["feed"] in (C.FEED["de"][C.FEED[lang].index(f)][3] + C.FEED["de"][C.FEED[lang].index(f)][0])]
     v["feed_json"] = js(feed)
+    faq = [(q, C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
+    v["faq_items"] = "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in faq)
     extra(v, lang, home, meta)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
@@ -170,7 +172,11 @@ def build(lang, page="home"):
          "url": "https://akilly.de/", "logo": "https://akilly.de/img/logo.png", "email": "info@akilly.de", "telephone": "+49 2064 4571335",
          "address": {"@type": "PostalAddress", "streetAddress": "Dieselstraße 25", "postalCode": "46539", "addressLocality": "Dinslaken", "addressCountry": "DE"}},
         {"@type": "WebSite", "@id": "https://akilly.de/#site", "url": "https://akilly.de/", "name": "akilly", "inLanguage": list(C.LANGS), "publisher": {"@id": "https://akilly.de/#org"}},
-        {"@type": "WebPage", "url": "https://akilly.de" + v["page_path"], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]})
+        {"@type": "WebPage", "url": "https://akilly.de" + v["page_path"], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]
+        + ([{"@type": "SoftwareApplication", "name": "akilly", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS, Android (Browser)",
+             "description": v["meta_desc"], "url": "https://akilly.de" + v["page_path"], "inLanguage": list(C.LANGS), "publisher": {"@id": "https://akilly.de/#org"}},
+            {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).strip()}} for q, a in faq]}]
+           if "faq" in pg["sections"] else [])})
 
     sections = list(pg["sections"]) + ([] if pg.get("plain") else ["feed"])
     v["hero_cls"] = " plain" if pg.get("plain") else ""

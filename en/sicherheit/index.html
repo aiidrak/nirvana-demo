@@ -300,6 +300,11 @@ blockquote{margin:0 0 18px;padding:18px 20px;border-inline-start:3px solid var(-
 .rt{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}.rt .logos{display:flex;gap:12px}.rt .logos a{background:var(--night);border-radius:16px;padding:14px 18px;display:grid;place-items:center;height:80px}.rt .logos img{max-height:50px;width:auto;max-width:170px}
 .rt blockquote{margin:0}
 @media(max-width:900px){.rt{grid-template-columns:1fr;gap:20px}}@media(max-width:600px){.shots{grid-template-columns:1fr}}
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:900px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;min-height:48px}.faq summary::-webkit-details-marker{display:none}
+.faq summary{font:600 18px "Fira Sans",sans-serif;color:var(--ink)}.faq summary::after{content:"+";font:400 24px "Archivo Black",sans-serif;color:var(--mut);flex:none}.faq details[open] summary::after{content:"–"}
+.faq details>div{padding:0 22px 18px;color:var(--mut)}.faq details>div p{margin:0}.faq a{color:var(--blue);font-weight:600}
 /* Footer */
 .fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:40px 0 28px;border-top:1px solid var(--nline)}
 .fcols h2{font:600 14px "Fira Sans",sans-serif;color:#F3F6FF;letter-spacing:.02em;margin-bottom:10px}.fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
@@ -351,6 +356,7 @@ blockquote{margin:0 0 18px;padding:18px 20px;border-inline-start:3px solid var(-
   <div><span class="eyebrow">Who is behind akilly</span><h2>From Dinslaken, for businesses like yours.</h2><p>A five-person team of developers, designers and consultants builds akilly in Dinslaken to international software standards: mobile first, accessible, in ten languages and with data kept in the EU. Every feature is built together with businesses that use it every day. You talk to us directly, in German, Turkish or English.</p><p class="legal">Terras Vertriebs- und Marketing GmbH · Managing director A. Selman Sen · Gelsenkirchen local court HRB 17335 · Dieselstraße 25, 46539 Dinslaken</p><p class="more"><a href="/en/sicherheit/">See security and data protection</a></p></div>
   <div class="stats"><div><b>5</b><span>people on the team</span></div><div><b>10</b><span>languages</span></div><div><b>EU</b><span>servers and data</span></div><div><b>AA</b><span>accessibility under WCAG</span></div></div>
 </div></section>
+
 
 
 

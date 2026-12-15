@@ -1162,5 +1162,15 @@ null,
 "Sprawdź obrót za 2026 rok: powyżej 800 000 euro obowiązek dotyczy Cię już od 2027.",
 "Ustal z doradcą podatkowym, jak e-faktury są sprawdzane, księgowane i archiwizowane."
 ],
-"PG.X.ref_tm_c4": "Projektowanie w telefonie, także w 3D"
+"PG.X.ref_tm_c4": "Projektowanie w telefonie, także w 3D",
+"PG.FAQ": [
+"Czy akilly działa z JTL-Wawi?",
+"Ile kosztuje akilly?",
+"Czy akilly zastępuje moją kasę lub ERP?",
+"Gdzie są przechowywane moje dane i czy akilly jest zgodne z RODO?",
+"W jakich językach dostępne jest akilly?",
+"Czy klienci mogą nadal zamawiać przez WhatsApp lub wiadomość głosową?",
+"Jak działają płatności i zaliczki?"
+],
+"PG.X.faq_h": "Najczęstsze pytania"
 }

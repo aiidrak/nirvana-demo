@@ -1160,5 +1160,15 @@ null,
 "Verificare il fatturato 2026: sopra 800.000 euro l'obbligo vale già dal 2027.",
 "Concordare con il commercialista come le fatture elettroniche vengono controllate, registrate e archiviate."
 ],
-"PG.X.ref_tm_c4": "Progettare dallo smartphone, anche in 3D"
+"PG.X.ref_tm_c4": "Progettare dallo smartphone, anche in 3D",
+"PG.FAQ": [
+"akilly funziona con JTL-Wawi?",
+"Quanto costa akilly?",
+"akilly sostituisce la mia cassa o il mio ERP?",
+"Dove sono i miei dati e akilly è conforme al GDPR?",
+"In quali lingue è disponibile akilly?",
+"I clienti possono continuare a ordinare via WhatsApp o messaggio vocale?",
+"Come funzionano pagamenti e caparre?"
+],
+"PG.X.faq_h": "Domande frequenti"
 }

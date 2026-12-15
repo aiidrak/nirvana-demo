@@ -1163,5 +1163,15 @@ null,
 "Verifică cifra de afaceri din 2026: peste 800.000 de euro, obligația se aplică deja din 2027.",
 "Stabilește cu consultantul fiscal cum sunt verificate, înregistrate și arhivate facturile electronice."
 ],
-"PG.X.ref_tm_c4": "Proiectare pe telefon, inclusiv în 3D"
+"PG.X.ref_tm_c4": "Proiectare pe telefon, inclusiv în 3D",
+"PG.FAQ": [
+"Funcționează akilly cu JTL-Wawi?",
+"Cât costă akilly?",
+"Înlocuiește akilly casa de marcat sau ERP-ul meu?",
+"Unde sunt stocate datele mele și este akilly conform GDPR?",
+"În ce limbi este disponibil akilly?",
+"Pot clienții să comande în continuare prin WhatsApp sau mesaj vocal?",
+"Cum funcționează plățile și avansurile?"
+],
+"PG.X.faq_h": "Întrebări frecvente"
 }
