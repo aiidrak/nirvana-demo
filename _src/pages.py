@@ -9,7 +9,7 @@ SUPABASE_KEY = "sb_publishable_NKnUPoOyOxCxAUyMTXf5tQ_2sItM3nJ"   # öffentliche
 ALL = ["zielgruppen", "ablauf", "ki", "tischplan", "buchhaltung", "konfigurator", "jtl", "module", "assistent", "kunden", "prinzipien"]
 
 PAGES = {
-    "home": {"slug": "", "sections": ["zielgruppen", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "assistent", "prinzipien"], "feed": None},
+    "home": {"slug": "", "sections": ["zielgruppen", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
     "gastro": {"slug": "gastro/", "sections": ["ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
     "handel": {"slug": "handel/", "sections": ["ablauf", "konfigurator", "jtl", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Groß", "branch": "trade"},
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
@@ -365,3 +365,37 @@ EINBLICK = [5, 1, 0]
 
 # Stand der Seite (Footer)
 UPDATED = "2026-12-15"
+
+
+# Häufige Fragen (Startseite, mit FAQPage-Daten). Antworten: geprüfte Texte des Assistenten (C.TOPICS).
+FAQ_TOPICS = [0, 4, 5, 6, 7, 8, 9]
+FAQ = {
+ "de": [
+  "Funktioniert akilly mit JTL-Wawi?",
+  "Was kostet akilly?",
+  "Ersetzt akilly meine Kasse oder mein ERP?",
+  "Wo liegen meine Daten, und ist akilly DSGVO-konform?",
+  "In welchen Sprachen gibt es akilly?",
+  "Können Kunden weiter per WhatsApp oder Sprachnachricht bestellen?",
+  "Wie laufen Zahlungen und Anzahlungen?"
+ ],
+ "tr": [
+  "akilly JTL-Wawi ile çalışır mı?",
+  "akilly ne kadar tutar?",
+  "akilly kasamın ya da ERP'min yerini mi alır?",
+  "Verilerim nerede duruyor, akilly DSGVO'ya uygun mu?",
+  "akilly hangi dillerde var?",
+  "Müşteriler WhatsApp ya da sesli mesajla sipariş vermeye devam edebilir mi?",
+  "Ödemeler ve kaporalar nasıl işliyor?"
+ ],
+ "en": [
+  "Does akilly work with JTL-Wawi?",
+  "What does akilly cost?",
+  "Does akilly replace my till or ERP?",
+  "Where is my data stored, and is akilly GDPR-compliant?",
+  "Which languages is akilly available in?",
+  "Can customers keep ordering by WhatsApp or voice message?",
+  "How do payments and deposits work?"
+ ]
+}
+X["faq_h"] = {"de": "Häufige Fragen", "tr": "Sık sorulan sorular", "en": "Frequently asked questions"}

@@ -1,0 +1,26 @@
+# akilly
+
+> akilly is mobile-first software with AI for small and medium-sized businesses in Germany: restaurants, wholesale and trades, and bookkeeping. Orders, reservations, enquiries and receipts arrive as messages, emails, photos, PDFs or voice notes; akilly understands them, checks them against rules and prepares them as work that the team confirms with one tap. akilly is not an ERP and does not replace a till, bank or DATEV; it feeds data into them.
+
+Provider: Terras Vertriebs- und Marketing GmbH, Dieselstraße 25, 46539 Dinslaken, Germany. Contact: info@akilly.de, +49 2064 4571335. Servers and data in the EU. The website is available in German, Turkish, English, Arabic, Italian, Greek, Polish, Romanian, Russian and Ukrainian. Prices are given only in a personal offer.
+
+## Solutions
+
+- [Restaurants](https://akilly.de/gastro/): reservations by phone, WhatsApp or voice note, online booking with deposit, guest link, 3D floor plan, waiting list, guest file, till connection, profit report
+- [Wholesale and trades](https://akilly.de/handel/): AI order intake from text, PDF, Excel and voice, 3D configurator with validation rules, material and cutting lists, dealer portal, production and warehouse app, with or without JTL-Wawi
+- [Bookkeeping](https://akilly.de/buchhaltung/): snap a receipt, PDF to the tax adviser, booking prepared, bank matching, e-invoices (XRechnung, ZUGFeRD) read, handover to DATEV
+
+## Company and trust
+
+- [References](https://akilly.de/referenzen/): Terrasmarkt (wholesaler, 68 dealers, 3D configurator and AI ordering), Premlux (patio roofs, website with snow load calculator), a restaurant in Essen
+- [Security and data protection](https://akilly.de/sicherheit/): EU servers, data separated per business, nightly verified backups, GDPR processing agreement, AI suggests and a person approves
+- [Who we are](https://akilly.de/#ueberuns): five-person team in Dinslaken
+- [Imprint](https://akilly.de/impressum.html), [Privacy policy](https://akilly.de/datenschutz.html)
+
+## Guides
+
+- [E-invoicing in Germany 2025 to 2028](https://akilly.de/e-rechnung/): deadlines, formats, exceptions and a checklist for businesses
+
+## Other languages
+
+- [Deutsch](https://akilly.de/?lang=de), [Türkçe](https://akilly.de/tr/), [English](https://akilly.de/en/), [العربية](https://akilly.de/ar/)

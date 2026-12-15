@@ -300,6 +300,11 @@ blockquote{margin:0 0 18px;padding:18px 20px;border-inline-start:3px solid var(-
 .rt{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}.rt .logos{display:flex;gap:12px}.rt .logos a{background:var(--night);border-radius:16px;padding:14px 18px;display:grid;place-items:center;height:80px}.rt .logos img{max-height:50px;width:auto;max-width:170px}
 .rt blockquote{margin:0}
 @media(max-width:900px){.rt{grid-template-columns:1fr;gap:20px}}@media(max-width:600px){.shots{grid-template-columns:1fr}}
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:900px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;min-height:48px}.faq summary::-webkit-details-marker{display:none}
+.faq summary{font:600 18px "Fira Sans",sans-serif;color:var(--ink)}.faq summary::after{content:"+";font:400 24px "Archivo Black",sans-serif;color:var(--mut);flex:none}.faq details[open] summary::after{content:"–"}
+.faq details>div{padding:0 22px 18px;color:var(--mut)}.faq details>div p{margin:0}.faq a{color:var(--blue);font-weight:600}
 /* Footer */
 .fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:40px 0 28px;border-top:1px solid var(--nline)}
 .fcols h2{font:600 14px "Fira Sans",sans-serif;color:#F3F6FF;letter-spacing:.02em;margin-bottom:10px}.fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
@@ -381,6 +386,7 @@ blockquote{margin:0 0 18px;padding:18px 20px;border-inline-start:3px solid var(-
   <ol class="ef"><li><h3>Разговор</h3><p>30 минут, бесплатно. Вы показываете нам, где сегодня теряется время.</p></li><li><h3>Предложение</h3><p>Вы получаете письменное предложение с модулями, настройкой и месячной ценой.</p></li><li><h3>Настройка</h3><p>Мы настраиваем akilly, переносим ваши данные — товары, столы или клиентов — и подключаем кассу, JTL или DATEV, где нужно.</p></li><li><h3>Обучение и старт</h3><p>Мы обучаем вашу команду и остаёмся рядом в первые недели.</p></li></ol>
   <p class="ef-note">От чего зависит цена: какие модули вы используете, сколько у вас точек и сколько нужно настройки. Все цены нетто, плюс НДС.</p>
 </div></section>
+
 
 <section id="assistent" style="padding-top:0"><div class="w">
   <div class="chatw">
