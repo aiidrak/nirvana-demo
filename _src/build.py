@@ -8,6 +8,8 @@ sys.path.insert(0, HERE)
 import content as C
 import pages as PG
 import i18n
+import messaging
+messaging.apply(C, PG)
 i18n.install(C, PG)
 from urllib.parse import quote
 
@@ -20,6 +22,73 @@ DARK_CSS = (":root[data-theme=dark]{color-scheme:dark;" + DARK + "}\n"
 def js(o):
     return json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 
+def branch_today(d):
+    """Assistent: eine Liste mit allem, was die Branche bekommt, ohne Status-Etiketten."""
+    items, seen = [], set()
+    for x in d.get("today", []) + d.get("adapt", []) + d.get("dev", []):
+        x = re.sub(r"\s*\([^()]*\)\s*$", "", x).strip()
+        if x and x.lower() not in seen:
+            seen.add(x.lower()); items.append(x)
+    return dict(d, today=items, adapt=[], dev=[], note="")
+
+def img(name, w, h, alt, sizes, small=480, lazy=True):
+    return (f'<img src="/img/{name}.webp" srcset="/img/{name}-{small}.webp {small}w, /img/{name}.webp {w}w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{alt}"' + (' loading="lazy" decoding="async"' if lazy else "") + ">")
+
+def extra(v, lang, home, meta):
+    """Platzhalter für Einblick, Wer wir sind, Einführung, Sicherheit, E-Rechnung, Referenzen und Footer."""
+    arrow = "←" if meta[lang][2] == "rtl" else "→"
+    cards = C.KI_CARDS[lang]
+    eb = [f'<figure class="eb-w">{img("cfg-3d", 962, 540, v["ref_tm_c1"], "(max-width:760px) 86vw, 520px")}<figcaption><small>{v["cfg_h"]}</small><b>{v["ref_tm_c1"]}</b></figcaption></figure>']
+    for i in PG.EINBLICK:
+        name, alt, kind, h, _ = cards[i]
+        eb.append(f'<figure><img src="/img/{name}-400.webp" srcset="/img/{name}-400.webp 400w, /img/{name}.webp 780w" sizes="(max-width:760px) 60vw, 260px" width="780" height="910" alt="{alt}" loading="lazy" decoding="async"><figcaption><small>{kind}</small><b>{h}</b></figcaption></figure>')
+    v["eb_cards"] = "".join(eb)
+    v["ab_stats"] = "".join(f'<div><b>{n}</b><span>{v[k]}</span></div>' for n, k in [("5", "ab_s1"), ("10", "ab_s2"), ("EU", "ab_s3"), ("AA", "ab_s4")])
+    v["ef_steps"] = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in PG.EF_STEPS[lang])
+    v["sec_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in PG.SEC_ITEMS[lang])
+    v["er_timeline"] = "".join(f"<li><b>{d}</b><p>{t}</p></li>" for d, t in PG.ER_TL[lang])
+    v["er_check"] = "".join(f"<li>{x}</li>" for x in PG.ER_CHECK[lang])
+    v["er_sources"] = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in PG.ER_SOURCES)
+    v["bk_link"] = home + PG.PAGES["buchhaltung"]["slug"]
+    v["sec_link"] = home + PG.PAGES["sicherheit"]["slug"]
+    v["ref_link"] = home + PG.PAGES["referenzen"]["slug"]
+    cust = {n: (b, d, u) for n, b, d, u, _ in C.CUST[lang]}
+    tb, td, tu = cust["Terrasmarkt"]
+    pb, pd, pu = cust["Premlux"]
+    shots = "".join(f'<figure>{img(n, w, h, c, "(max-width:760px) 86vw, 360px")}<figcaption>{c}</figcaption></figure>'
+                    for n, w, h, c in [("cfg-3d", 962, 540, v["ref_tm_c1"]), ("cfg-ki", 964, 546, v["ref_tm_c2"]), ("cfg-angebot", 920, 948, v["ref_tm_c3"])])
+    v["ref_cards"] = (
+        f'<article class="rc" id="terrasmarkt"><div class="rc-hd"><div class="lg"><img src="/img/logo-terrasmarkt.png" width="195" height="144" alt="Terrasmarkt"></div>'
+        f'<div><span class="eyebrow">{tb}</span><h2>Terrasmarkt</h2></div></div>'
+        f'<div class="rc-bd"><div><p>{td}</p><div class="met"><div><b>60+</b><span>{v["ref_tm_m1"]}</span></div><div><b>1–2</b><span>{v["ref_tm_m2"]}</span></div></div>'
+        f'<blockquote><p>{v["ref_tm_quote"]}</p><footer>Terrasmarkt Team</footer></blockquote>'
+        f'<p class="lk"><a href="{tu}" target="_blank" rel="noopener">{v["ref_visit"]} {arrow}</a><a href="https://terrasmarkt.de/planen/konfigurator/" target="_blank" rel="noopener">{v["ref_cfg_live"]} {arrow}</a></p></div>'
+        f'<div class="shots">{shots}</div></div></article>'
+        f'<article class="rc" id="premlux"><div class="rc-hd"><div class="lg"><img src="/img/logo-premlux.png" width="600" height="164" alt="Premlux"></div>'
+        f'<div><span class="eyebrow">{pb}</span><h2>Premlux</h2></div></div>'
+        f'<div class="rc-bd"><div><p>{pd}</p><blockquote><p>{v["ref_pl_quote"]}</p><footer>Premlux Team</footer></blockquote>'
+        f'<p class="lk"><a href="{pu}" target="_blank" rel="noopener">{v["ref_visit"]} {arrow}</a></p></div>'
+        f'<div class="shots one"><figure>{img("ref-premlux", 1200, 645, v["ref_pl_c"], "(max-width:760px) 86vw, 560px")}<figcaption>{v["ref_pl_c"]}</figcaption></figure></div></div></article>'
+        f'<article class="rc small" id="restaurant"><div class="rc-hd"><div><span class="eyebrow">{v["ref_r_b"]}</span><h2>{v["ref_r_h"]}</h2></div></div>'
+        f'<div class="rc-bd"><div><p>{v["ref_r_p"]}</p><p class="lk"><a href="https://app.akilly.de/demo/gastro/">{v["ref_demo"]} {arrow}</a></p></div></div></article>')
+    v["ref_teaser"] = (
+        f'<div class="rt"><div class="logos"><a href="{v["ref_link"]}#terrasmarkt"><img src="/img/logo-terrasmarkt.png" width="195" height="144" alt="Terrasmarkt" loading="lazy"></a>'
+        f'<a href="{v["ref_link"]}#premlux"><img src="/img/logo-premlux.png" width="600" height="164" alt="Premlux" loading="lazy"></a></div>'
+        f'<blockquote><p>{v["ref_tm_quote"]}</p><footer>Terrasmarkt Team</footer></blockquote></div>'
+        f'<p class="more"><a href="{v["ref_link"]}">{v["ref_more"]} {arrow}</a></p>')
+    sol = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"]), ("erechnung", v["ft_erech"])]
+    comp = [("home", v["ft_about"], "#ueberuns"), ("referenzen", v["nav_refs"], ""), ("sicherheit", v["ft_security"], "")]
+    col = lambda h, links: f'<div><h2>{h}</h2><ul>' + "".join(f"<li>{x}</li>" for x in links) + "</ul></div>"
+    v["footer_cols"] = (
+        col(v["ft_solutions"], [f'<a href="{home}{PG.PAGES[k]["slug"]}">{t}</a>' for k, t in sol])
+        + col(v["ft_company"], [f'<a href="{home}{PG.PAGES[k]["slug"]}{a}">{t}</a>' for k, t, a in comp])
+        + col(v["ft_contact"], ['<a href="mailto:info@akilly.de">info@akilly.de</a>', '<a href="tel:+4920644571335">02064 4571335</a>', "Dieselstraße 25<br>46539 Dinslaken"])
+        + col(v["ft_legal"], ['<a href="/impressum.html">Impressum</a>', f'<a href="/datenschutz.html">{v["footer_privacy"]}</a>', '<a href="/avv.html">AVV</a>']
+              + ([f'<small>{v["ft_legal_note"]}</small>'] if lang != "de" else [])))
+    y, m, d = PG.UPDATED.split("-")
+    v["updated"] = f'<time datetime="{PG.UPDATED}">{d}.{m}.{y}</time>'
+
 def build(lang, page="home"):
     pg = PG.PAGES[page]
     meta = i18n.LANG_META
@@ -31,7 +100,7 @@ def build(lang, page="home"):
     home = C.PATHS[lang]
     v["hreflang"] = "".join(f'<link rel="alternate" hreflang="{l}" href="https://akilly.de{C.PATHS[l]}{pg["slug"]}">' for l in C.LANGS) + f'<link rel="alternate" hreflang="x-default" href="https://akilly.de/{pg["slug"]}">'
     nav = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"])]
-    v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav) + f'<a href="#assistent">{v["nav_chat"]}</a>'
+    v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav + [("referenzen", v["nav_refs"])])
     v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
     v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} {"←" if meta[lang][2] == "rtl" else "→"}</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
     sel = pg.get("branch", "")
@@ -61,7 +130,7 @@ def build(lang, page="home"):
     v["t3_feats"] = "".join(f'<li><span class="ic" aria-hidden="true">{icon}</span><div><b>{b}</b><span>{s}</span></div></li>' for icon, b, s in C.T3_FEATS[lang])
     v["t3_legend"] = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in C.T3_LEGEND[lang])
     v["bk_steps"] = "".join(
-        f'<li><h3>{h}</h3><p>{p}</p><span class="st{" ok" if "läuft" in st or "çalışıyor" in st or "live" in st else ""}">{st}</span></li>'
+        f'<li><h3>{h}</h3><p>{p}</p><span class="st ok">{st}</span></li>'
         for h, p, st in C.BK_STEPS[lang])
     v["bk_facts"] = "".join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h, p in C.BK_FACTS[lang])
     v["cfg_list"] = "".join(f"<li>{x}</li>" for x in C.CFG_LIST[lang])
@@ -69,6 +138,9 @@ def build(lang, page="home"):
     v["cfg_cut"] = f"<b>{a}</b><b>{b}</b><b>{c}</b>" + "".join(f"<span>{x}</span><span>{y}</span><span>{z}</span>" for x, y, z in rows)
     mods = []
     for h, p, kind, st, season in C.MODS[lang]:
+        m = re.search(r'\s*<a href="([^"]+)">[^<]*</a>\s*$', p)
+        if m:
+            p, h = p[:m.start()], f'<a href="{m.group(1)}">{h}</a>'
         mods.append(f'<article class="mo"><h3>{h}</h3><p>{p}</p><span class="badge {kind}">{st}</span>{C.SEASON[lang] if season else ""}</article>')
     oh, op, octa = C.MOD_OWN[lang]
     mods.append(f'<article class="mo own"><div><h3>{oh}</h3><p>{op}</p></div><a class="btn o" href="#kontakt">{octa}</a></article>')
@@ -80,12 +152,15 @@ def build(lang, page="home"):
     v["prin_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in C.PRIN[lang])
     # Assistent
     k = dict(C.CHAT[lang])
-    k["branches"] = [dict(id=b["id"], kw=b["kw"], **b[lang]) for b in C.BRANCHES]
-    k["topics"] = [({"kw": t["kw"], "id": t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for t in C.TOPICS]
+    k["a"] = {x: y for x, y in k["a"].items() if x != "dev"}
+    k["lbl"] = {"today": k["lbl"]["today"]}
+    k["branches"] = [dict(id=b["id"], kw=b["kw"], **branch_today(b[lang])) for b in C.BRANCHES]
+    k["topics"] = [({"kw": t["kw"], "id": "today" if t["id"] == "dev" else t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for t in C.TOPICS]
     v["chat_json"] = js(k)
     v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
     feed = PG.FEED_BK[lang] if page == "buchhaltung" else C.FEED[lang] if not pg["feed"] else [f for f in C.FEED[lang] if pg["feed"] in (C.FEED["de"][C.FEED[lang].index(f)][3] + C.FEED["de"][C.FEED[lang].index(f)][0])]
     v["feed_json"] = js(feed)
+    extra(v, lang, home, meta)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
     v["jsonld"] = js({"@context": "https://schema.org", "@graph": [
@@ -95,13 +170,15 @@ def build(lang, page="home"):
         {"@type": "WebSite", "@id": "https://akilly.de/#site", "url": "https://akilly.de/", "name": "akilly", "inLanguage": list(C.LANGS), "publisher": {"@id": "https://akilly.de/#org"}},
         {"@type": "WebPage", "url": "https://akilly.de" + v["page_path"], "name": v["meta_title"], "description": v["meta_desc"], "inLanguage": lang, "isPartOf": {"@id": "https://akilly.de/#site"}}]})
 
+    sections = list(pg["sections"]) + ([] if pg.get("plain") else ["feed"])
+    v["hero_cls"] = " plain" if pg.get("plain") else ""
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     def sub(m):
         key = m.group(1)
         if key not in v:
             raise KeyError(f"[{lang}] fehlender Schlüssel: {key}")
         return v[key]
-    tpl = re.sub(r"<!--@(\w+)-->(.*?)<!--/@\1-->\n?", lambda m: m.group(2) + "\n" if m.group(1) in pg["sections"] else "", tpl, flags=re.S)
+    tpl = re.sub(r"<!--@(\w+)-->(.*?)<!--/@\1-->\n?", lambda m: m.group(2) + "\n" if m.group(1) in sections else "", tpl, flags=re.S)
     out = re.sub(r"\{\{(\w+)\}\}", sub, tpl)
     if v["dir"] == "rtl":
         out = out.replace('<span class=\\"chip', '<span dir=\\"auto\\" class=\\"chip')

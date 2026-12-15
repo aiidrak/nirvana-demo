@@ -1,6 +1,6 @@
 # Startseite erzeugen
 
-Die Startseite und drei Zielgruppen-Seiten (`/gastro/`, `/handel/`, `/buchhaltung/`) gibt es in drei Sprachen: DE ohne Präfix, `/tr/…`, `/en/…`. Texte stehen in `content.py` und `pages.py` (Seiten, Kontaktformular, WhatsApp), das Layout in `template.html`. Welche Abschnitte eine Seite zeigt, steht in `pages.py` unter `PAGES`; Abschnitte sind im Template mit `<!--@id-->…<!--/@id-->` markiert.
+Die Startseite, drei Zielgruppen-Seiten (`/gastro/`, `/handel/`, `/buchhaltung/`) sowie `/referenzen/`, `/sicherheit/` und `/e-rechnung/` gibt es in zehn Sprachen: DE ohne Präfix, sonst `/<code>/…`. Texte stehen in `content.py` und `pages.py` (Seiten, Kontaktformular, WhatsApp), das Layout in `template.html`. Welche Abschnitte eine Seite zeigt, steht in `pages.py` unter `PAGES`; Abschnitte sind im Template mit `<!--@id-->…<!--/@id-->` markiert.
 
     python3 _src/build.py
 
@@ -11,7 +11,8 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 - Der Assistent antwortet aus `CHAT`, `BRANCHES` und `TOPICS` in `content.py`, ganz ohne Server und API-Schlüssel.
 
 - Kontaktformular: speichert über `submit_lead()` in Supabase (Tabelle `leads`, Migration `018_website_leads.sql` im Repo nirvana-iftar). Ohne diese Migration zeigt das Formular einen Hinweis auf E-Mail und WhatsApp.
-- Neue Seiten in `sitemap.xml` eintragen.
+- `sitemap.xml` entsteht beim Bauen aus `PAGES`.
+- `messaging.py` legt fest, wie Produkte vorgestellt werden: über ihren Nutzen, ohne Status-Etiketten und ohne Einsatzorte. Kunden stehen auf `/referenzen/`. Es überschreibt Texte aus `content.py` und `pages.py` (DE, TR, EN); die übrigen Sprachen stehen unter denselben Pfaden in `i18n/<code>.json`.
 
 ## Sprachen
 
