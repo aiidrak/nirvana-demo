@@ -1170,5 +1170,65 @@ null,
 "I clienti possono continuare a ordinare via WhatsApp o messaggio vocale?",
 "Come funzionano pagamenti e caparre?"
 ],
-"PG.X.faq_h": "Domande frequenti"
+"PG.X.faq_h": "Domande frequenti",
+"PG.KB[0]": {
+"l": "Prezzi ristorazione",
+"a": "<p><b>Prezzi ristorazione</b>, netti al mese, senza commissioni sulle vendite:</p><ul><li><b>Gastro Komplett: 249 €</b>, circa 8 € al giorno. Tutto di Start, più scheda ospiti intelligente e promemoria, ordini e cassa, inbox IA, utile, contabilità, acquisti, orari di lavoro, personale, cucina e la stagione di Ramadan e iftar. 1.500 azioni IA al mese incluse.</li><li><b>Gastro Start: 129 €</b>, circa 4 € al giorno. Prenotazioni e pianta 3D della sala con caparra, menu QR con foto pronte e sito web del ristorante. 300 azioni IA al mese incluse.</li></ul><p>Acquistate singolarmente, le stesse funzioni costano 440 € e 157 €. Tutti i prezzi più IVA, aggiornati a dicembre 2026. Per commercio e altri settori prepariamo un'offerta.</p>"
+},
+"PG.KB[1]": {
+"l": "Moduli singoli",
+"a": "<p><b>Moduli singoli</b>, netti al mese:</p><ul><li>Prenotazioni e pianta 3D della sala: 79 €, con caparra, link per l'ospite e WhatsApp</li><li>Menu QR e ordine al tavolo: 49 €, piatti e foto pronti, allergeni, halal</li><li>Scheda ospiti intelligente: 49 €, visite, tavolo preferito, allergie, compleanni</li><li>Preparazione contabilità: 49 €, 100 documenti inclusi, poi 0,20 € a documento</li><li>Sito web: 29 €, creato dai tuoi dati, foto tue, pulsante di prenotazione</li><li>Acquisti: 29 €, ordini ai fornitori, bolla di consegna via foto</li><li>Controllo degli scarti: 29 €, solo insieme agli acquisti</li><li>Ramadan e iftar: 199 € a stagione, 149 € con le prenotazioni</li><li>Tischblick, stato dei tavoli in tempo reale: su richiesta</li></ul><p>Minimo per i moduli singoli: 99 € al mese. Da lì Gastro Start a 129 € o Komplett a 249 € conviene spesso di più.</p>"
+},
+"PG.KB[2]": {
+"l": "Avvio e durata",
+"a": "<p><b>Come si inizia:</b> All'avvio paghi due canoni mensili: 498 € per Komplett, 258 € per Start, da 198 € per i moduli singoli. Coprono i primi 60 giorni e l'attivazione.</p><ul><li>Puoi disdire entro i primi 60 giorni senza altri costi. L'importo iniziale non viene rimborsato.</li><li>Se resti, l'attivazione è gratuita. Paghi il canone mensile dal 3° mese.</li><li>La durata è di 12 mesi.</li></ul><p>Prova prima: demo gratuita senza registrazione su <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
+},
+"PG.KB[3]": {
+"l": "Azioni IA",
+"a": "<p><b>L'IA nell'uso normale è inclusa</b> (fair use): Gastro Start 300, Komplett 1.500, moduli singoli 300 azioni IA al mese. Un'azione IA è ad esempio un messaggio o un documento letto. All'80 % ricevi un avviso. 500 azioni in più costano 15 €.</p>"
+},
+"PG.KB[4]": {
+"l": "Confronto con il mercato",
+"a": "<p><b>Cosa pagheresti singolarmente:</b> Le funzioni di Gastro Komplett costano di solito insieme da 200 a 610 € al mese presso fornitori singoli in Germania, spesso più commissioni o costi per ospite.</p><ul><li>Prenotazione tavoli con caparra: da 50 a 230 €</li><li>Menu QR e ordine al tavolo: da 49 a 69 €, spesso più il 2,5–5 % delle vendite</li><li>Scheda ospiti e clienti abituali: da 39 a 49 €</li><li>Sito web del ristorante: da 34 €</li><li>Documenti per la contabilità: da 19 a 99 €</li><li>Acquisti e magazzino: da 9 a 129 €</li></ul><p>Con akilly: 249 € per tutto, senza commissioni. <small>Fasce da listini pubblicati, consultati a dicembre 2026. Le funzioni possono differire; sistemi di cassa non confrontati.</small></p>"
+},
+"PG.KB[5]": {
+"l": "Sconto",
+"a": "<p>Valgono i prezzi del nostro listino. Se hai esigenze particolari, ad esempio più sedi, ne parliamo volentieri di persona. <a href=\"#kontakt\">Fissa una chiamata</a></p>"
+},
+"PG.KB[6]": {
+"l": "Ramadan e iftar",
+"a": "<p><b>Ramadan e iftar:</b> una vista stagionale dedicata alle prenotazioni iftar con caparra. Inclusa in Gastro Komplett, da sola 199 € a stagione, 149 € insieme al modulo prenotazioni. Netto, più IVA.</p>"
+},
+"PG.KB[7]": {
+"l": "Guide per il tuo team",
+"a": "<p>Brevi guide per il tuo team nell'app del ristorante. Ogni attività richiede al massimo tre tocchi. Con cosa posso aiutarti?</p>"
+},
+"PG.KB[8]": {
+"l": "Accesso e installazione",
+"a": "<p><b>Accesso:</b> Sul telefono apri <b>app.akilly.de/panel/</b> e accedi con nome utente, nome del ristorante e password che ti dà il responsabile.</p><p><b>Come un'app:</b> su iPhone tramite Condividi e “Aggiungi alla schermata Home”, su Android tramite il menu ⋮ e “Aggiungi a schermata Home”. Non serve installare nulla.</p><p>L'app si apre nella lingua del telefono; in alto puoi passare tra DE, TR, EN e AR. Per esercitarti: <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>. Lì niente è reale.</p>"
+},
+"PG.KB[9]": {
+"l": "Accogliere gli ospiti",
+"a": "<ul><li><b>Arriva un ospite con prenotazione:</b> Prenotazioni › Aperte › tocca l'arrivo nella riga dell'ospite. Toccato per errore? Apri la prenotazione e annulla l'arrivo. Se un ospite non viene, apri la prenotazione e segnalo come mancata presentazione.</li><li><b>Ospite senza prenotazione:</b> Prenotazioni › senza prenotazione › tocca il numero di persone. Un tavolo libero adatto viene assegnato automaticamente.</li><li>Se appare ad esempio “Tavolo 2 · libero fino alle 20:30”, dillo all'ospite: dopo il tavolo è prenotato.</li></ul>"
+},
+"PG.KB[10]": {
+"l": "Prenotare per telefono o WhatsApp",
+"a": "<ul><li><b>Al telefono:</b> Prenotazioni › Nuova prenotazione › inserisci cellulare e numero di persone, scegli giorno e ora › Salva. Invia la conferma via WhatsApp con un tocco. Gli ospiti conosciuti compaiono con il numero di visite.</li><li><b>Richiesta WhatsApp:</b> copia il messaggio dell'ospite › Inbox IA › Incolla. akilly lo legge. Controllalo, trasformalo in prenotazione e invia la risposta pronta via WhatsApp.</li><li>Dopo una telefonata puoi anche annotare la chiamata brevemente a voce.</li></ul>"
+},
+"PG.KB[11]": {
+"l": "Ordini e cassa",
+"a": "<ul><li><b>Al tavolo:</b> Ordine › Tavolo › scegli il tavolo › numero di persone › tocca i piatti › invia alla cassa. La cassa stampa la comanda per la cucina.</li><li><b>Ordine online o QR:</b> Ordini › conferma e scegli il tempo di preparazione. Quando è pronto, segnalo come pronto.</li><li><b>Se appare “non in cassa”:</b> controlla prima la cassa. Se l'ordine manca, invialo di nuovo; se c'è già, segnalo come già in cassa. Nel dubbio chiedi al responsabile. L'app non invia mai due volte da sola.</li></ul>"
+},
+"PG.KB[12]": {
+"l": "Orari di lavoro e turni",
+"a": "<ul><li><b>Inizio turno:</b> Pannello › Orario di lavoro › inizia. Pausa e ripresa con un tocco, a fine turno timbri l'uscita. Su un tablet condiviso: nome › PIN.</li><li><b>I tuoi turni:</b> Personale › I miei turni. Lì cedi un turno o ti segnali malato.</li><li><b>Bevanda o pasto del personale:</b> Personale › tocca l'articolo una volta. Puoi annullare un inserimento errato entro 10 minuti.</li><li>Non puoi cancellare da solo un orario registrato male, perché è un documento legale. Il capoturno inserisce la correzione con il motivo.</li></ul>"
+},
+"PG.KB[13]": {
+"l": "Cucina e temperatura",
+"a": "<ul><li><b>Misurare la temperatura:</b> Cucina › tocca il punto di misura › inserisci il valore › Salva. Se il valore è fuori limite, scegli un'azione.</li><li><b>Pulizia:</b> spunta le attività completate.</li><li>Non puoi cancellare da solo una misurazione errata. Il capoturno la corregge con il motivo.</li></ul>"
+},
+"PG.KB[14]": {
+"l": "Servizio e messaggi",
+"a": "<ul><li><b>Quale tavolo aspetta?</b> Tischblick › Attività mostra i tavoli che vogliono pagare o aspettano l'ordine o il cibo. Avanza lo stato con il pulsante verde, ad esempio pagato o servito. Se aiuti in un'altra zona, prendi l'attività. “I miei tavoli” mostra solo la tua zona.</li><li><b>Messaggi agli ospiti:</b> Prenotazioni › Messaggi. Si apre WhatsApp o SMS con un testo pronto nella lingua dell'ospite. Parte sempre dal telefono del ristorante; akilly non invia messaggi.</li><li><b>Se un ospite chiede degli allergeni:</b> sono indicati con il piatto nel menu QR. Nel dubbio chiedi alla cucina, non tirare mai a indovinare.</li></ul>"
+}
 }
