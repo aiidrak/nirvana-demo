@@ -9,7 +9,9 @@ import content as C
 import pages as PG
 import i18n
 import messaging
+import kb
 messaging.apply(C, PG)
+PG.KB = kb.KB
 i18n.install(C, PG)
 from urllib.parse import quote
 
@@ -157,12 +159,18 @@ def build(lang, page="home"):
     k["a"] = {x: y for x, y in k["a"].items() if x != "dev"}
     k["lbl"] = {"today": k["lbl"]["today"]}
     k["branches"] = [dict(id=b["id"], kw=b["kw"], **branch_today(b[lang])) for b in C.BRANCHES]
-    k["topics"] = [({"kw": t["kw"], "id": "today" if t["id"] == "dev" else t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for t in C.TOPICS]
+    k["topics"] = [({"kw": t["kw"], "id": "today" if t["id"] == "dev" else t["id"]} if "id" in t else {"kw": t["kw"], "a": t[lang]}) for i, t in enumerate(C.TOPICS) if i != 4]
+    lbl = {e["id"]: e[lang]["l"] for e in PG.KB}
+    lbl["contact"] = next(c["l"] for c in C.CHAT[lang]["start"] if c["id"] == "contact")
+    lbl["home"] = next(c["l"] for c in C.CHAT[lang]["after"] if c["id"] == "home")
+    k["kb"] = [{"id": e["id"], "kw": e["kw"] + C.TOPICS[4]["kw"] * (e["id"] == "prices"), "a": e[lang]["a"], "next": [{"id": x, "l": lbl[x]} for x in e["next"] + ["home"]]} for e in PG.KB]
+    st = [c for c in k["start"] if c["id"] != "dev"]
+    k["start"] = st[:-1] + [{"id": x, "l": lbl[x]} for x in kb.START] + st[-1:]
     v["chat_json"] = js(k)
     v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
     feed = PG.FEED_BK[lang] if page == "buchhaltung" else C.FEED[lang] if not pg["feed"] else [f for f in C.FEED[lang] if pg["feed"] in (C.FEED["de"][C.FEED[lang].index(f)][3] + C.FEED["de"][C.FEED[lang].index(f)][0])]
     v["feed_json"] = js(feed)
-    faq = [(q, C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
+    faq = [(q, PG.KB[0][lang]["a"] if i == 4 else C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
     v["faq_items"] = "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in faq)
     extra(v, lang, home, meta)
     v["steps_json"] = js(C.STEPS[lang])

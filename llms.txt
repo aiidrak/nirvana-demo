@@ -2,7 +2,7 @@
 
 > akilly is mobile-first software with AI for small and medium-sized businesses in Germany: restaurants, wholesale and trades, and bookkeeping. Orders, reservations, enquiries and receipts arrive as messages, emails, photos, PDFs or voice notes; akilly understands them, checks them against rules and prepares them as work that the team confirms with one tap. akilly is not an ERP and does not replace a till, bank or DATEV; it feeds data into them.
 
-Provider: Terras Vertriebs- und Marketing GmbH, Dieselstraße 25, 46539 Dinslaken, Germany. Contact: info@akilly.de, +49 2064 4571335. Servers and data in the EU. The website is available in German, Turkish, English, Arabic, Italian, Greek, Polish, Romanian, Russian and Ukrainian. Prices are given only in a personal offer.
+Provider: Terras Vertriebs- und Marketing GmbH, Dieselstraße 25, 46539 Dinslaken, Germany. Contact: info@akilly.de, +49 2064 4571335. Servers and data in the EU. The website is available in German, Turkish, English, Arabic, Italian, Greek, Polish, Romanian, Russian and Ukrainian. Restaurant prices (net, plus VAT, as of December 2026): Gastro Komplett €249 a month, Gastro Start €129 a month, single modules from €29 (minimum €99 a month), no commission on sales, 12-month term. Retail and other sectors get a personal quote.
 
 ## Solutions
 

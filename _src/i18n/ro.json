@@ -1173,5 +1173,65 @@ null,
 "Pot clienții să comande în continuare prin WhatsApp sau mesaj vocal?",
 "Cum funcționează plățile și avansurile?"
 ],
-"PG.X.faq_h": "Întrebări frecvente"
+"PG.X.faq_h": "Întrebări frecvente",
+"PG.KB[0]": {
+"l": "Prețuri gastronomie",
+"a": "<p><b>Prețuri gastronomie</b>, nete pe lună, fără comision din vânzări:</p><ul><li><b>Gastro Komplett: 249 €</b>, aproximativ 8 € pe zi. Tot ce are Start, plus fișă inteligentă a oaspeților și mementouri, comenzi și casă, inbox IA, profit, contabilitate, achiziții, timp de lucru, personal, bucătărie și sezonul de Ramadan și iftar. 1.500 de acțiuni IA pe lună incluse.</li><li><b>Gastro Start: 129 €</b>, aproximativ 4 € pe zi. Rezervări și plan 3D al sălii cu avans, meniu QR cu fotografii gata făcute și site web pentru restaurant. 300 de acțiuni IA pe lună incluse.</li></ul><p>Luate separat, aceleași funcții costă 440 € și 157 €. Toate prețurile plus TVA, valabile din decembrie 2026. Pentru comerț și alte domenii pregătim o ofertă.</p>"
+},
+"PG.KB[1]": {
+"l": "Module individuale",
+"a": "<p><b>Module individuale</b>, nete pe lună:</p><ul><li>Rezervări și plan 3D al sălii: 79 €, cu avans, link pentru oaspete și WhatsApp</li><li>Meniu QR și comandă la masă: 49 €, preparate și fotografii gata făcute, alergeni, halal</li><li>Fișă inteligentă a oaspeților: 49 €, vizite, masa preferată, alergii, zile de naștere</li><li>Pregătirea contabilității: 49 €, 100 de documente incluse, apoi 0,20 € per document</li><li>Site web: 29 €, din datele dvs., fotografii proprii, buton de rezervare</li><li>Achiziții: 29 €, comenzi la furnizor, aviz de livrare prin fotografie</li><li>Controlul pierderilor: 29 €, doar împreună cu achizițiile</li><li>Ramadan și iftar: 199 € pe sezon, 149 € cu rezervările</li><li>Tischblick, starea meselor în timp real: la cerere</li></ul><p>Minimul pentru module individuale: 99 € pe lună. De acolo, Gastro Start la 129 € sau Komplett la 249 € este adesea mai avantajos.</p>"
+},
+"PG.KB[2]": {
+"l": "Început și durată",
+"a": "<p><b>Cum începeți:</b> La început plătiți două abonamente lunare: 498 € pentru Komplett, 258 € pentru Start, de la 198 € pentru module individuale. Acestea acoperă primele 60 de zile și configurarea.</p><ul><li>Puteți renunța în primele 60 de zile fără alte costuri. Suma de început nu se returnează.</li><li>Dacă rămâneți, configurarea este gratuită. Plătiți abonamentul lunar din luna a 3-a.</li><li>Durata este de 12 luni.</li></ul><p>Încercați întâi: demo gratuit fără înregistrare pe <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
+},
+"PG.KB[3]": {
+"l": "Acțiuni IA",
+"a": "<p><b>IA în utilizare normală este inclusă</b> (fair use): Gastro Start 300, Komplett 1.500, module individuale 300 de acțiuni IA pe lună. O acțiune IA este, de exemplu, un mesaj sau un document citit. La 80 % primiți o notificare. 500 de acțiuni în plus costă 15 €.</p>"
+},
+"PG.KB[4]": {
+"l": "Comparație cu piața",
+"a": "<p><b>Cât ați plăti separat:</b> Funcțiile din Gastro Komplett costă de obicei împreună între 200 și 610 € pe lună la furnizori individuali din Germania, adesea plus comision sau taxă per oaspete.</p><ul><li>Rezervare mese cu avans: 50 până la 230 €</li><li>Meniu QR și comandă la masă: 49 până la 69 €, adesea plus 2,5 până la 5 % din vânzări</li><li>Fișa oaspeților și clienți fideli: 39 până la 49 €</li><li>Site web pentru restaurant: de la 34 €</li><li>Documente pentru contabilitate: 19 până la 99 €</li><li>Achiziții și stoc: 9 până la 129 €</li></ul><p>Cu akilly: 249 € pentru tot, fără comision. <small>Intervale din liste de prețuri publicate, consultate în decembrie 2026. Funcțiile pot diferi; sistemele de casă nu au fost comparate.</small></p>"
+},
+"PG.KB[5]": {
+"l": "Reducere",
+"a": "<p>Se aplică prețurile din lista noastră. Dacă aveți nevoi speciale, de exemplu mai multe locații, discutăm cu plăcere personal. <a href=\"#kontakt\">Programați o discuție</a></p>"
+},
+"PG.KB[6]": {
+"l": "Ramadan și iftar",
+"a": "<p><b>Ramadan și iftar:</b> o vizualizare de sezon separată pentru rezervări de iftar cu avans. Inclusă în Gastro Komplett, separat 199 € pe sezon, 149 € împreună cu modulul de rezervări. Net, plus TVA.</p>"
+},
+"PG.KB[7]": {
+"l": "Ghiduri pentru echipă",
+"a": "<p>Ghiduri scurte pentru echipa dvs. în aplicația restaurantului. Fiecare sarcină durează cel mult trei atingeri. Cu ce vă pot ajuta?</p>"
+},
+"PG.KB[8]": {
+"l": "Autentificare și instalare",
+"a": "<p><b>Autentificare:</b> Pe telefon deschideți <b>app.akilly.de/panel/</b> și conectați-vă cu numele de utilizator, numele restaurantului și parola primite de la șef.</p><p><b>Ca o aplicație:</b> pe iPhone prin Partajare și „Adaugă pe ecranul principal”, pe Android prin meniul ⋮ și „Adaugă pe ecranul de pornire”. Nu trebuie instalat nimic.</p><p>Aplicația se deschide în limba telefonului; sus puteți comuta între DE, TR, EN și AR. Pentru exercițiu: <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>. Nimic de acolo nu este real.</p>"
+},
+"PG.KB[9]": {
+"l": "Primirea oaspeților",
+"a": "<ul><li><b>Sosește un oaspete cu rezervare:</b> Rezervări › Deschise › atingeți sosirea pe rândul oaspetelui. Atins din greșeală? Deschideți rezervarea și anulați sosirea. Dacă oaspetele nu vine, deschideți rezervarea și marcați-o ca neprezentare.</li><li><b>Oaspete fără rezervare:</b> Rezervări › fără rezervare › atingeți numărul de persoane. O masă liberă potrivită este alocată automat.</li><li>Dacă apare, de exemplu, „Masa 2 · liberă până la 20:30”, spuneți-i oaspetelui: după aceea masa este rezervată.</li></ul>"
+},
+"PG.KB[10]": {
+"l": "Rezervare prin telefon sau WhatsApp",
+"a": "<ul><li><b>La telefon:</b> Rezervări › Rezervare nouă › introduceți mobilul și numărul de persoane, alegeți ziua și ora › Salvare. Trimiteți confirmarea pe WhatsApp cu o atingere. Oaspeții cunoscuți apar cu numărul de vizite.</li><li><b>Cerere pe WhatsApp:</b> copiați mesajul oaspetelui › Inbox IA › Lipire. akilly îl citește. Verificați, preluați-l ca rezervare și trimiteți răspunsul gata făcut pe WhatsApp.</li><li>După un apel puteți nota scurt convorbirea și vocal.</li></ul>"
+},
+"PG.KB[11]": {
+"l": "Comenzi și casă",
+"a": "<ul><li><b>La masă:</b> Comandă › Masă › alegeți masa › număr de persoane › atingeți preparatele › trimiteți la casă. Casa tipărește bonul pentru bucătărie.</li><li><b>Comandă online sau QR:</b> Comenzi › confirmați și alegeți timpul de preparare. Când e gata, marcați ca gata.</li><li><b>Dacă apare „nu e în casă”:</b> verificați întâi casa. Dacă lipsește comanda, trimiteți-o din nou; dacă există deja, marcați ca deja în casă. Dacă nu sunteți sigur, întrebați șeful. Aplicația nu trimite niciodată de două ori singură.</li></ul>"
+},
+"PG.KB[12]": {
+"l": "Timp de lucru și ture",
+"a": "<ul><li><b>Începutul turei:</b> Panou › Timp de lucru › începeți. Pauza și reluarea cu o atingere, la final ieșirea. Pe o tabletă comună: nume › PIN.</li><li><b>Turele dvs.:</b> Personal › Turele mele. Acolo predați o tură sau anunțați că sunteți bolnav.</li><li><b>Băutură sau masă pentru personal:</b> Personal › atingeți articolul o dată. O înregistrare greșită o puteți anula în 10 minute.</li><li>Nu puteți șterge singur un timp de lucru greșit, pentru că este un document legal. Șeful de tură introduce corectura cu motivul.</li></ul>"
+},
+"PG.KB[13]": {
+"l": "Bucătărie și temperatură",
+"a": "<ul><li><b>Măsurarea temperaturii:</b> Bucătărie › atingeți punctul de măsurare › introduceți valoarea › Salvare. Dacă valoarea e în afara limitei, alegeți o acțiune.</li><li><b>Curățenie:</b> bifați sarcinile terminate.</li><li>Nu puteți șterge singur o măsurătoare greșită. Șeful de tură o corectează cu motivul.</li></ul>"
+},
+"PG.KB[14]": {
+"l": "Servire și mesaje",
+"a": "<ul><li><b>Ce masă așteaptă?</b> Tischblick › Sarcini arată mesele care vor să plătească sau așteaptă comanda ori mâncarea. Avansați starea cu butonul verde, de exemplu plătit sau servit. Când ajutați în altă zonă, preluați sarcina. „Mesele mele” arată doar zona dvs.</li><li><b>Mesaje către oaspeți:</b> Rezervări › Mesaje. Se deschide WhatsApp sau SMS cu un text gata făcut în limba oaspetelui. Se trimite mereu de pe telefonul restaurantului; akilly nu trimite mesaje.</li><li><b>Dacă un oaspete întreabă de alergeni:</b> sunt indicați la preparat în meniul QR. Dacă nu sunteți sigur, întrebați bucătăria, nu ghiciți niciodată.</li></ul>"
+}
 }
