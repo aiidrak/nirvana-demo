@@ -18,8 +18,8 @@ KB = [
         "<b>Gastro Start: 129 €</b>, rund 4 € am Tag. Reservierung und 3D-Saalplan mit Anzahlung, QR-Speisekarte mit fertigen Fotos und Restaurant-Website. 300 KI-Aktionen im Monat inklusive."]) +
         "<p>Einzeln gebucht kosten dieselben Funktionen 440 € beziehungsweise 157 €. Alle Preise zzgl. MwSt., Stand Dezember 2026. Für Handel und andere Branchen erstellen wir ein Angebot.</p>"},
   "tr": {"l": "Gastro fiyatları", "a": "<p><b>Gastro fiyatları</b>, aylık, KDV hariç, ciro komisyonu yok:</p>" + ul([
-        "<b>Gastro Komplett: 249 €</b>, günde yaklaşık 8 €. Start'taki her şey, ayrıca akıllı misafir kartı ve hatırlatmalar, sipariş ve kasa, KI-Eingang, kâr, muhasebe, satın alma, çalışma saatleri, personel, mutfak ve Ramazan/İftar sezonu. Ayda 1.500 KI işlemi dahil.",
-        "<b>Gastro Start: 129 €</b>, günde yaklaşık 4 €. Kaporalı rezervasyon ve 3D salon planı, hazır fotoğraflı QR menü ve restoran web sitesi. Ayda 300 KI işlemi dahil."]) +
+        "<b>Gastro Komplett: 249 €</b>, günde yaklaşık 8 €. Start'taki her şey, ayrıca akıllı misafir kartı ve hatırlatmalar, sipariş ve kasa, Yapay zekâ gelen kutusu, kâr, muhasebe, satın alma, çalışma saatleri, personel, mutfak ve Ramazan/İftar sezonu. Ayda 1.500 yapay zekâ işlemi dahil.",
+        "<b>Gastro Start: 129 €</b>, günde yaklaşık 4 €. Kaporalı rezervasyon ve 3D salon planı, hazır fotoğraflı QR menü ve restoran web sitesi. Ayda 300 yapay zekâ işlemi dahil."]) +
         "<p>Aynı özellikler tek tek alınınca 440 € ve 157 € tutar. Tüm fiyatlara KDV eklenir, Aralık 2026 itibarıyla. Perakende ve diğer sektörler için teklif hazırlıyoruz.</p>"},
   "en": {"l": "Restaurant prices", "a": "<p><b>Restaurant prices</b>, net per month, no commission on sales:</p>" + ul([
         "<b>Gastro Komplett: €249</b>, about €8 a day. Everything in Start, plus smart guest file and reminders, ordering and till, AI inbox, profit, bookkeeping, purchasing, working time, staff, kitchen and the Ramadan and iftar season. 1,500 AI actions a month included.",
@@ -80,7 +80,7 @@ KB = [
  {"id": "p_ki", "kw": ["ki-aktion", "ki aktion", "ki-aktionen", "kontingent", "fair use", "ai action", "ai actions", "ai limit", "kota", "ki işlem", "ki islem", "yapay zeka hakkı", "limit", "azioni ia", "akcje ai", "acțiuni ia", "действия ии", "дії ші", "إجراءات الذكاء"],
   "next": ["prices", "p_start", "contact"],
   "de": {"l": "KI-Aktionen", "a": "<p><b>KI im normalen Betrieb ist inklusive</b> (Fair Use): Gastro Start 300, Komplett 1.500, Einzelmodule 300 KI-Aktionen im Monat. Eine KI-Aktion ist zum Beispiel eine gelesene Nachricht oder ein gelesener Beleg. Bei 80 % bekommen Sie einen Hinweis. 500 weitere Aktionen kosten 15 €.</p>"},
-  "tr": {"l": "KI işlemleri", "a": "<p><b>Normal kullanımda yapay zekâ dahildir</b> (adil kullanım): Gastro Start'ta 300, Komplett'te 1.500, tek modüllerde ayda 300 KI işlemi. Bir KI işlemi örneğin okunan bir mesaj ya da okunan bir fiştir. %80'e gelince uyarı alırsınız. 500 ek işlem 15 €.</p>"},
+  "tr": {"l": "Yapay zekâ işlemleri", "a": "<p><b>Normal kullanımda yapay zekâ dahildir</b> (adil kullanım): Gastro Start'ta 300, Komplett'te 1.500, tek modüllerde ayda 300 yapay zekâ işlemi. Bir yapay zekâ işlemi örneğin okunan bir mesaj ya da okunan bir fiştir. %80'e gelince uyarı alırsınız. 500 ek işlem 15 €.</p>"},
   "en": {"l": "AI actions", "a": "<p><b>AI in normal use is included</b> (fair use): Gastro Start 300, Komplett 1,500, single modules 300 AI actions a month. One AI action is, for example, a message or a receipt that gets read. At 80 % you get a notice. 500 more actions cost €15.</p>"}},
  # 4 Vergleich
  {"id": "p_cmp", "kw": ["vergleich", "günstiger", "guenstiger", "andere anbieter", "konkurrenz", "markt", "compare", "comparison", "competitor", "cheaper", "karşılaştır", "karsilastir", "rakip", "daha ucuz", "piyasa", "confronto", "σύγκριση", "porównanie", "comparație", "сравнение", "порівняння", "مقارنة"],
@@ -157,7 +157,7 @@ KB = [
         "Nach einem Telefonat können Sie das Gespräch auch kurz per Sprache notieren."])},
   "tr": {"l": "Telefon ya da WhatsApp'tan rezervasyon", "a": ul([
         "<b>Telefonla:</b> Rezervasyonlar › <b>Yeni rezervasyon</b> › cep numarasını ve kişi sayısını yazın, gün ve saati seçin › <b>Kaydet</b>. Onayı <b>WhatsApp</b> ile tek dokunuşla gönderin. Bilinen misafir ziyaret sayısıyla gelir.",
-        "<b>WhatsApp isteği:</b> Misafirin mesajını kopyalayın › <b>KI-Eingang</b> › <b>Yapıştır</b>. Okuma kendiliğinden başlar. Kontrol edin › <b>Rezervasyon</b> › hazır cevabı WhatsApp ile gönderin.",
+        "<b>WhatsApp isteği:</b> Misafirin mesajını kopyalayın › <b>Yapay zekâ gelen kutusu</b> › <b>Yapıştır</b>. Okuma kendiliğinden başlar. Kontrol edin › <b>Rezervasyon</b> › hazır cevabı WhatsApp ile gönderin.",
         "Telefon görüşmesinden sonra <b>Telefonu sesle not et</b> ile kısaca söyleyebilirsiniz."])},
   "en": {"l": "Booking by phone or WhatsApp", "a": ul([
         "<b>On the phone:</b> Reservations › New reservation › enter mobile number and number of people, pick day and time › Save. Send the confirmation by WhatsApp with one tap. Known guests appear with their number of visits.",
