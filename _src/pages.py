@@ -2,7 +2,7 @@
 # Jede Seite gibt es in allen Sprachen: /<slug>/, /tr/<slug>/, /en/<slug>/.
 # "sections" = welche Abschnitte aus template.html auf der Seite stehen (Reihenfolge wie im Template).
 
-WA_NUMBER = "491634837543"   # WhatsApp des Vertriebs; wird nur als Link genutzt, nicht als Text angezeigt
+WA_NUMBER = "491638811775"   # WhatsApp des Vertriebs; wird nur als Link genutzt, nicht als Text angezeigt
 SUPABASE_URL = "https://jxunxvxkmdognahwkpgp.supabase.co"
 SUPABASE_KEY = "sb_publishable_NKnUPoOyOxCxAUyMTXf5tQ_2sItM3nJ"   # öffentlicher Schlüssel, Schutz über Datenbankregeln
 
