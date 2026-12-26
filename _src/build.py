@@ -88,7 +88,7 @@ def extra(v, lang, home, meta):
         col(v["ft_solutions"], [f'<a href="{home}{PG.PAGES[k]["slug"]}">{t}</a>' for k, t in sol])
         + col(v["ft_company"], [f'<a href="{home}{PG.PAGES[k]["slug"]}{a}">{t}</a>' for k, t, a in comp])
         + col(v["ft_contact"], ['<a href="mailto:info@akilly.de">info@akilly.de</a>', '<a href="tel:+4920644571335">02064 4571335</a>', "Dieselstraße 25<br>46539 Dinslaken"])
-        + col(v["ft_legal"], ['<a href="/impressum.html">Impressum</a>', f'<a href="/datenschutz.html">{v["footer_privacy"]}</a>', '<a href="/avv.html">AVV</a>']
+        + col(v["ft_legal"], ['<a href="/impressum.html">Impressum</a>', f'<a href="/datenschutz.html">{v["footer_privacy"]}</a>', '<a href="/agb.html">AGB</a>', '<a href="/avv.html">AVV</a>']
               + ([f'<small>{v["ft_legal_note"]}</small>'] if lang != "de" else [])))
     y, m, d = PG.UPDATED.split("-")
     v["updated"] = f'<time datetime="{PG.UPDATED}">{d}.{m}.{y}</time>'
