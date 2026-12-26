@@ -18,7 +18,7 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 
 - Jede Sprache ist eine Datei in `_src/i18n/<code>.json` und ein Eintrag in `LANG_META` in `_src/i18n.py`. Dann `python3 _src/build.py` ausführen.
 - DE, TR und EN stehen direkt in `content.py` und `pages.py`. AR ist von Hand übersetzt und wird von rechts nach links gesetzt (`dir="rtl"`).
-- IT, EL, PL, RO, RU und UK sind einmal mit KI übersetzt. Ihre Seiten zeigen im Footer den Hinweis, dass die deutsche Fassung gilt. Rechtstexte (Impressum, Datenschutz, AVV) bleiben deutsch.
+- IT, EL, PL, RO, RU und UK sind einmal mit KI übersetzt. Ihre Seiten zeigen im Footer den Hinweis, dass die deutsche Fassung gilt. Rechtstexte (Impressum, Datenschutz, AGB, AVV) bleiben deutsch.
 - `null` in einer Sprachdatei übernimmt den englischen Wert (Symbole, Farben, Links).
 - Nur deutsche Seiten leiten weiter: zur gemerkten Wahl (`akilly-lang`), sonst zur Handysprache, sonst Englisch. Suchmaschinen werden nie umgeleitet.
 - Jede Seite verweist per `hreflang` auf alle Sprachen und `x-default` (Deutsch); die `sitemap.xml` enthält alle Sprachfassungen.
