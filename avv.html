@@ -12,14 +12,16 @@ button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:
 table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--ln);overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}th{font-weight:600}
 .box{border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:14px 0}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}.sig div{border-top:1px solid var(--ink);padding-top:6px;font-size:14px}
+.sub{table-layout:fixed}.sub tr{break-inside:avoid}.sub th:nth-child(1){width:23%}.sub th:nth-child(3){width:27%}
 @media(max-width:560px){.sig{grid-template-columns:1fr}table{font-size:14px}}
+@media screen and (max-width:560px){.sub,.sub tbody,.sub tr,.sub td{display:block}.sub tr:first-child{display:none}.sub tr{padding:10px 0;border-bottom:1px solid var(--ln)}.sub td{border:0;padding:1px 0}.sub td:first-child{font-weight:600}.sub td:last-child::before{content:"Ort: "}.sub td:last-child{margin-top:3px}}
 @media print{:root{color-scheme:light}body{background:#fff;color:#000}.noprint{display:none}.w{max-width:none;padding:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
 .brand{display:flex;align-items:center;justify-content:space-between;background:#0A1530;color:#F3F6FF;padding:0 20px;height:56px}.brand .logo{font:400 22px "Archivo Black",sans-serif;text-decoration:none;color:#F3F6FF}.brand .logo span{color:#7CF2C6}.brand .back{color:#9DA9C8;font-size:15px;text-decoration:none}
 :focus-visible{outline:3px solid #7CF2C6;outline-offset:3px;border-radius:6px}</style></head>
 <body><header class="brand noprint"><a class="logo" href="/" aria-label="akilly">a<span>ki</span>lly</a><a class="back" href="/">← Startseite</a></header><div class="w">
 <div class="top noprint"><span></span><button type="button" onclick="print()">Drucken oder als PDF speichern</button></div>
 <h1>Vertrag zur Auftragsverarbeitung (AVV)</h1>
-<p class="mut">nach Art. 28 Abs. 3 DSGVO · Fassung Dezember 2026</p>
+<p class="mut">nach Art. 28 Abs. 3 DSGVO · Fassung vom 27. Dezember 2026</p>
 
 <div class="box">
 <p><b>Auftraggeber (Verantwortlicher):</b> der Betrieb, der akilly nutzt, wie im Hauptvertrag bzw. im Angebot genannt.</p>
@@ -86,10 +88,10 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td
 
 <h2>Anlage 1: Art der Verarbeitung</h2>
 <table>
-<tr><th>Zweck</th><td>Bereitstellung und Betrieb der akilly-Software für den Auftraggeber: Reservierungen und Warteliste, Tischplan, Bestellungen und Vorbestellungen, Nachrichten an Gäste und Kunden, Erfassung und Weitergabe von Belegen, Support.</td></tr>
-<tr><th>Art</th><td>Erheben, Speichern, Ordnen, Anzeigen, Übermitteln an vom Auftraggeber gewählte Empfänger (z. B. Steuerberater), Löschen.</td></tr>
-<tr><th>Datenarten</th><td>Namen, Kontaktdaten (Telefon, E-Mail), Reservierungs- und Bestelldaten (Datum, Uhrzeit, Personenzahl, Auswahl), freiwillige Angaben der Gäste (z. B. Anlass, Kinderstuhl, Allergien), Einwilligungen, Zahlungsstatus (ohne Karten- oder Kontodaten), Belege und Rechnungen, Nutzerkonten der Mitarbeiter (Name, Rolle, Anmeldedaten), technische Protokolldaten.</td></tr>
-<tr><th>Besondere Kategorien</th><td>Nur wenn Gäste freiwillig Allergien oder Unverträglichkeiten angeben (Gesundheitsdaten, Art. 9 DSGVO). Diese Angaben werden nur zur Bewirtung verwendet.</td></tr>
+<tr><th>Zweck</th><td>Bereitstellung und Betrieb der akilly-Software für den Auftraggeber: Reservierungen und Warteliste, Tischplan, Bestellungen und Vorbestellungen, Nachrichten an Gäste und Kunden, Personal und Arbeitszeit, Erfassung und Weitergabe von Belegen, Auswertung von Nachrichten, Fotos und Dokumenten mit KI, Support.</td></tr>
+<tr><th>Art</th><td>Erheben, Speichern, Ordnen, Anzeigen, Auswerten mit KI, Übermitteln an vom Auftraggeber gewählte Empfänger (z. B. Steuerberater), Löschen.</td></tr>
+<tr><th>Datenarten</th><td>Namen, Kontaktdaten (Telefon, E-Mail), Reservierungs- und Bestelldaten (Datum, Uhrzeit, Personenzahl, Auswahl), freiwillige Angaben der Gäste (z. B. Anlass, Kinderstuhl, Allergien), Einwilligungen, Zahlungsstatus (ohne Karten- oder Kontodaten), Belege und Rechnungen, Inhalte von Nachrichten, Bildschirmfotos, Sprachnachrichten und Chats, die mit KI ausgewertet werden, Bewertungen, Mitarbeiterdaten (Name, Rolle, Anmeldedaten, Dienstplan, Arbeitszeiten), technische Protokolldaten.</td></tr>
+<tr><th>Besondere Kategorien</th><td>Nur wenn Gäste freiwillig Allergien oder Unverträglichkeiten angeben (Gesundheitsdaten, Art. 9 DSGVO). Diese Angaben werden nur zur Bewirtung verwendet. Stehen sie in einer Nachricht oder einem Chat, den der Auftraggeber mit KI auswertet, erhält sie auch der jeweilige KI-Dienst aus Anlage 3.</td></tr>
 <tr><th>Betroffene</th><td>Gäste und Kunden des Auftraggebers, Interessenten, Geschäftspartner (z. B. Lieferanten, Fachhändler), Mitarbeiter des Auftraggebers.</td></tr>
 </table>
 
@@ -117,17 +119,21 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 14px}th,td
 <ul>
 <li>Datensparsamkeit: Es werden nur Daten abgefragt, die für den Zweck nötig sind; freiwillige Angaben sind als solche gekennzeichnet.</li>
 <li>Einwilligungen (z. B. für Werbung oder Geburtstagsgrüße) werden einzeln abgefragt und gespeichert.</li>
-<li>Die KI-Funktionen schlagen nur vor; Versand, Buchung und Zahlung erfolgen erst nach Bestätigung durch einen Menschen.</li>
+<li>Die KI-Funktionen schlagen nur vor; Versand, Buchung und Zahlung erfolgen erst nach Bestätigung durch einen Menschen. Ausnahme: Der KI-Chat für Gäste beantwortet Fragen selbst. Er ist als KI gekennzeichnet, und der Auftraggeber kann ihn abschalten.</li>
+<li>Die KI-Funktion für Nachrichten speichert Fotos und Sprachnachrichten nicht in der Software, sondern nur den daraus gelesenen Text.</li>
 <li>Die Maßnahmen werden mindestens jährlich und bei wesentlichen Änderungen überprüft.</li>
 </ul>
 
 <h2>Anlage 3: Unterauftragsverarbeiter</h2>
-<table>
+<table class="sub">
 <tr><th>Anbieter</th><th>Leistung</th><th>Ort</th></tr>
 <tr><td>Supabase, Inc.</td><td>Datenbank, Anmeldung, Dateispeicher</td><td>Daten in der EU; Unternehmen in den USA, Standardvertragsklauseln</td></tr>
-<tr><td>GitHub, Inc.</td><td>Auslieferung der Web-Anwendung (GitHub Pages)</td><td>USA, EU-US Data Privacy Framework bzw. Standardvertragsklauseln</td></tr>
-<tr><td>Anthropic, PBC</td><td>KI-Auswertung von Fotos des Gastraums für den Tischplan-Entwurf; nur wenn der Auftraggeber die Funktion nutzt. Keine Gästedaten. Daten werden nicht zum Training verwendet.</td><td>USA, Standardvertragsklauseln</td></tr>
-<tr><td>jsDelivr</td><td>Auslieferung von Programmbibliotheken (CDN)</td><td>weltweites Netz, Betreiber in der EU</td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Auslieferung der Anwendung app.akilly.de und der damit erstellten Webseiten, Schutz vor Angriffen. Verarbeitet technische Zugriffsdaten (z. B. IP-Adresse).</td><td>weltweites Netz, Unternehmen in den USA; EU-US Data Privacy Framework und Standardvertragsklauseln</td></tr>
+<tr><td>Anthropic Ireland, Limited (Konzern: Anthropic, PBC)</td><td>KI-Auswertung, nur wenn der Auftraggeber die jeweilige Funktion nutzt: Nachrichten und Bildschirmfotos von Gästen (KI-Eingang), Sprachassistent und KI-Chat (als Text), Antwortentwürfe auf Bewertungen, Lieferantenrechnungen, Speisekarten und Zutaten, Fotos des Gastraums. Kann Namen, Telefonnummern, Adressen und freiwillige Angaben der Gäste enthalten, beim Sprachassistenten auch Namen von Mitarbeitern im Dienst. Keine Verwendung zum Training.</td><td>Irland und USA; Standardvertragsklauseln</td></tr>
+<tr><td>Google (Google Cloud EMEA Limited, Irland; Konzern: Google LLC)</td><td>Gemini API, nur wenn der Auftraggeber die jeweilige Funktion nutzt: Umwandlung von Sprachnachrichten der Gäste in Text (kann Namen, Telefonnummern und freiwillige Angaben enthalten); Logo auf Gerichtefotos (keine Gästedaten). Keine Verwendung zur Verbesserung der Produkte von Google.</td><td>Irland und USA; EU-US Data Privacy Framework und Standardvertragsklauseln</td></tr>
+<tr><td>GitHub, Inc.</td><td>Auslieferung der Website akilly.de und Weiterleitung älterer Links auf die Anwendung. Verarbeitet nur technische Zugriffsdaten (z. B. IP-Adresse).</td><td>USA; EU-US Data Privacy Framework bzw. Standardvertragsklauseln</td></tr>
 </table>
-<p class="mut">Stand: Dezember 2026. Fragen zu diesem Vertrag: info@akilly.de</p>
+<h3>Keine Unterauftragsverarbeiter</h3>
+<p>Einige Funktionen nutzen Dienste, die das Gerät des Nutzers oder der Auftraggeber selbst anspricht: Spracherkennung des Browsers, Mitteilungsdienste des Geräteherstellers oder Browsers (Inhalt verschlüsselt), Karten und Adresssuche von OpenStreetMap, Google Maps und WhatsApp nach Antippen eines Links sowie die Kasse und die Zahlungsdienste des Auftraggebers. Diese Anbieter handeln nicht im Auftrag von akilly.</p>
+<p class="mut">Stand: 27. Dezember 2026. Fragen zu diesem Vertrag: info@akilly.de</p>
 </div></body></html>
