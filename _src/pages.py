@@ -9,8 +9,8 @@ SUPABASE_KEY = "sb_publishable_NKnUPoOyOxCxAUyMTXf5tQ_2sItM3nJ"   # öffentliche
 ALL = ["zielgruppen", "ablauf", "ki", "tischplan", "buchhaltung", "konfigurator", "jtl", "module", "assistent", "kunden", "prinzipien"]
 
 PAGES = {
-    "home": {"slug": "", "sections": ["zielgruppen", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
-    "gastro": {"slug": "gastro/", "sections": ["ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
+    "home": {"slug": "", "sections": ["zielgruppen", "videos", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
+    "gastro": {"slug": "gastro/", "sections": ["videos", "ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
     "handel": {"slug": "handel/", "sections": ["ablauf", "konfigurator", "jtl", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Groß", "branch": "trade"},
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
     "sicherheit": {"slug": "sicherheit/", "sections": ["sicherheit", "ueberuns"], "feed": None, "plain": True},
@@ -364,7 +364,7 @@ ER_SOURCES = [("IHK Region Stuttgart: E-Rechnungen", "https://www.ihk.de/stuttga
 EINBLICK = [5, 1, 0]
 
 # Stand der Seite (Footer)
-UPDATED = "2026-12-15"
+UPDATED = "2026-12-27"
 
 
 # Häufige Fragen (Startseite, mit FAQPage-Daten). Antworten: geprüfte Texte des Assistenten (C.TOPICS).
@@ -399,3 +399,32 @@ FAQ = {
  ]
 }
 X["faq_h"] = {"de": "Häufige Fragen", "tr": "Sık sorulan sorular", "en": "Frequently asked questions"}
+
+# Videos: liegen zentral auf app.akilly.de/downloads/, hier nur verlinkt. Name: (Textschlüssel, Breite, Höhe, Sekunden)
+VIDEO_BASE = "https://app.akilly.de/demo/downloads/video/"
+VIDEO_LANGS = ("de", "tr", "en", "it", "el", "ar")
+VIDEOS = {
+ "product-video": ("vd_prod", 2560, 1440, 211),
+ "promo-short": ("vd_promo", 1440, 2560, 58),
+ "ai-inbox": ("vd_inbox", 1170, 2532, {"de": 65, "tr": 66, "en": 65, "it": 66, "el": 66, "ar": 65}),
+ "tischblick": ("vd_table", 2560, 1440, 127),
+ "order-flow": ("vd_order", 1920, 1080, {"de": 137, "tr": 130, "en": 127, "it": 131, "el": 142, "ar": 136}),
+}
+# Das erste Video steht groß, die übrigen daneben
+PAGE_VIDEOS = {"home": ["product-video", "promo-short", "ai-inbox", "tischblick"], "gastro": ["order-flow", "tischblick", "ai-inbox"]}
+X.update({
+ "vd_h": {"de": "akilly in Videos", "tr": "Videolarla akilly", "en": "akilly in videos"},
+ "vd_p": {"de": "Kurze Videos aus der Restaurant-App, mit Beispieldaten.", "tr": "Restoran uygulamasından kısa videolar, örnek verilerle.", "en": "Short videos from the restaurant app, with sample data."},
+ "vd_close": {"de": "Video schließen", "tr": "Videoyu kapat", "en": "Close video"},
+ "vd_en": {"de": "", "tr": "", "en": ""},
+ "vd_prod_h": {"de": "akilly für Restaurants", "tr": "Restoranlar için akilly", "en": "akilly for restaurants"},
+ "vd_prod_p": {"de": "Der ganze Rundgang: von der Reservierung bis zur Auswertung.", "tr": "Baştan sona tur: rezervasyondan raporlara.", "en": "The full tour: from bookings to reports."},
+ "vd_promo_h": {"de": "Kurz erklärt", "tr": "Kısaca", "en": "In brief"},
+ "vd_promo_p": {"de": "akilly in einer Minute.", "tr": "Bir dakikada akilly.", "en": "akilly in one minute."},
+ "vd_inbox_h": {"de": "KI-Eingang", "tr": "Yapay zekâ gelen kutusu", "en": "AI inbox"},
+ "vd_inbox_p": {"de": "WhatsApp, Sprachnachricht oder Screenshot: reserviert in 3 Tipps.", "tr": "WhatsApp, sesli mesaj ya da ekran görüntüsü: 3 dokunuşta rezervasyon.", "en": "WhatsApp, voice note or screenshot: booked in 3 taps."},
+ "vd_table_h": {"de": "Tischblick", "tr": "Tischblick", "en": "Tischblick"},
+ "vd_table_p": {"de": "Der Status Ihrer Tische, live auf einen Blick.", "tr": "Masalarınızın durumu, canlı ve tek bakışta.", "en": "The status of your tables, live at a glance."},
+ "vd_order_h": {"de": "Bestellablauf", "tr": "Sipariş akışı", "en": "Order flow"},
+ "vd_order_p": {"de": "Vom QR-Code am Tisch über Küche und Service bis zur Zahlung.", "tr": "Masadaki QR koddan mutfağa, servise ve ödemeye.", "en": "From the QR code at the table through kitchen and service to payment."},
+})

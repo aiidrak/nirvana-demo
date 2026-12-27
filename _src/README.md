@@ -23,3 +23,6 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 - Nur deutsche Seiten leiten weiter: zur gemerkten Wahl (`akilly-lang`), sonst zur Handysprache, sonst Englisch. Suchmaschinen werden nie umgeleitet.
 - Jede Seite verweist per `hreflang` auf alle Sprachen und `x-default` (Deutsch); die `sitemap.xml` enthält alle Sprachfassungen.
 - Schriften: Griechisch, Kyrillisch und ș/ț kommen aus Fira Sans, Arabisch aus Noto Sans Arabic und Noto Kufi Arabic, alle per `unicode-range` und nur bei Bedarf geladen.
+
+## Videos
+Die Videos liegen zentral auf app.akilly.de/downloads/ und werden von dort abgespielt, nie hierher kopieren. Welche Seite welche Videos zeigt, steht in `PAGE_VIDEOS` (`pages.py`), das erste steht groß. Vorschaubilder: `/img/video/<name>-<sprache>-640.webp`, für das große Video zusätzlich `-1280.webp`. Sprachen ohne eigenes Video zeigen das englische mit Hinweis.

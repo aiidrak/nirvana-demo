@@ -1232,5 +1232,19 @@ null,
 "PG.KB[14]": {
 "l": "Obsługa i wiadomości",
 "a": "<ul><li><b>Który stolik czeka?</b> Tischblick › Zadania pokazuje stoliki, które chcą zapłacić albo czekają na zamówienie lub jedzenie. Zmieniaj status zielonym przyciskiem, na przykład zapłacono lub podano. Pomagając w innym rewirze, przejmij zadanie. „Moje stoliki” pokazuje tylko Twój rewir.</li><li><b>Wiadomości do gości:</b> Rezerwacje › Wiadomości. Otwiera się WhatsApp lub SMS z gotowym tekstem w języku gościa. Wysyłka zawsze z telefonu restauracji; akilly nie wysyła wiadomości.</li><li><b>Gdy gość pyta o alergeny:</b> są podane przy daniu w menu QR. W razie wątpliwości zapytaj kuchnię, nigdy nie zgaduj.</li></ul>"
-}
+},
+"PG.X.vd_h": "akilly na filmach",
+"PG.X.vd_p": "Krótkie filmy z aplikacji dla restauracji, z przykładowymi danymi.",
+"PG.X.vd_close": "Zamknij film",
+"PG.X.vd_en": "Filmy są po angielsku.",
+"PG.X.vd_prod_h": "akilly dla restauracji",
+"PG.X.vd_prod_p": "Pełna prezentacja: od rezerwacji po raporty.",
+"PG.X.vd_promo_h": "W skrócie",
+"PG.X.vd_promo_p": "akilly w minutę.",
+"PG.X.vd_inbox_h": "Skrzynka AI",
+"PG.X.vd_inbox_p": "WhatsApp, wiadomość głosowa lub zrzut ekranu: rezerwacja w 3 dotknięciach.",
+"PG.X.vd_table_h": "Tischblick",
+"PG.X.vd_table_p": "Status stolików na żywo, na pierwszy rzut oka.",
+"PG.X.vd_order_h": "Przebieg zamówienia",
+"PG.X.vd_order_p": "Od kodu QR przy stoliku przez kuchnię i obsługę po płatność."
 }
