@@ -1230,5 +1230,19 @@ null,
 "PG.KB[14]": {
 "l": "Servizio e messaggi",
 "a": "<ul><li><b>Quale tavolo aspetta?</b> Tischblick › Attività mostra i tavoli che vogliono pagare o aspettano l'ordine o il cibo. Avanza lo stato con il pulsante verde, ad esempio pagato o servito. Se aiuti in un'altra zona, prendi l'attività. “I miei tavoli” mostra solo la tua zona.</li><li><b>Messaggi agli ospiti:</b> Prenotazioni › Messaggi. Si apre WhatsApp o SMS con un testo pronto nella lingua dell'ospite. Parte sempre dal telefono del ristorante; akilly non invia messaggi.</li><li><b>Se un ospite chiede degli allergeni:</b> sono indicati con il piatto nel menu QR. Nel dubbio chiedi alla cucina, non tirare mai a indovinare.</li></ul>"
-}
+},
+"PG.X.vd_h": "akilly in video",
+"PG.X.vd_p": "Brevi video dell'app per ristoranti, con dati di esempio.",
+"PG.X.vd_close": "Chiudi il video",
+"PG.X.vd_en": "",
+"PG.X.vd_prod_h": "akilly per i ristoranti",
+"PG.X.vd_prod_p": "Il tour completo: dalla prenotazione ai report.",
+"PG.X.vd_promo_h": "In breve",
+"PG.X.vd_promo_p": "akilly in un minuto.",
+"PG.X.vd_inbox_h": "Inbox IA",
+"PG.X.vd_inbox_p": "WhatsApp, vocale o screenshot: prenotato in 3 tocchi.",
+"PG.X.vd_table_h": "Tischblick",
+"PG.X.vd_table_p": "Lo stato dei tavoli, dal vivo e a colpo d'occhio.",
+"PG.X.vd_order_h": "Flusso dell'ordine",
+"PG.X.vd_order_p": "Dal QR al tavolo alla cucina, al servizio e al pagamento."
 }

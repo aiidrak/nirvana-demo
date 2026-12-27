@@ -1233,5 +1233,19 @@ null,
 "PG.KB[14]": {
 "l": "Servire și mesaje",
 "a": "<ul><li><b>Ce masă așteaptă?</b> Tischblick › Sarcini arată mesele care vor să plătească sau așteaptă comanda ori mâncarea. Avansați starea cu butonul verde, de exemplu plătit sau servit. Când ajutați în altă zonă, preluați sarcina. „Mesele mele” arată doar zona dvs.</li><li><b>Mesaje către oaspeți:</b> Rezervări › Mesaje. Se deschide WhatsApp sau SMS cu un text gata făcut în limba oaspetelui. Se trimite mereu de pe telefonul restaurantului; akilly nu trimite mesaje.</li><li><b>Dacă un oaspete întreabă de alergeni:</b> sunt indicați la preparat în meniul QR. Dacă nu sunteți sigur, întrebați bucătăria, nu ghiciți niciodată.</li></ul>"
-}
+},
+"PG.X.vd_h": "akilly în videoclipuri",
+"PG.X.vd_p": "Videoclipuri scurte din aplicația pentru restaurante, cu date de exemplu.",
+"PG.X.vd_close": "Închide videoclipul",
+"PG.X.vd_en": "Videoclipurile sunt în engleză.",
+"PG.X.vd_prod_h": "akilly pentru restaurante",
+"PG.X.vd_prod_p": "Turul complet: de la rezervare la rapoarte.",
+"PG.X.vd_promo_h": "Pe scurt",
+"PG.X.vd_promo_p": "akilly într-un minut.",
+"PG.X.vd_inbox_h": "Inbox AI",
+"PG.X.vd_inbox_p": "WhatsApp, mesaj vocal sau captură de ecran: rezervat din 3 atingeri.",
+"PG.X.vd_table_h": "Tischblick",
+"PG.X.vd_table_p": "Starea meselor, în timp real, dintr-o privire.",
+"PG.X.vd_order_h": "Fluxul comenzii",
+"PG.X.vd_order_p": "De la codul QR de pe masă la bucătărie, servire și plată."
 }

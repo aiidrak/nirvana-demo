@@ -37,7 +37,25 @@ def img(name, w, h, alt, sizes, small=480, lazy=True):
     return (f'<img src="/img/{name}.webp" srcset="/img/{name}-{small}.webp {small}w, /img/{name}.webp {w}w" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="{alt}"' + (' loading="lazy" decoding="async"' if lazy else "") + ">")
 
-def extra(v, lang, home, meta):
+def videos(v, lang, page):
+    """Videokarten. Die Videos liegen zentral auf app.akilly.de und werden dort abgespielt, hier nur die Vorschaubilder."""
+    names = PG.PAGE_VIDEOS.get(page, [])
+    vl = lang if lang in PG.VIDEO_LANGS else "en"
+    play = '<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l15-8.5z"/></svg></span>'
+    out = []
+    for i, name in enumerate(names):
+        key, w, h, secs = PG.VIDEOS[name]
+        src = f"/img/video/{name}-{vl}"
+        s = secs[vl] if isinstance(secs, dict) else secs
+        pic = (f'<img src="{src}-1280.webp" srcset="{src}-640.webp 640w, {src}-1280.webp 1280w" sizes="(max-width:900px) 94vw, 740px" width="1280" height="720"' if i == 0
+               else f'<img src="{src}-640.webp" width="640" height="360"')
+        out.append(f'<a class="vd{" lead" if i == 0 else ""}" href="{PG.VIDEO_BASE}{name}-{vl}.mp4" data-ar="{w / h:.4f}">'
+                   f'<span class="vth">{pic} alt="" loading="lazy" decoding="async">{play}<span class="du" dir="ltr">{s // 60}:{s % 60:02d}</span></span>'
+                   f'<span class="vtx"><b>{v[key + "_h"]}</b><small>{v[key + "_p"]}</small></span></a>')
+    note = f'<p class="vnote">{v["vd_en"]}</p>' if vl != lang else ""
+    return {"vd_cards": f'<div class="vds">{out[0]}<div class="vside">{"".join(out[1:])}</div></div>{note}' if out else ""}
+
+def extra(v, lang, home, meta, page):
     """Platzhalter für Einblick, Wer wir sind, Einführung, Sicherheit, E-Rechnung, Referenzen und Footer."""
     arrow = "←" if meta[lang][2] == "rtl" else "→"
     cards = C.KI_CARDS[lang]
@@ -46,6 +64,7 @@ def extra(v, lang, home, meta):
         name, alt, kind, h, _ = cards[i]
         eb.append(f'<figure><img src="/img/{name}-400.webp" srcset="/img/{name}-400.webp 400w, /img/{name}.webp 780w" sizes="(max-width:760px) 60vw, 260px" width="780" height="910" alt="{alt}" loading="lazy" decoding="async"><figcaption><small>{kind}</small><b>{h}</b></figcaption></figure>')
     v["eb_cards"] = "".join(eb)
+    v.update(videos(v, lang, page))
     v["ab_stats"] = "".join(f'<div><b>{n}</b><span>{v[k]}</span></div>' for n, k in [("5", "ab_s1"), ("10", "ab_s2"), ("EU", "ab_s3"), ("AA", "ab_s4")])
     v["ef_steps"] = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in PG.EF_STEPS[lang])
     v["sec_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in PG.SEC_ITEMS[lang])
@@ -172,7 +191,7 @@ def build(lang, page="home"):
     v["feed_json"] = js(feed)
     faq = [(q, PG.KB[0][lang]["a"] if i == 4 else C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
     v["faq_items"] = "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in faq)
-    extra(v, lang, home, meta)
+    extra(v, lang, home, meta, page)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
     v["jsonld"] = js({"@context": "https://schema.org", "@graph": [
