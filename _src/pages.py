@@ -410,8 +410,8 @@ VIDEOS = {
  "tischblick": ("vd_table", 2560, 1440, 127),
  "order-flow": ("vd_order", 1920, 1080, {"de": 137, "tr": 130, "en": 127, "it": 131, "el": 142, "ar": 136}),
 }
-# Das erste Video steht groß, die übrigen daneben
-PAGE_VIDEOS = {"home": ["product-video", "promo-short", "ai-inbox", "tischblick"], "gastro": ["order-flow", "tischblick", "ai-inbox"]}
+# Das erste Video steht groß, die übrigen daneben. product-video und promo-short zeigen Preise und gehören deshalb nicht auf die Website.
+PAGE_VIDEOS = {"home": ["order-flow", "tischblick", "ai-inbox"], "gastro": ["order-flow", "tischblick", "ai-inbox"]}
 X.update({
  "vd_h": {"de": "akilly in Videos", "tr": "Videolarla akilly", "en": "akilly in videos"},
  "vd_p": {"de": "Kurze Videos aus der Restaurant-App, mit Beispieldaten.", "tr": "Restoran uygulamasından kısa videolar, örnek verilerle.", "en": "Short videos from the restaurant app, with sample data."},
