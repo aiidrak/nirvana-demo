@@ -10,6 +10,7 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 - Hell/dunkel folgt dem System, Umschalter oben rechts.
 - Der Assistent antwortet aus `CHAT`, `BRANCHES` und `TOPICS` in `content.py`, ganz ohne Server und API-Schlüssel.
 
+- Iftar-Werbung (Start- und Gastro-Seite): Texte aller Sprachen und Enddatum in `iftar.py`; ab dem Enddatum blendet der Browser sie aus. Der Demo-Knopf füllt das Kontaktformular vor.
 - Kontaktformular: speichert über `submit_lead()` in Supabase (Tabelle `leads`, Migration `018_website_leads.sql` im Repo nirvana-iftar). Ohne diese Migration zeigt das Formular einen Hinweis auf E-Mail und WhatsApp.
 - `sitemap.xml` entsteht beim Bauen aus `PAGES`.
 - `messaging.py` legt fest, wie Produkte vorgestellt werden: über ihren Nutzen, ohne Status-Etiketten und ohne Einsatzorte. Kunden stehen auf `/referenzen/`. Es überschreibt Texte aus `content.py` und `pages.py` (DE, TR, EN); die übrigen Sprachen stehen unter denselben Pfaden in `i18n/<code>.json`.

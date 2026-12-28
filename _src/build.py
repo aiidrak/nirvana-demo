@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt /index.html (DE), /tr/index.html, /en/index.html aus template.html + content.py.
 Aufruf: python3 _src/build.py"""
+import iftar
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -116,6 +117,7 @@ def build(lang, page="home"):
     v = {k: d[lang] for k, d in C.T.items()}
     v.update({k: d[lang] for k, d in PG.X.items()})
     v.update(PG.P[page][lang])
+    v.update(iftar.values(lang))
     v["page_path"] = C.PATHS[lang] + pg["slug"]
     v["page_slug"] = pg["slug"]
     home = C.PATHS[lang]

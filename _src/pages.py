@@ -9,8 +9,8 @@ SUPABASE_KEY = "sb_publishable_NKnUPoOyOxCxAUyMTXf5tQ_2sItM3nJ"   # öffentliche
 ALL = ["zielgruppen", "ablauf", "ki", "tischplan", "buchhaltung", "konfigurator", "jtl", "module", "assistent", "kunden", "prinzipien"]
 
 PAGES = {
-    "home": {"slug": "", "sections": ["zielgruppen", "videos", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
-    "gastro": {"slug": "gastro/", "sections": ["videos", "ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
+    "home": {"slug": "", "sections": ["iftar", "zielgruppen", "videos", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
+    "gastro": {"slug": "gastro/", "sections": ["iftar", "videos", "ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
     "handel": {"slug": "handel/", "sections": ["ablauf", "konfigurator", "jtl", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Groß", "branch": "trade"},
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
     "erechnung": {"slug": "e-rechnung/", "sections": ["erechnung"], "feed": None, "plain": True, "branch": "accounting"},
