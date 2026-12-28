@@ -244,4 +244,4 @@ KB = [
 ]
 
 # Startknöpfe des Assistenten (zusätzlich zu den bestehenden)
-START = ["prices", "guides"]
+START = ["features", "prices", "f_media", "guides"]
