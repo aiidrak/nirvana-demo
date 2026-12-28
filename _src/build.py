@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Erzeugt /index.html (DE), /tr/index.html, /en/index.html aus template.html + content.py.
 Aufruf: python3 _src/build.py"""
-import iftar
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -11,9 +10,12 @@ import pages as PG
 import i18n
 import messaging
 import kb
+import facts
+import iftar
 messaging.apply(C, PG)
 PG.KB = kb.KB
 i18n.install(C, PG)
+PG.KB = PG.KB + facts.load(PG, C)
 from urllib.parse import quote
 
 DARK = """--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
