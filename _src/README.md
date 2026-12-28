@@ -30,3 +30,5 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 
 ## Videos
 Die Videos liegen zentral auf app.akilly.de/downloads/ und werden von dort abgespielt, nie hierher kopieren. Welche Seite welche Videos zeigt, steht in `PAGE_VIDEOS` (`pages.py`), das erste steht groß. Vorschaubilder: `/img/video/<name>-<sprache>-640.webp`, für das große Video zusätzlich `-1280.webp`. Sprachen ohne eigenes Video zeigen das englische mit Hinweis.
+
+Unter den Videos stehen Broschüre und Katalog (`PDFS` in `pages.py`) als Link auf dieselbe zentrale Stelle. Beim Erneuern der PDFs die Dateinamen beibehalten, dann bleibt hier alles gültig.
