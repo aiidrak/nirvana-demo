@@ -208,16 +208,15 @@
 "C.BRANCHES[1]": {
 "l": "Asporto e panetteria",
 "today": [
-"Sito web con richiesta d'ordine e WhatsApp"
+"Ordini online senza commissioni, menu QR e sito web"
 ],
 "adapt": [
 "Preordini con acconto, come le prenotazioni"
 ],
 "dev": [
-"Ordini tramite QR, collegamento alla cassa (prototipo)",
 "Contabilità per tutti"
 ],
-"note": "Adattiamo il software per ristoranti al ritiro e al banco. Un pacchetto pronto per l'asporto non esiste ancora."
+"note": "Per pizzerie, asporto e consegne c'è il pacchetto Gastro Direkt a 99 € al mese: ordini online senza commissioni, menu QR, sito web e scheda ospiti."
 },
 "C.BRANCHES[2]": {
 "l": "Sala eventi e banchetti",
@@ -673,8 +672,8 @@ null
 "L'IA compila e propone. Nulla viene ordinato, registrato o pagato senza conferma."
 ],
 [
-"Dati nell'UE",
-"Server nell'UE, accordo sul trattamento dei dati secondo il GDPR."
+"Database nell'UE",
+"Database nell'UE, accordo sul trattamento dei dati secondo il GDPR. I servizi IA elaborano contenuti anche negli USA."
 ],
 [
 "Senza reparto IT",
@@ -896,7 +895,7 @@ null,
 "C.TOPICS[3]": "<p><b>Contabilità con una foto:</b> fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. akilly legge direttamente le fatture elettroniche. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
 "C.TOPICS[4]": "<p>Il costo di akilly dipende da quali processi configuriamo per te. Ne parliamo in una chiamata e ricevi un preventivo chiaro. <a href=\"mailto:info@akilly.de?subject=Quote\">Richiedi un preventivo</a></p>",
 "C.TOPICS[5]": "<p>akilly volutamente <b>non è un ERP</b> che sostituisce tutto. Il suo punto di forza: trasformare richieste sparse da messaggi, foto e voce in lavoro che il tuo team approva con un tocco. Passa i dati alla cassa, alla banca e a DATEV che già usi.</p>",
-"C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA si limita a proporre, decidono le persone. <a href=\"/it/sicherheit/\">Sicurezza e protezione dei dati</a></p>",
+"C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA propone, decidono le persone; solo la chat IA per gli ospiti risponde da sola. I servizi IA elaborano contenuti anche negli USA. <a href=\"/it/sicherheit/\">Sicurezza e protezione dei dati</a></p>",
 "C.TOPICS[7]": "<p>L'app si apre nella lingua del tuo telefono: tedesco, turco, inglese e arabo. L'IA capisce messaggi e messaggi vocali in molte lingue.</p>",
 "C.TOPICS[8]": "<p>I clienti scrivono come sempre: testo, PDF, Excel, foto o messaggio vocale. Il tuo team invia testi WhatsApp pronti con un tocco. akilly legge con te, li trasforma in campi chiari e il tuo team conferma con un tocco. <a href=\"#ablauf\">Come funziona</a></p>",
 "C.TOPICS[9]": "<p>I pagamenti con carta (Stripe), PayPal o bonifico vanno <b>direttamente alla tua azienda</b>. akilly non trattiene mai denaro. Gli acconti sono facoltativi e disattivabili; la cassa li registra come acconti.</p>",
@@ -1017,7 +1016,7 @@ null,
 "meta_title": "Sicurezza e protezione dei dati · Server nell'UE · akilly",
 "meta_desc": "Dove akilly conserva i tuoi dati, chi può accedervi, come facciamo i backup e cosa può fare l'IA: server nell'UE, accordo sul trattamento GDPR, backup giornalieri.",
 "hero_eyebrow": "Sicurezza e protezione dei dati",
-"hero_h1": "I tuoi dati restano nell'UE e nelle tue mani.",
+"hero_h1": "I tuoi dati sono conservati nell'UE e appartengono a te.",
 "hero_sub": "Dove akilly conserva i tuoi dati, chi può accedervi e cosa succede se qualcosa va storto. In parole semplici, senza clausole in piccolo.",
 "hero_proof": "Rispondiamo direttamente alle domande sulla sicurezza: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
 },
@@ -1100,8 +1099,8 @@ null,
 ],
 "PG.SEC_ITEMS": [
 [
-"Server nell'UE",
-"I dati dell'app sono conservati presso Supabase in un data center in Irlanda (UE). I dati dei clienti non lasciano l'UE per questo."
+"Database nell'UE",
+"Il database si trova presso Supabase in un data center in Irlanda (UE). Se usi le funzioni IA, Anthropic e Google elaborano i contenuti necessari, anche negli USA. Tutti i fornitori sono elencati nell'accordo sul trattamento dei dati (AVV, allegato 3)."
 ],
 [
 "Ogni attività vede solo i propri dati",
@@ -1125,7 +1124,7 @@ null,
 ],
 [
 "L'IA non decide nulla da sola",
-"L'IA propone, una persona approva. Nulla viene ordinato, registrato, pagato o inviato senza conferma."
+"L'IA propone, una persona approva. Nulla viene ordinato, registrato, pagato o inviato senza conferma. Eccezione: la chat IA sulla tua pagina ospiti risponde da sola alle domande. È indicata come IA e puoi disattivarla."
 ],
 [
 "Messaggi dalla tua linea",
@@ -1173,19 +1172,19 @@ null,
 "PG.X.faq_h": "Domande frequenti",
 "PG.KB[0]": {
 "l": "Prezzi ristorazione",
-"a": "<p><b>Prezzi ristorazione</b>, netti al mese, senza commissioni sulle vendite:</p><ul><li><b>Gastro Komplett: 249 €</b>, circa 8 € al giorno. Tutto di Start, più scheda ospiti intelligente e promemoria, ordini e cassa, inbox IA, utile, contabilità, acquisti, orari di lavoro, personale, cucina e la stagione di Ramadan e iftar. 1.500 azioni IA al mese incluse.</li><li><b>Gastro Start: 129 €</b>, circa 4 € al giorno. Prenotazioni e pianta 3D della sala con caparra, menu QR con foto pronte e sito web del ristorante. 300 azioni IA al mese incluse.</li></ul><p>Acquistate singolarmente, le stesse funzioni costano 440 € e 157 €. Tutti i prezzi più IVA, aggiornati a dicembre 2026. Per commercio e altri settori prepariamo un'offerta.</p>"
+"a": "<p><b>Prezzi ristorazione</b>, netti al mese, senza commissioni sulle vendite:</p><ul><li><b>Gastro Komplett: 249 €</b>, circa 8 € al giorno. Tutto di Start, più utile, contabilità, acquisti, controllo degli scarti, orari di lavoro, personale, cucina, Tischblick e la stagione di Ramadan e iftar. I dispositivi si pagano a parte. 1.500 azioni IA al mese incluse.</li><li><b>Gastro Start: 129 €</b>, circa 4 € al giorno. Tutto di Direkt, più prenotazioni con caparra, pianta 3D della sala e inbox IA. 300 azioni IA al mese incluse.</li><li><b>Gastro Direkt: 99 €</b>, circa 3 € al giorno. Per pizzerie, asporto e consegne senza prenotazione tavoli: ordini e cassa, ordini online senza commissioni, menu QR con immagini dei piatti già pronte (illustrative, generate con IA), sito web e scheda ospiti intelligente. 300 azioni IA al mese incluse.</li></ul><p>Acquistate singolarmente, le stesse funzioni costano 568 €, 265 € e 186 €. Tutti i prezzi più IVA, aggiornati a dicembre 2026. Per commercio e altri settori prepariamo un'offerta.</p>"
 },
 "PG.KB[1]": {
 "l": "Moduli singoli",
-"a": "<p><b>Moduli singoli</b>, netti al mese:</p><ul><li>Prenotazioni e pianta 3D della sala: 79 €, con caparra, link per l'ospite e WhatsApp</li><li>Menu QR e ordine al tavolo: 49 €, piatti e foto pronti, allergeni, halal</li><li>Scheda ospiti intelligente: 49 €, visite, tavolo preferito, allergie, compleanni</li><li>Preparazione contabilità: 49 €, 100 documenti inclusi, poi 0,20 € a documento</li><li>Sito web: 29 €, creato dai tuoi dati, foto tue, pulsante di prenotazione</li><li>Acquisti: 29 €, ordini ai fornitori, bolla di consegna via foto</li><li>Controllo degli scarti: 29 €, solo insieme agli acquisti</li><li>Ramadan e iftar: 199 € a stagione, 149 € con le prenotazioni</li><li>Tischblick, stato dei tavoli in tempo reale: su richiesta</li></ul><p>Minimo per i moduli singoli: 99 € al mese. Da lì Gastro Start a 129 € o Komplett a 249 € conviene spesso di più.</p>"
+"a": "<p><b>Moduli singoli</b>, netti al mese:</p><ul><li>Prenotazioni e pianta 3D della sala: 79 €, con caparra, link per l'ospite e WhatsApp</li><li>Menu QR e ordine al tavolo: 49 €, piatti pronti con immagini illustrative IA, allergeni, halal</li><li>Ordini e cassa: 59 €, cameriere, ordini online, app cucina</li><li>Scheda ospiti intelligente: 49 €, visite, tavolo preferito, allergie, compleanni</li><li>Preparazione contabilità: 49 €, 100 documenti inclusi, poi 0,20 € a documento</li><li>Sito web: 29 €, creato dai tuoi dati, foto tue, pulsante di prenotazione</li><li>Acquisti: 29 €, ordini ai fornitori, bolla di consegna via foto</li><li>Controllo degli scarti: 29 €, solo insieme agli acquisti</li><li>Orari di lavoro: 29 €, entrata, uscita, pause</li><li>Personale: 39 €, turni, scambi, mance</li><li>Cucina: 29 €, HACCP e preparazione</li><li>Ramadan e iftar: 199 € a stagione, 149 € con le prenotazioni</li><li>Tischblick, stato dei tavoli in tempo reale: 99 €, incluso in Komplett, dispositivi a parte</li></ul><p>Minimo per i moduli singoli: 99 € al mese. Da lì Gastro Start a 129 € o Komplett a 249 € conviene spesso di più.</p>"
 },
 "PG.KB[2]": {
 "l": "Avvio e durata",
-"a": "<p><b>Come si inizia:</b> All'avvio paghi due canoni mensili: 498 € per Komplett, 258 € per Start, da 198 € per i moduli singoli. Coprono i primi 60 giorni e l'attivazione.</p><ul><li>Puoi disdire entro i primi 60 giorni senza altri costi. L'importo iniziale non viene rimborsato.</li><li>Se resti, l'attivazione è gratuita. Paghi il canone mensile dal 3° mese.</li><li>La durata è di 12 mesi.</li></ul><p>Prova prima: demo gratuita senza registrazione su <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
+"a": "<p><b>Come si inizia:</b> All'avvio paghi due canoni mensili: 498 € per Komplett, 258 € per Start, 198 € per Direkt, da 198 € per i moduli singoli. Coprono i primi 60 giorni e l'attivazione.</p><ul><li>Puoi disdire entro i primi 60 giorni senza altri costi. L'importo iniziale non viene rimborsato.</li><li>Se resti, l'attivazione è gratuita. Paghi il canone mensile dal 3° mese.</li><li>La durata è di 12 mesi.</li></ul><p>Prova prima: demo gratuita senza registrazione su <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
 },
 "PG.KB[3]": {
 "l": "Azioni IA",
-"a": "<p><b>L'IA nell'uso normale è inclusa</b> (fair use): Gastro Start 300, Komplett 1.500, moduli singoli 300 azioni IA al mese. Un'azione IA è ad esempio un messaggio o un documento letto. All'80 % ricevi un avviso. 500 azioni in più costano 15 €.</p>"
+"a": "<p><b>L'IA nell'uso normale è inclusa</b> (fair use): Gastro Direkt + Start 300, Komplett 1.500, moduli singoli 300 azioni IA al mese. Un'azione IA è ad esempio un messaggio o un documento letto. All'80 % ricevi un avviso. 500 azioni in più costano 15 €.</p>"
 },
 "PG.KB[4]": {
 "l": "Confronto con il mercato",

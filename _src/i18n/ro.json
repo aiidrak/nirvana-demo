@@ -211,16 +211,15 @@
 "C.BRANCHES[1]": {
 "l": "Fast food și brutărie",
 "today": [
-"Site web cu cerere de comandă și WhatsApp"
+"Comenzi online fără comision, meniu QR și site web"
 ],
 "adapt": [
 "Precomenzi cu avans, ca la rezervări"
 ],
 "dev": [
-"Comenzi prin cod QR, conectare la casa de marcat (prototip)",
 "Contabilitate pentru toți"
 ],
-"note": "Adaptăm software-ul pentru restaurante la ridicare și tejghea. Un pachet gata făcut pentru fast food nu există încă."
+"note": "Pentru pizzerii, fast food și livrări există pachetul Gastro Direkt la 99 € pe lună: comenzi online fără comision, meniu QR, site web și fișa oaspeților."
 },
 "C.BRANCHES[2]": {
 "l": "Sală de evenimente și banchete",
@@ -676,8 +675,8 @@ null
 "IA completează și propune. Nimic nu este comandat, înregistrat sau plătit fără confirmare."
 ],
 [
-"Date în UE",
-"Servere în UE, acord de prelucrare a datelor conform GDPR."
+"Baza de date în UE",
+"Baza de date în UE, acord de prelucrare a datelor conform GDPR. Serviciile IA prelucrează conținut și în SUA."
 ],
 [
 "Fără departament IT",
@@ -899,7 +898,7 @@ null,
 "C.TOPICS[3]": "<p><b>Contabilitate cu o fotografie:</b> fotografiezi bonul, akilly face un PDF, îl trimite consultantului tău fiscal și pregătește înregistrarea. Facturile electronice akilly le citește direct. akilly nu înlocuiește consultantul fiscal. <a href=\"#buchhaltung\">Mai mult</a></p>",
 "C.TOPICS[4]": "<p>Costul akilly depinde de procesele pe care le configurăm pentru tine. Discutăm într-un apel și primești o ofertă clară. <a href=\"mailto:info@akilly.de?subject=Quote\">Cere o ofertă</a></p>",
 "C.TOPICS[5]": "<p>akilly <b>nu este</b> intenționat <b>un ERP</b> care înlocuiește totul. Puterea lui: transformă cererile împrăștiate din mesaje, fotografii și voce în muncă pe care echipa ta o aprobă cu o atingere. Transmite datele către casa de marcat, banca și DATEV pe care le folosești deja.</p>",
-"C.TOPICS[6]": "<p>Servere în UE, fiecare firmă își vede doar datele proprii, backup în fiecare noapte, <a href=\"/avv.html\">acord de prelucrare a datelor</a> conform GDPR. IA doar propune, oamenii decid. <a href=\"/ro/sicherheit/\">Securitate și protecția datelor</a></p>",
+"C.TOPICS[6]": "<p>Servere în UE, fiecare firmă își vede doar datele proprii, backup în fiecare noapte, <a href=\"/avv.html\">acord de prelucrare a datelor</a> conform GDPR. IA propune, oamenii decid; doar chatul IA pentru oaspeți răspunde singur. Serviciile IA prelucrează conținut și în SUA. <a href=\"/ro/sicherheit/\">Securitate și protecția datelor</a></p>",
 "C.TOPICS[7]": "<p>Aplicația se deschide în limba telefonului tău: germană, turcă, engleză și arabă. IA înțelege mesaje și mesaje vocale în multe limbi.</p>",
 "C.TOPICS[8]": "<p>Clienții scriu ca de obicei: text, PDF, Excel, fotografie sau mesaj vocal. Echipa ta trimite texte WhatsApp gata făcute cu o atingere. akilly citește împreună cu tine, le transformă în câmpuri clare, iar echipa ta confirmă cu o atingere. <a href=\"#ablauf\">Cum funcționează</a></p>",
 "C.TOPICS[9]": "<p>Plățile cu cardul (Stripe), PayPal sau prin transfer ajung <b>direct la firma ta</b>. akilly nu păstrează niciodată bani. Avansurile sunt opționale și pot fi dezactivate; casa de marcat le înregistrează ca avansuri.</p>",
@@ -1020,7 +1019,7 @@ null,
 "meta_title": "Securitate și protecția datelor · Servere în UE · akilly",
 "meta_desc": "Unde păstrează akilly datele tale, cine are acces, cum facem backup și ce are voie IA: servere în UE, acord de prelucrare GDPR, backup zilnic.",
 "hero_eyebrow": "Securitate și protecția datelor",
-"hero_h1": "Datele tale rămân în UE și în mâinile tale.",
+"hero_h1": "Datele tale sunt stocate în UE și îți aparțin.",
 "hero_sub": "Unde păstrează akilly datele tale, cine are acces și ce se întâmplă dacă ceva merge prost. Pe înțeles, fără litere mici.",
 "hero_proof": "Răspundem direct la întrebări despre securitate: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
 },
@@ -1103,8 +1102,8 @@ null,
 ],
 "PG.SEC_ITEMS": [
 [
-"Servere în UE",
-"Datele aplicației sunt stocate la Supabase, într-un centru de date din Irlanda (UE). Datele clienților nu părăsesc UE pentru asta."
+"Baza de date în UE",
+"Baza de date se află la Supabase, într-un centru de date din Irlanda (UE). Dacă folosești funcții IA, Anthropic și Google prelucrează conținutul necesar, inclusiv în SUA. Toți furnizorii sunt enumerați în acordul de prelucrare (AVV, anexa 3)."
 ],
 [
 "Fiecare firmă își vede doar datele",
@@ -1128,7 +1127,7 @@ null,
 ],
 [
 "IA nu decide nimic singură",
-"IA propune, un om aprobă. Nimic nu este comandat, înregistrat, plătit sau trimis fără confirmare."
+"IA propune, un om aprobă. Nimic nu este comandat, înregistrat, plătit sau trimis fără confirmare. Excepție: chatul IA de pe pagina ta pentru oaspeți răspunde singur la întrebări. Este marcat ca IA și îl poți dezactiva."
 ],
 [
 "Mesaje prin linia ta",
@@ -1176,19 +1175,19 @@ null,
 "PG.X.faq_h": "Întrebări frecvente",
 "PG.KB[0]": {
 "l": "Prețuri gastronomie",
-"a": "<p><b>Prețuri gastronomie</b>, nete pe lună, fără comision din vânzări:</p><ul><li><b>Gastro Komplett: 249 €</b>, aproximativ 8 € pe zi. Tot ce are Start, plus fișă inteligentă a oaspeților și mementouri, comenzi și casă, inbox IA, profit, contabilitate, achiziții, timp de lucru, personal, bucătărie și sezonul de Ramadan și iftar. 1.500 de acțiuni IA pe lună incluse.</li><li><b>Gastro Start: 129 €</b>, aproximativ 4 € pe zi. Rezervări și plan 3D al sălii cu avans, meniu QR cu fotografii gata făcute și site web pentru restaurant. 300 de acțiuni IA pe lună incluse.</li></ul><p>Luate separat, aceleași funcții costă 440 € și 157 €. Toate prețurile plus TVA, valabile din decembrie 2026. Pentru comerț și alte domenii pregătim o ofertă.</p>"
+"a": "<p><b>Prețuri gastronomie</b>, nete pe lună, fără comision din vânzări:</p><ul><li><b>Gastro Komplett: 249 €</b>, aproximativ 8 € pe zi. Tot ce are Start, plus profit, contabilitate, achiziții, controlul pierderilor, timp de lucru, personal, bucătărie, Tischblick și sezonul de Ramadan și iftar. Dispozitivele se plătesc separat. 1.500 de acțiuni IA pe lună incluse.</li><li><b>Gastro Start: 129 €</b>, aproximativ 4 € pe zi. Tot ce are Direkt, plus rezervări cu avans, plan 3D al sălii și inbox IA. 300 de acțiuni IA pe lună incluse.</li><li><b>Gastro Direkt: 99 €</b>, aproximativ 3 € pe zi. Pentru pizzerii, fast food și livrări fără rezervare de mese: comenzi și casă, comenzi online fără comision, meniu QR cu imagini de preparate gata făcute (ilustrative, generate cu IA), site web și fișă inteligentă a oaspeților. 300 de acțiuni IA pe lună incluse.</li></ul><p>Luate separat, aceleași funcții costă 568 €, 265 € și 186 €. Toate prețurile plus TVA, valabile din decembrie 2026. Pentru comerț și alte domenii pregătim o ofertă.</p>"
 },
 "PG.KB[1]": {
 "l": "Module individuale",
-"a": "<p><b>Module individuale</b>, nete pe lună:</p><ul><li>Rezervări și plan 3D al sălii: 79 €, cu avans, link pentru oaspete și WhatsApp</li><li>Meniu QR și comandă la masă: 49 €, preparate și fotografii gata făcute, alergeni, halal</li><li>Fișă inteligentă a oaspeților: 49 €, vizite, masa preferată, alergii, zile de naștere</li><li>Pregătirea contabilității: 49 €, 100 de documente incluse, apoi 0,20 € per document</li><li>Site web: 29 €, din datele dvs., fotografii proprii, buton de rezervare</li><li>Achiziții: 29 €, comenzi la furnizor, aviz de livrare prin fotografie</li><li>Controlul pierderilor: 29 €, doar împreună cu achizițiile</li><li>Ramadan și iftar: 199 € pe sezon, 149 € cu rezervările</li><li>Tischblick, starea meselor în timp real: la cerere</li></ul><p>Minimul pentru module individuale: 99 € pe lună. De acolo, Gastro Start la 129 € sau Komplett la 249 € este adesea mai avantajos.</p>"
+"a": "<p><b>Module individuale</b>, nete pe lună:</p><ul><li>Rezervări și plan 3D al sălii: 79 €, cu avans, link pentru oaspete și WhatsApp</li><li>Meniu QR și comandă la masă: 49 €, preparate gata făcute cu imagini ilustrative IA, alergeni, halal</li><li>Comenzi și casă: 59 €, ospătar, comenzi online, aplicație de bucătărie</li><li>Fișă inteligentă a oaspeților: 49 €, vizite, masa preferată, alergii, zile de naștere</li><li>Pregătirea contabilității: 49 €, 100 de documente incluse, apoi 0,20 € per document</li><li>Site web: 29 €, din datele dvs., fotografii proprii, buton de rezervare</li><li>Achiziții: 29 €, comenzi la furnizor, aviz de livrare prin fotografie</li><li>Controlul pierderilor: 29 €, doar împreună cu achizițiile</li><li>Timp de lucru: 29 €, sosire, plecare, pauze</li><li>Personal: 39 €, ture, schimburi, bacșiș</li><li>Bucătărie: 29 €, HACCP și pregătire</li><li>Ramadan și iftar: 199 € pe sezon, 149 € cu rezervările</li><li>Tischblick, starea meselor în timp real: 99 €, inclus în Komplett, dispozitive separat</li></ul><p>Minimul pentru module individuale: 99 € pe lună. De acolo, Gastro Start la 129 € sau Komplett la 249 € este adesea mai avantajos.</p>"
 },
 "PG.KB[2]": {
 "l": "Început și durată",
-"a": "<p><b>Cum începeți:</b> La început plătiți două abonamente lunare: 498 € pentru Komplett, 258 € pentru Start, de la 198 € pentru module individuale. Acestea acoperă primele 60 de zile și configurarea.</p><ul><li>Puteți renunța în primele 60 de zile fără alte costuri. Suma de început nu se returnează.</li><li>Dacă rămâneți, configurarea este gratuită. Plătiți abonamentul lunar din luna a 3-a.</li><li>Durata este de 12 luni.</li></ul><p>Încercați întâi: demo gratuit fără înregistrare pe <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
+"a": "<p><b>Cum începeți:</b> La început plătiți două abonamente lunare: 498 € pentru Komplett, 258 € pentru Start, 198 € pentru Direkt, de la 198 € pentru module individuale. Acestea acoperă primele 60 de zile și configurarea.</p><ul><li>Puteți renunța în primele 60 de zile fără alte costuri. Suma de început nu se returnează.</li><li>Dacă rămâneți, configurarea este gratuită. Plătiți abonamentul lunar din luna a 3-a.</li><li>Durata este de 12 luni.</li></ul><p>Încercați întâi: demo gratuit fără înregistrare pe <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
 },
 "PG.KB[3]": {
 "l": "Acțiuni IA",
-"a": "<p><b>IA în utilizare normală este inclusă</b> (fair use): Gastro Start 300, Komplett 1.500, module individuale 300 de acțiuni IA pe lună. O acțiune IA este, de exemplu, un mesaj sau un document citit. La 80 % primiți o notificare. 500 de acțiuni în plus costă 15 €.</p>"
+"a": "<p><b>IA în utilizare normală este inclusă</b> (fair use): Gastro Direkt + Start 300, Komplett 1.500, module individuale 300 de acțiuni IA pe lună. O acțiune IA este, de exemplu, un mesaj sau un document citit. La 80 % primiți o notificare. 500 de acțiuni în plus costă 15 €.</p>"
 },
 "PG.KB[4]": {
 "l": "Comparație cu piața",

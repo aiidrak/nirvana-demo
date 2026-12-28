@@ -14,74 +14,89 @@ KB = [
  {"id": "prices", "kw": ["preis", "preise", "kosten", "kostet", "price", "prices", "pricing", "cost", "fiyat", "ücret", "ucret", "ne kadar", "kaç para", "kac para", "aylık", "aylik", "monat", "monthly", "komplett", "paket", "package", "سعر", "أسعار", "كم يكلف", "prezzo", "prezzi", "costo", "τιμή", "τιμές", "κόστος", "cena", "ceny", "koszt", "preț", "pret", "prețuri", "цена", "цены", "стоимость", "ціна", "ціни", "вартість"],
   "next": ["p_mod", "p_start", "p_ki", "p_cmp", "contact"],
   "de": {"l": "Preise Gastronomie", "a": "<p><b>Preise Gastronomie</b>, netto pro Monat, ohne Umsatzprovision:</p>" + ul([
-        "<b>Gastro Komplett: 249 €</b>, rund 8 € am Tag. Alles aus Start, dazu smarte Gästekarte und Erinnerungen, Bestellung und Kasse, KI-Eingang, Gewinn, Buchhaltung, Einkauf, Arbeitszeit, Personal, Küche und die Ramadan- und Iftar-Saison. 1.500 KI-Aktionen im Monat inklusive.",
-        "<b>Gastro Start: 129 €</b>, rund 4 € am Tag. Reservierung und 3D-Saalplan mit Anzahlung, QR-Speisekarte mit fertigen Fotos und Restaurant-Website. 300 KI-Aktionen im Monat inklusive."]) +
-        "<p>Einzeln gebucht kosten dieselben Funktionen 440 € beziehungsweise 157 €. Alle Preise zzgl. MwSt., Stand Dezember 2026. Für Handel und andere Branchen erstellen wir ein Angebot.</p>"},
+        "<b>Gastro Komplett: 249 €</b>, rund 8 € am Tag. Alles aus Start, dazu Gewinn, Buchhaltung, Einkauf, Schwundkontrolle, Arbeitszeit, Personal, Küche, Tischblick und die Ramadan- und Iftar-Saison. Geräte kosten extra. 1.500 KI-Aktionen im Monat inklusive.",
+        "<b>Gastro Start: 129 €</b>, rund 4 € am Tag. Alles aus Direkt, dazu Reservierung mit Anzahlung, 3D-Saalplan und KI-Eingang. 300 KI-Aktionen im Monat inklusive.",
+        "<b>Gastro Direkt: 99 €</b>, rund 3 € am Tag. Für Pizzeria, Imbiss und Lieferdienst ohne Tischreservierung: Bestellung und Kasse, Online-Bestellung ohne Provision, QR-Speisekarte mit fertigen Gerichtbildern (KI-Symbolbilder), Website und smarte Gästekarte. 300 KI-Aktionen im Monat inklusive."]) +
+        "<p>Einzeln gebucht kosten dieselben Funktionen 568 €, 265 € beziehungsweise 186 €. Alle Preise zzgl. MwSt., Stand Dezember 2026. Für Handel und andere Branchen erstellen wir ein Angebot.</p>"},
   "tr": {"l": "Gastro fiyatları", "a": "<p><b>Gastro fiyatları</b>, aylık, KDV hariç, ciro komisyonu yok:</p>" + ul([
-        "<b>Gastro Komplett: 249 €</b>, günde yaklaşık 8 €. Start'taki her şey, ayrıca akıllı misafir kartı ve hatırlatmalar, sipariş ve kasa, Yapay zekâ gelen kutusu, kâr, muhasebe, satın alma, çalışma saatleri, personel, mutfak ve Ramazan/İftar sezonu. Ayda 1.500 yapay zekâ işlemi dahil.",
-        "<b>Gastro Start: 129 €</b>, günde yaklaşık 4 €. Kaporalı rezervasyon ve 3D salon planı, hazır fotoğraflı QR menü ve restoran web sitesi. Ayda 300 yapay zekâ işlemi dahil."]) +
-        "<p>Aynı özellikler tek tek alınınca 440 € ve 157 € tutar. Tüm fiyatlara KDV eklenir, Aralık 2026 itibarıyla. Perakende ve diğer sektörler için teklif hazırlıyoruz.</p>"},
+        "<b>Gastro Komplett: 249 €</b>, günde yaklaşık 8 €. Start'taki her şey, ayrıca kâr, muhasebe, satın alma, kayıp kontrolü, çalışma saatleri, personel, mutfak, Tischblick ve Ramazan/İftar sezonu. Cihazlar ayrıca ücretlidir. Ayda 1.500 yapay zekâ işlemi dahil.",
+        "<b>Gastro Start: 129 €</b>, günde yaklaşık 4 €. Direkt'teki her şey, ayrıca kaporalı rezervasyon, 3D salon planı ve yapay zekâ gelen kutusu. Ayda 300 yapay zekâ işlemi dahil.",
+        "<b>Gastro Direkt: 99 €</b>, günde yaklaşık 3 €. Masa rezervasyonu almayan pizzacı, büfe ve paket servis için: sipariş ve kasa, komisyonsuz online sipariş, hazır yemek görselli (yapay zekâ üretimi temsili görseller) QR menü, web sitesi ve akıllı misafir kartı. Ayda 300 yapay zekâ işlemi dahil."]) +
+        "<p>Aynı özellikler tek tek alınınca 568 €, 265 € ve 186 € tutar. Tüm fiyatlara KDV eklenir, Aralık 2026 itibarıyla. Perakende ve diğer sektörler için teklif hazırlıyoruz.</p>"},
   "en": {"l": "Restaurant prices", "a": "<p><b>Restaurant prices</b>, net per month, no commission on sales:</p>" + ul([
-        "<b>Gastro Komplett: €249</b>, about €8 a day. Everything in Start, plus smart guest file and reminders, ordering and till, AI inbox, profit, bookkeeping, purchasing, working time, staff, kitchen and the Ramadan and iftar season. 1,500 AI actions a month included.",
-        "<b>Gastro Start: €129</b>, about €4 a day. Booking and 3D floor plan with deposit, QR menu with ready-made photos and a restaurant website. 300 AI actions a month included."]) +
-        "<p>Booked one by one, the same features cost €440 and €157. All prices plus VAT, as of December 2026. For retail and other sectors we prepare a quote.</p>"}},
+        "<b>Gastro Komplett: €249</b>, about €8 a day. Everything in Start, plus profit, bookkeeping, purchasing, shrinkage control, working time, staff, kitchen, Tischblick and the Ramadan and iftar season. Devices cost extra. 1,500 AI actions a month included.",
+        "<b>Gastro Start: €129</b>, about €4 a day. Everything in Direkt, plus booking with deposit, 3D floor plan and AI inbox. 300 AI actions a month included.",
+        "<b>Gastro Direkt: €99</b>, about €3 a day. For pizzerias, takeaways and delivery without table booking: ordering and till, online ordering without commission, QR menu with ready-made dish images (AI-generated, illustrative), website and smart guest file. 300 AI actions a month included."]) +
+        "<p>Booked one by one, the same features cost €568, €265 and €186. All prices plus VAT, as of December 2026. For retail and other sectors we prepare a quote.</p>"}},
  # 1 Einzelmodule
  {"id": "p_mod", "kw": ["einzelmodul", "einzelne module", "einzeln buchen", "modulpreis", "mindestbetrag", "tischblick", "schwundkontrolle", "single module", "individual module", "minimum", "tek modül", "tek modul", "modül fiyat", "modul fiyat", "asgari", "en az", "moduli singoli", "pojedyncze moduły", "module individuale", "отдельные модули", "окремі модулі", "وحدات منفردة"],
   "next": ["prices", "p_start", "contact"],
   "de": {"l": "Einzelmodule", "a": "<p><b>Einzelmodule</b>, netto pro Monat:</p>" + ul([
         "Reservierung und 3D-Saalplan: 79 €, mit Anzahlung, Gast-Link und WhatsApp",
-        "QR-Speisekarte und Bestellung am Tisch: 49 €, fertige Gerichte und Fotos, Allergene, Halal",
+        "QR-Speisekarte und Bestellung am Tisch: 49 €, fertige Gerichte mit KI-Symbolbildern, Allergene, Halal",
+        "Bestellung und Kasse: 59 €, Kellner, Online-Bestellung, Küchen-App",
         "Smarte Gästekarte: 49 €, Besuche, Lieblingstisch, Allergien, Geburtstage",
         "Buchhaltung vorbereiten: 49 €, 100 Belege inklusive, danach 0,20 € je Beleg",
         "Website: 29 €, automatisch aus Ihren Daten, eigene Fotos, Reservieren-Button",
         "Einkauf: 29 €, Bestellung beim Lieferanten, Lieferschein per Foto",
         "Schwundkontrolle: 29 €, nur zusammen mit Einkauf",
+        "Arbeitszeiterfassung: 29 €, Kommen, Gehen, Pausen",
+        "Personal: 39 €, Dienstplan, Tausch, Trinkgeld",
+        "Küche: 29 €, HACCP und Vorbereitung",
         "Ramadan und Iftar: 199 € pro Saison, mit Reservierung 149 €",
-        "Tischblick, Live-Tischstatus: auf Anfrage"]) +
+        "Tischblick, Live-Tischstatus: 99 €, in Komplett enthalten, Geräte extra"]) +
         "<p>Mindestbetrag bei Einzelmodulen: 99 € im Monat. Ab 99 € lohnt sich oft schon Gastro Start für 129 € oder Komplett für 249 €.</p>"},
   "tr": {"l": "Tek modüller", "a": "<p><b>Tek modüller</b>, aylık, KDV hariç:</p>" + ul([
         "Rezervasyon ve 3D salon planı: 79 €, kapora, misafir bağlantısı ve WhatsApp ile",
-        "QR menü ve masadan sipariş: 49 €, hazır yemekler ve fotoğraflar, alerjenler, helal",
+        "QR menü ve masadan sipariş: 49 €, yapay zekâ üretimi temsili görselli hazır yemekler, alerjenler, helal",
+        "Sipariş ve kasa: 59 €, garson, online sipariş, mutfak uygulaması",
         "Akıllı misafir kartı: 49 €, ziyaretler, sevdiği masa, alerjiler, doğum günleri",
         "Muhasebe hazırlığı: 49 €, 100 belge dahil, sonrası belge başına 0,20 €",
         "Web sitesi: 29 €, verilerinizden otomatik, kendi fotoğraflarınız, rezervasyon düğmesi",
         "Satın alma: 29 €, tedarikçiye sipariş, irsaliye fotoğrafla",
         "Kayıp kontrolü: 29 €, yalnızca satın almayla birlikte",
+        "Çalışma saatleri: 29 €, giriş, çıkış, mola",
+        "Personel: 39 €, vardiya planı, takas, bahşiş",
+        "Mutfak: 29 €, HACCP ve hazırlık",
         "Ramazan ve İftar: sezon başına 199 €, rezervasyonla birlikte 149 €",
-        "Tischblick, canlı masa durumu: teklifle"]) +
+        "Tischblick, canlı masa durumu: 99 €, Komplett'e dahil, cihazlar ayrı"]) +
         "<p>Tek modüllerde asgari tutar ayda 99 €. Bu noktada çoğu zaman 129 €'luk Gastro Start ya da 249 €'luk Komplett daha avantajlıdır.</p>"},
   "en": {"l": "Single modules", "a": "<p><b>Single modules</b>, net per month:</p>" + ul([
         "Booking and 3D floor plan: €79, with deposit, guest link and WhatsApp",
-        "QR menu and ordering at the table: €49, ready-made dishes and photos, allergens, halal",
+        "QR menu and ordering at the table: €49, ready-made dishes with illustrative AI images, allergens, halal",
+        "Ordering and till: €59, waiter, online ordering, kitchen app",
         "Smart guest file: €49, visits, favourite table, allergies, birthdays",
         "Bookkeeping preparation: €49, 100 receipts included, then €0.20 per receipt",
         "Website: €29, built from your data, your own photos, booking button",
         "Purchasing: €29, orders to suppliers, delivery note by photo",
         "Shrinkage control: €29, only together with purchasing",
+        "Working time: €29, clock in, clock out, breaks",
+        "Staff: €39, rota, swaps, tips",
+        "Kitchen: €29, HACCP and prep",
         "Ramadan and iftar: €199 per season, €149 with booking",
-        "Tischblick, live table status: on request"]) +
+        "Tischblick, live table status: €99, included in Komplett, devices extra"]) +
         "<p>Minimum for single modules: €99 a month. From there, Gastro Start at €129 or Komplett at €249 is often the better deal.</p>"}},
  # 2 Start und Laufzeit
  {"id": "p_start", "kw": ["kündig", "kuendig", "abbestellen", "aufhören", "laufzeit", "vertrag", "testen", "probezeit", "60 tage", "einrichtung", "erstattung", "zurück", "iptal", "sözleşme", "sozlesme", "deneme", "kurulum", "iade", "60 gün", "60 gun", "cancel", "contract", "trial", "60 days", "setup fee", "refund", "minimum term", "إلغاء", "عقد", "disdetta", "contratto", "prova", "ακύρωση", "συμβόλαιο", "wypowiedzenie", "umowa", "reziliere", "contract", "расторжение", "договор", "пробный", "розірвання", "договір"],
   "next": ["prices", "p_mod", "contact"],
-  "de": {"l": "Start und Laufzeit", "a": "<p><b>So starten Sie:</b> Zum Start zahlen Sie zwei Monatsbeiträge, bei Komplett 498 €, bei Start 258 €, bei Einzelmodulen ab 198 €. Darin sind die ersten 60 Tage und die Einrichtung enthalten.</p>" + ul([
+  "de": {"l": "Start und Laufzeit", "a": "<p><b>So starten Sie:</b> Zum Start zahlen Sie zwei Monatsbeiträge, bei Komplett 498 €, bei Start 258 €, bei Direkt 198 €, bei Einzelmodulen ab 198 €. Darin sind die ersten 60 Tage und die Einrichtung enthalten.</p>" + ul([
         "In den ersten 60 Tagen können Sie kündigen, ohne weitere Kosten. Der Startbetrag wird dabei nicht erstattet.",
         "Bleiben Sie, ist die Einrichtung geschenkt. Den Monatsbeitrag zahlen Sie ab dem 3. Monat.",
         "Die Laufzeit beträgt 12 Monate."]) + f"<p>Vorher ausprobieren: kostenlose Demo ohne Anmeldung unter {DEMO}.</p>"},
-  "tr": {"l": "Başlangıç ve süre", "a": "<p><b>Nasıl başlarsınız:</b> Başlangıçta iki aylık ücret ödersiniz: Komplett'te 498 €, Start'ta 258 €, tek modüllerde 198 €'dan başlayan. İlk 60 gün ve kurulum buna dahildir.</p>" + ul([
+  "tr": {"l": "Başlangıç ve süre", "a": "<p><b>Nasıl başlarsınız:</b> Başlangıçta iki aylık ücret ödersiniz: Komplett'te 498 €, Start'ta 258 €, Direkt'te 198 €, tek modüllerde 198 €'dan başlayan. İlk 60 gün ve kurulum buna dahildir.</p>" + ul([
         "İlk 60 gün içinde ek bir ücret ödemeden iptal edebilirsiniz. Başlangıç tutarı bu durumda iade edilmez.",
         "Devam ederseniz kurulum hediyedir. Aylık ücret 3. aydan itibaren başlar.",
         "Sözleşme süresi 12 aydır."]) + f"<p>Önce deneyin: kayıtsız ücretsiz demo {DEMO}.</p>"},
-  "en": {"l": "Getting started and term", "a": "<p><b>How you start:</b> At the start you pay two monthly fees: €498 for Komplett, €258 for Start, from €198 for single modules. This covers the first 60 days and the setup.</p>" + ul([
+  "en": {"l": "Getting started and term", "a": "<p><b>How you start:</b> At the start you pay two monthly fees: €498 for Komplett, €258 for Start, €198 for Direkt, from €198 for single modules. This covers the first 60 days and the setup.</p>" + ul([
         "You can cancel within the first 60 days without further costs. The start amount is not refunded.",
         "If you stay, the setup is free. You pay the monthly fee from the 3rd month.",
         "The term is 12 months."]) + f"<p>Try it first: free demo without sign-up at {DEMO}.</p>"}},
  # 3 KI-Aktionen
  {"id": "p_ki", "kw": ["ki-aktion", "ki aktion", "ki-aktionen", "kontingent", "fair use", "ai action", "ai actions", "ai limit", "kota", "ki işlem", "ki islem", "yapay zeka hakkı", "limit", "azioni ia", "akcje ai", "acțiuni ia", "действия ии", "дії ші", "إجراءات الذكاء"],
   "next": ["prices", "p_start", "contact"],
-  "de": {"l": "KI-Aktionen", "a": "<p><b>KI im normalen Betrieb ist inklusive</b> (Fair Use): Gastro Start 300, Komplett 1.500, Einzelmodule 300 KI-Aktionen im Monat. Eine KI-Aktion ist zum Beispiel eine gelesene Nachricht oder ein gelesener Beleg. Bei 80 % bekommen Sie einen Hinweis. 500 weitere Aktionen kosten 15 €.</p>"},
-  "tr": {"l": "Yapay zekâ işlemleri", "a": "<p><b>Normal kullanımda yapay zekâ dahildir</b> (adil kullanım): Gastro Start'ta 300, Komplett'te 1.500, tek modüllerde ayda 300 yapay zekâ işlemi. Bir yapay zekâ işlemi örneğin okunan bir mesaj ya da okunan bir fiştir. %80'e gelince uyarı alırsınız. 500 ek işlem 15 €.</p>"},
-  "en": {"l": "AI actions", "a": "<p><b>AI in normal use is included</b> (fair use): Gastro Start 300, Komplett 1,500, single modules 300 AI actions a month. One AI action is, for example, a message or a receipt that gets read. At 80 % you get a notice. 500 more actions cost €15.</p>"}},
+  "de": {"l": "KI-Aktionen", "a": "<p><b>KI im normalen Betrieb ist inklusive</b> (Fair Use): Gastro Direkt und Start je 300, Komplett 1.500, Einzelmodule 300 KI-Aktionen im Monat. Eine KI-Aktion ist zum Beispiel eine gelesene Nachricht oder ein gelesener Beleg. Bei 80 % bekommen Sie einen Hinweis. 500 weitere Aktionen kosten 15 €.</p>"},
+  "tr": {"l": "Yapay zekâ işlemleri", "a": "<p><b>Normal kullanımda yapay zekâ dahildir</b> (adil kullanım): Gastro Direkt ve Start'ta 300, Komplett'te 1.500, tek modüllerde ayda 300 yapay zekâ işlemi. Bir yapay zekâ işlemi örneğin okunan bir mesaj ya da okunan bir fiştir. %80'e gelince uyarı alırsınız. 500 ek işlem 15 €.</p>"},
+  "en": {"l": "AI actions", "a": "<p><b>AI in normal use is included</b> (fair use): Gastro Direkt and Start 300 each, Komplett 1,500, single modules 300 AI actions a month. One AI action is, for example, a message or a receipt that gets read. At 80 % you get a notice. 500 more actions cost €15.</p>"}},
  # 4 Vergleich
  {"id": "p_cmp", "kw": ["vergleich", "günstiger", "guenstiger", "andere anbieter", "konkurrenz", "markt", "compare", "comparison", "competitor", "cheaper", "karşılaştır", "karsilastir", "rakip", "daha ucuz", "piyasa", "confronto", "σύγκριση", "porównanie", "comparație", "сравнение", "порівняння", "مقارنة"],
   "next": ["prices", "p_mod", "contact"],

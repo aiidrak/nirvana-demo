@@ -210,16 +210,15 @@
 "C.BRANCHES[1]": {
 "l": "Bar szybkiej obsługi i piekarnia",
 "today": [
-"Strona internetowa z zamówieniem i WhatsApp"
+"Zamówienia online bez prowizji, menu QR i strona internetowa"
 ],
 "adapt": [
 "Zamówienia z wyprzedzeniem i zaliczką, jak przy rezerwacjach"
 ],
 "dev": [
-"Zamówienia przez kod QR, połączenie z kasą (prototyp)",
 "Księgowość dla wszystkich"
 ],
-"note": "Dostosowujemy oprogramowanie dla restauracji do odbioru osobistego i lady. Gotowego pakietu dla barów jeszcze nie ma."
+"note": "Dla pizzerii, barów i dostaw jest pakiet Gastro Direkt za 99 € miesięcznie: zamówienia online bez prowizji, menu QR, strona internetowa i karta gościa."
 },
 "C.BRANCHES[2]": {
 "l": "Sala bankietowa i imprezy",
@@ -675,8 +674,8 @@ null
 "AI wypełnia i proponuje. Nic nie jest zamawiane, księgowane ani płacone bez potwierdzenia."
 ],
 [
-"Dane w UE",
-"Serwery w UE, umowa powierzenia przetwarzania danych zgodna z RODO."
+"Baza danych w UE",
+"Baza danych w UE, umowa powierzenia przetwarzania danych zgodna z RODO. Usługi AI przetwarzają treści także w USA."
 ],
 [
 "Bez działu IT",
@@ -898,7 +897,7 @@ null,
 "C.TOPICS[3]": "<p><b>Księgowość ze zdjęcia:</b> robisz zdjęcie paragonu, akilly tworzy PDF, wysyła go do doradcy podatkowego i przygotowuje księgowanie. E-faktury akilly czyta bezpośrednio. akilly nie zastępuje doradcy podatkowego. <a href=\"#buchhaltung\">Więcej</a></p>",
 "C.TOPICS[4]": "<p>Koszt akilly zależy od tego, jakie procesy dla Ciebie skonfigurujemy. Omówimy to w rozmowie, a Ty otrzymasz jasną ofertę. <a href=\"mailto:info@akilly.de?subject=Quote\">Poproś o ofertę</a></p>",
 "C.TOPICS[5]": "<p>akilly celowo <b>nie jest systemem ERP</b>, który zastępuje wszystko. Jego siłą jest zamiana rozproszonych zapytań z wiadomości, zdjęć i głosu w pracę, którą Twój zespół zatwierdza jednym dotknięciem. Przekazuje dane do kasy, banku i DATEV, których już używasz.</p>",
-"C.TOPICS[6]": "<p>Serwery w UE, każda firma widzi tylko swoje dane, kopia zapasowa co noc, <a href=\"/avv.html\">umowa powierzenia przetwarzania danych</a> zgodnie z RODO. AI tylko proponuje, decydują ludzie. <a href=\"/pl/sicherheit/\">Bezpieczeństwo i ochrona danych</a></p>",
+"C.TOPICS[6]": "<p>Serwery w UE, każda firma widzi tylko swoje dane, kopia zapasowa co noc, <a href=\"/avv.html\">umowa powierzenia przetwarzania danych</a> zgodnie z RODO. AI proponuje, decydują ludzie; tylko czat AI dla gości odpowiada sam. Usługi AI przetwarzają treści także w USA. <a href=\"/pl/sicherheit/\">Bezpieczeństwo i ochrona danych</a></p>",
 "C.TOPICS[7]": "<p>Aplikacja otwiera się w języku Twojego telefonu: niemiecki, turecki, angielski i arabski. AI rozumie wiadomości i wiadomości głosowe w wielu językach.</p>",
 "C.TOPICS[8]": "<p>Klienci piszą jak zawsze: tekst, PDF, Excel, zdjęcie lub wiadomość głosowa. Twój zespół wysyła gotowe teksty WhatsApp jednym dotknięciem. akilly czyta razem z Tobą, zamienia wszystko w przejrzyste pola, a Twój zespół potwierdza jednym dotknięciem. <a href=\"#ablauf\">Jak to działa</a></p>",
 "C.TOPICS[9]": "<p>Płatności kartą (Stripe), PayPal lub przelewem trafiają <b>bezpośrednio do Twojej firmy</b>. akilly nigdy nie przechowuje pieniędzy. Zaliczki są opcjonalne i można je wyłączyć; kasa księguje je jako zaliczki.</p>",
@@ -1019,7 +1018,7 @@ null,
 "meta_title": "Bezpieczeństwo i ochrona danych · Serwery w UE · akilly",
 "meta_desc": "Gdzie akilly przechowuje Twoje dane, kto ma do nich dostęp, jak robimy kopie zapasowe i co wolno AI: serwery w UE, umowa powierzenia zgodna z RODO, codzienne kopie.",
 "hero_eyebrow": "Bezpieczeństwo i ochrona danych",
-"hero_h1": "Twoje dane zostają w UE i w Twoich rękach.",
+"hero_h1": "Twoje dane są przechowywane w UE i należą do Ciebie.",
 "hero_sub": "Gdzie akilly przechowuje Twoje dane, kto ma do nich dostęp i co się dzieje, gdy coś pójdzie nie tak. Prostymi słowami, bez drobnego druku.",
 "hero_proof": "Na pytania o bezpieczeństwo odpowiadamy bezpośrednio: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
 },
@@ -1102,8 +1101,8 @@ null,
 ],
 "PG.SEC_ITEMS": [
 [
-"Serwery w UE",
-"Dane aplikacji są przechowywane w Supabase w centrum danych w Irlandii (UE). Dane klientów nie opuszczają w tym celu UE."
+"Baza danych w UE",
+"Baza danych znajduje się w Supabase w centrum danych w Irlandii (UE). Jeśli korzystasz z funkcji AI, potrzebne do tego treści przetwarzają Anthropic i Google, także w USA. Wszyscy dostawcy są wymienieni w umowie powierzenia (AVV, załącznik 3)."
 ],
 [
 "Każda firma widzi tylko swoje dane",
@@ -1127,7 +1126,7 @@ null,
 ],
 [
 "AI niczego nie decyduje sama",
-"AI proponuje, człowiek zatwierdza. Nic nie jest zamawiane, księgowane, płacone ani wysyłane bez potwierdzenia."
+"AI proponuje, człowiek zatwierdza. Nic nie jest zamawiane, księgowane, płacone ani wysyłane bez potwierdzenia. Wyjątek: czat AI na Twojej stronie dla gości sam odpowiada na pytania. Jest oznaczony jako AI i możesz go wyłączyć."
 ],
 [
 "Wiadomości z Twojej linii",
@@ -1175,19 +1174,19 @@ null,
 "PG.X.faq_h": "Najczęstsze pytania",
 "PG.KB[0]": {
 "l": "Ceny dla gastronomii",
-"a": "<p><b>Ceny dla gastronomii</b>, netto miesięcznie, bez prowizji od sprzedaży:</p><ul><li><b>Gastro Komplett: 249 €</b>, około 8 € dziennie. Wszystko ze Start, a do tego inteligentna karta gościa i przypomnienia, zamówienia i kasa, skrzynka AI, zysk, księgowość, zakupy, czas pracy, personel, kuchnia oraz sezon Ramadanu i iftaru. 1500 akcji AI miesięcznie w cenie.</li><li><b>Gastro Start: 129 €</b>, około 4 € dziennie. Rezerwacje i plan sali 3D z zaliczką, menu QR z gotowymi zdjęciami i strona internetowa restauracji. 300 akcji AI miesięcznie w cenie.</li></ul><p>Kupowane osobno te same funkcje kosztują 440 € i 157 €. Wszystkie ceny plus VAT, stan na grudzień 2026. Dla handlu i innych branż przygotowujemy ofertę.</p>"
+"a": "<p><b>Ceny dla gastronomii</b>, netto miesięcznie, bez prowizji od sprzedaży:</p><ul><li><b>Gastro Komplett: 249 €</b>, około 8 € dziennie. Wszystko ze Start, a do tego zysk, księgowość, zakupy, kontrola strat, czas pracy, personel, kuchnia, Tischblick oraz sezon Ramadanu i iftaru. Urządzenia są płatne osobno. 1500 akcji AI miesięcznie w cenie.</li><li><b>Gastro Start: 129 €</b>, około 4 € dziennie. Wszystko z Direkt, a do tego rezerwacje z zaliczką, plan sali 3D i skrzynka AI. 300 akcji AI miesięcznie w cenie.</li><li><b>Gastro Direkt: 99 €</b>, około 3 € dziennie. Dla pizzerii, barów i dostaw bez rezerwacji stolików: zamówienia i kasa, zamówienia online bez prowizji, menu QR z gotowymi obrazami dań (poglądowe, wygenerowane przez AI), strona internetowa i inteligentna karta gościa. 300 akcji AI miesięcznie w cenie.</li></ul><p>Kupowane osobno te same funkcje kosztują 568 €, 265 € i 186 €. Wszystkie ceny plus VAT, stan na grudzień 2026. Dla handlu i innych branż przygotowujemy ofertę.</p>"
 },
 "PG.KB[1]": {
 "l": "Pojedyncze moduły",
-"a": "<p><b>Pojedyncze moduły</b>, netto miesięcznie:</p><ul><li>Rezerwacje i plan sali 3D: 79 €, z zaliczką, linkiem dla gościa i WhatsApp</li><li>Menu QR i zamawianie przy stoliku: 49 €, gotowe dania i zdjęcia, alergeny, halal</li><li>Inteligentna karta gościa: 49 €, wizyty, ulubiony stolik, alergie, urodziny</li><li>Przygotowanie księgowości: 49 €, 100 dokumentów w cenie, potem 0,20 € za dokument</li><li>Strona internetowa: 29 €, z Twoich danych, własne zdjęcia, przycisk rezerwacji</li><li>Zakupy: 29 €, zamówienia u dostawcy, dowód dostawy zdjęciem</li><li>Kontrola strat: 29 €, tylko razem z zakupami</li><li>Ramadan i iftar: 199 € za sezon, 149 € z rezerwacjami</li><li>Tischblick, status stolików na żywo: na zapytanie</li></ul><p>Minimum dla pojedynczych modułów: 99 € miesięcznie. Od tego poziomu Gastro Start za 129 € lub Komplett za 249 € często się bardziej opłaca.</p>"
+"a": "<p><b>Pojedyncze moduły</b>, netto miesięcznie:</p><ul><li>Rezerwacje i plan sali 3D: 79 €, z zaliczką, linkiem dla gościa i WhatsApp</li><li>Menu QR i zamawianie przy stoliku: 49 €, gotowe dania z poglądowymi obrazami AI, alergeny, halal</li><li>Zamówienia i kasa: 59 €, kelner, zamówienia online, aplikacja kuchenna</li><li>Inteligentna karta gościa: 49 €, wizyty, ulubiony stolik, alergie, urodziny</li><li>Przygotowanie księgowości: 49 €, 100 dokumentów w cenie, potem 0,20 € za dokument</li><li>Strona internetowa: 29 €, z Twoich danych, własne zdjęcia, przycisk rezerwacji</li><li>Zakupy: 29 €, zamówienia u dostawcy, dowód dostawy zdjęciem</li><li>Kontrola strat: 29 €, tylko razem z zakupami</li><li>Czas pracy: 29 €, wejście, wyjście, przerwy</li><li>Personel: 39 €, grafik, zamiany, napiwki</li><li>Kuchnia: 29 €, HACCP i przygotowanie</li><li>Ramadan i iftar: 199 € za sezon, 149 € z rezerwacjami</li><li>Tischblick, status stolików na żywo: 99 €, w Komplett w cenie, urządzenia osobno</li></ul><p>Minimum dla pojedynczych modułów: 99 € miesięcznie. Od tego poziomu Gastro Start za 129 € lub Komplett za 249 € często się bardziej opłaca.</p>"
 },
 "PG.KB[2]": {
 "l": "Start i okres umowy",
-"a": "<p><b>Jak zacząć:</b> Na start płacisz dwie opłaty miesięczne: 498 € za Komplett, 258 € za Start, od 198 € za pojedyncze moduły. Obejmuje to pierwsze 60 dni i konfigurację.</p><ul><li>Możesz zrezygnować w ciągu pierwszych 60 dni bez dalszych kosztów. Kwota startowa nie jest zwracana.</li><li>Jeśli zostaniesz, konfiguracja jest gratis. Opłatę miesięczną płacisz od 3. miesiąca.</li><li>Umowa trwa 12 miesięcy.</li></ul><p>Najpierw wypróbuj: bezpłatne demo bez rejestracji na <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
+"a": "<p><b>Jak zacząć:</b> Na start płacisz dwie opłaty miesięczne: 498 € za Komplett, 258 € za Start, 198 € za Direkt, od 198 € za pojedyncze moduły. Obejmuje to pierwsze 60 dni i konfigurację.</p><ul><li>Możesz zrezygnować w ciągu pierwszych 60 dni bez dalszych kosztów. Kwota startowa nie jest zwracana.</li><li>Jeśli zostaniesz, konfiguracja jest gratis. Opłatę miesięczną płacisz od 3. miesiąca.</li><li>Umowa trwa 12 miesięcy.</li></ul><p>Najpierw wypróbuj: bezpłatne demo bez rejestracji na <a href=\"https://app.akilly.de/demo/\">app.akilly.de/demo</a>.</p>"
 },
 "PG.KB[3]": {
 "l": "Akcje AI",
-"a": "<p><b>AI w normalnym użyciu jest w cenie</b> (fair use): Gastro Start 300, Komplett 1500, pojedyncze moduły 300 akcji AI miesięcznie. Jedna akcja AI to na przykład odczytana wiadomość lub dokument. Przy 80 % dostajesz powiadomienie. 500 dodatkowych akcji kosztuje 15 €.</p>"
+"a": "<p><b>AI w normalnym użyciu jest w cenie</b> (fair use): Gastro Direkt + Start 300, Komplett 1500, pojedyncze moduły 300 akcji AI miesięcznie. Jedna akcja AI to na przykład odczytana wiadomość lub dokument. Przy 80 % dostajesz powiadomienie. 500 dodatkowych akcji kosztuje 15 €.</p>"
 },
 "PG.KB[4]": {
 "l": "Porównanie z rynkiem",
