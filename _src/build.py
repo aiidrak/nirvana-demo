@@ -56,7 +56,10 @@ def videos(v, lang, page):
                    f'<span class="vth">{pic} alt="" loading="lazy" decoding="async">{play}<span class="du" dir="ltr">{s // 60}:{s % 60:02d}</span></span>'
                    f'<span class="vtx"><b>{v[key + "_h"]}</b><small>{v[key + "_p"]}</small></span></a>')
     note = f'<p class="vnote">{v["vd_en"]}</p>' if vl != lang else ""
-    return {"vd_cards": f'<div class="vds">{out[0]}<div class="vside">{"".join(out[1:])}</div></div>{note}' if out else ""}
+    down = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+    en = ' <span dir="ltr">· EN</span>' if vl != lang else ""
+    pdfs = "".join(f'<a class="btn o" href="{PG.PDF_BASE}{f}-{vl}.pdf" hreflang="{vl}" target="_blank" rel="noopener">{down}<span>{v[k]}{en}</span></a>' for f, k in PG.PDFS)
+    return {"vd_cards": f'<div class="vds">{out[0]}<div class="vside">{"".join(out[1:])}</div></div>{note}<div class="pdfs">{pdfs}</div>' if out else ""}
 
 def extra(v, lang, home, meta, page):
     """Platzhalter für Einblick, Wer wir sind, Einführung, Sicherheit, E-Rechnung, Referenzen und Footer."""

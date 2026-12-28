@@ -348,11 +348,16 @@ VIDEOS = {
  "tischblick": ("vd_table", 2560, 1440, 127),
  "order-flow": ("vd_order", 1920, 1080, {"de": 137, "tr": 130, "en": 127, "it": 131, "el": 142, "ar": 136}),
 }
+# Broschüre und Katalog liegen ebenfalls zentral dort. Die Dateinamen bleiben beim Erneuern gleich.
+PDF_BASE = "https://app.akilly.de/demo/downloads/"
+PDFS = (("akilly-gastro", "pdf_brochure"), ("akilly-katalog", "pdf_catalogue"))
 # Das erste Video steht groß, die übrigen daneben. product-video und promo-short zeigen Preise und gehören deshalb nicht auf die Website.
 PAGE_VIDEOS = {"home": ["order-flow", "tischblick", "ai-inbox"], "gastro": ["order-flow", "tischblick", "ai-inbox"]}
 X.update({
  "vd_h": {"de": "akilly in Videos", "tr": "Videolarla akilly", "en": "akilly in videos"},
  "vd_p": {"de": "Kurze Videos aus der Restaurant-App, mit Beispieldaten.", "tr": "Restoran uygulamasından kısa videolar, örnek verilerle.", "en": "Short videos from the restaurant app, with sample data."},
+ "pdf_brochure": {"de": "Broschüre als PDF", "tr": "Broşür (PDF)", "en": "Brochure (PDF)"},
+ "pdf_catalogue": {"de": "Katalog als PDF", "tr": "Katalog (PDF)", "en": "Catalogue (PDF)"},
  "vd_close": {"de": "Video schließen", "tr": "Videoyu kapat", "en": "Close video"},
  "vd_en": {"de": "", "tr": "", "en": ""},
  "vd_prod_h": {"de": "akilly für Restaurants", "tr": "Restoranlar için akilly", "en": "akilly for restaurants"},
