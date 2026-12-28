@@ -6,12 +6,12 @@ import re
 # Weitere Sprachen: gleiche Pfade in _src/i18n/<code>.json.
 
 T = {
- "meta_desc": {"de": "Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung per Foto. Server in der EU.",
-               "tr": "Mesaj, telefon, fotoğraf ya da sesle gelen sipariş, rezervasyon ve fişler: akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, fotoğrafla muhasebe. Sunucular AB'de.",
-               "en": "Orders, bookings and receipts by message, phone, photo or voice: akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping by photo. Servers in the EU."},
- "hero_proof": {"de": "Läuft im Browser auf jedem Handy. Server in der EU. Wir richten alles ein und schulen Ihr Team.",
-                "tr": "Her telefonda tarayıcıda çalışır. Sunucular AB'de. Her şeyi biz kurar, ekibinizi biz eğitiriz.",
-                "en": "Runs in the browser on any phone. Servers in the EU. We set everything up and train your team."},
+ "meta_desc": {"de": "Bestellungen, Reservierungen und Belege per Nachricht, Telefon, Foto oder Sprache: akilly versteht, prüft und bereitet vor. 3D-Tischplan, Konfigurator, Buchhaltung per Foto.",
+               "tr": "Mesaj, telefon, fotoğraf ya da sesle gelen sipariş, rezervasyon ve fişler: akilly anlar, kontrol eder ve hazırlar. 3D masa planı, konfigüratör, fotoğrafla muhasebe.",
+               "en": "Orders, bookings and receipts by message, phone, photo or voice: akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping by photo."},
+ "hero_proof": {"de": "Läuft im Browser auf jedem Handy. Wir richten alles ein und schulen Ihr Team.",
+                "tr": "Her telefonda tarayıcıda çalışır. Her şeyi biz kurar, ekibinizi biz eğitiriz.",
+                "en": "Runs in the browser on any phone. We set everything up and train your team."},
  "ki_p": {"de": "Die KI arbeitet im Hintergrund mit: Sie liest Rechnungen, beantwortet Bewertungen, zeigt jeden Morgen, was ansteht, und rechnet aus, was am Monatsende wirklich bleibt.",
           "tr": "Yapay zekâ arka planda çalışır: faturaları okur, yorumları cevaplar, her sabah gününüzü özetler ve ay sonunda gerçekte ne kaldığını hesaplar.",
           "en": "The AI works in the background: it reads invoices, answers reviews, shows you every morning what is coming and works out what is really left at the end of the month."},
@@ -97,9 +97,9 @@ CHAT_LBL = {"de": "Das bekommen Sie", "tr": "Neler alırsınız", "en": "What yo
 CHAT_START_TODAY = {"de": "Was kann akilly?", "tr": "akilly neler yapar?", "en": "What can akilly do?"}
 
 TOPICS = {
- 6: {"de": "<p>Server in der EU, jeder Betrieb sieht nur seine Daten, jede Nacht gesichert, <a href=\"/avv.html\">Vertrag zur Auftragsverarbeitung</a> nach DSGVO. Die KI schlägt vor, entschieden wird von Menschen; nur der KI-Chat für Gäste antwortet selbst. KI-Dienste verarbeiten Inhalte auch in den USA. <a href=\"/sicherheit/\">Sicherheit und Datenschutz</a></p>",
-     "tr": "<p>Sunucular AB'de, her işletme yalnızca kendi verisini görür, her gece yedeklenir, DSGVO'ya göre <a href=\"/avv.html\">veri işleme sözleşmesi</a>. Yapay zekâ önerir, kararı insanlar verir; yalnızca misafirler için yapay zekâ sohbeti kendisi yanıtlar. Yapay zekâ hizmetleri içerikleri ABD'de de işler. <a href=\"/tr/sicherheit/\">Güvenlik ve veri koruma</a></p>",
-     "en": "<p>Servers in the EU, each business sees only its own data, backed up every night, <a href=\"/avv.html\">data processing agreement</a> under GDPR. The AI suggests, people decide; only the AI chat for guests answers by itself. AI services also process content in the USA. <a href=\"/en/sicherheit/\">Security and data protection</a></p>"},
+ 6: {"de": "<p>Server in der EU, jeder Betrieb sieht nur seine Daten, jede Nacht gesichert, <a href=\"/avv.html\">Vertrag zur Auftragsverarbeitung</a> nach DSGVO. Die KI schlägt vor, entschieden wird von Menschen; nur der KI-Chat für Gäste antwortet selbst. KI-Dienste verarbeiten Inhalte auch in den USA. <a href=\"/datenschutz.html\">Datenschutz</a></p>",
+     "tr": "<p>Sunucular AB'de, her işletme yalnızca kendi verisini görür, her gece yedeklenir, DSGVO'ya göre <a href=\"/avv.html\">veri işleme sözleşmesi</a>. Yapay zekâ önerir, kararı insanlar verir; yalnızca misafirler için yapay zekâ sohbeti kendisi yanıtlar. Yapay zekâ hizmetleri içerikleri ABD'de de işler. <a href=\"/datenschutz.html\">Gizlilik bildirimi (Almanca)</a></p>",
+     "en": "<p>Servers in the EU, each business sees only its own data, backed up every night, <a href=\"/avv.html\">data processing agreement</a> under GDPR. The AI suggests, people decide; only the AI chat for guests answers by itself. AI services also process content in the USA. <a href=\"/datenschutz.html\">Privacy policy (German)</a></p>"},
  0: {"de": "<p>Sie nutzen <b>JTL-Wawi</b>? Dann verbinden wir unsere Module direkt: KI-Bestellannahme, Händlerportal, 3D-Konfigurator, Produktions- und Lager-App und Buchhaltung (Eingangsrechnungen → DATEV → Bankabgleich). Ohne JTL passen wir dieselben Module an Ihre Abläufe an. <a href=\"#jtl\">Kombinationen ansehen</a></p>",
      "tr": "<p><b>JTL-Wawi</b> mi kullanıyorsunuz? O zaman modüllerimizi doğrudan bağlarız: yapay zekâyla sipariş alma, bayi portalı, 3D konfigüratör, üretim ve depo uygulaması ve muhasebe (gelen faturalar → DATEV → banka eşleştirme). JTL yoksa aynı modülleri iş akışlarınıza uyarlarız. <a href=\"#jtl\">Kombinasyonlara bakın</a></p>",
      "en": "<p>Do you use <b>JTL-Wawi</b>? Then we connect our modules directly: AI order intake, dealer portal, 3D configurator, production and warehouse app and bookkeeping (incoming invoices → DATEV → bank matching). Without JTL we adapt the same modules to your processes. <a href=\"#jtl\">See the combinations</a></p>"},

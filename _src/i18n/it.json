@@ -672,10 +672,6 @@ null
 "L'IA compila e propone. Nulla viene ordinato, registrato o pagato senza conferma."
 ],
 [
-"Database nell'UE",
-"Database nell'UE, accordo sul trattamento dei dati secondo il GDPR. I servizi IA elaborano contenuti anche negli USA."
-],
-[
 "Senza reparto IT",
 "Funziona nel browser del telefono. Configuriamo tutto e formiamo il tuo team."
 ],
@@ -740,7 +736,7 @@ null
 }
 ],
 "C.T.meta_title": "akilly · Software con IA per piccole e medie imprese",
-"C.T.meta_desc": "Ordini, prenotazioni e ricevute via messaggio, telefono, foto o voce: akilly li capisce, li controlla e li prepara. Pianta dei tavoli in 3D, configuratore, contabilità con una foto. Server nell'UE.",
+"C.T.meta_desc": "Ordini, prenotazioni e ricevute via messaggio, telefono, foto o voce: akilly li capisce, li controlla e li prepara. Pianta dei tavoli in 3D, configuratore, contabilità con una foto.",
 "C.T.skip": "Vai al contenuto",
 "C.T.nav_label": "Menu principale",
 "C.T.nav_flow": "Come funziona",
@@ -755,7 +751,7 @@ null
 "C.T.hero_sub": "Ordini, prenotazioni e richieste arrivano come messaggi, PDF, file Excel, foto, messaggi vocali o per telefono. akilly capisce, verifica e prepara tutto. Il tuo team deve solo confermare.",
 "C.T.hero_cta1": "Chiedi all'assistente",
 "C.T.hero_cta2": "Come funziona",
-"C.T.hero_proof": "Funziona nel browser su qualsiasi smartphone. Server nell'UE. Configuriamo tutto noi e formiamo il tuo team.",
+"C.T.hero_proof": "Funziona nel browser su qualsiasi smartphone. Configuriamo tutto noi e formiamo il tuo team.",
 "C.T.feed_label": "Esempio: i messaggi in arrivo vengono riconosciuti automaticamente",
 "C.T.feed_today": "In arrivo oggi · esempi",
 "C.T.flow_h": "Come lavora akilly",
@@ -895,7 +891,7 @@ null,
 "C.TOPICS[3]": "<p><b>Contabilità con una foto:</b> fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. akilly legge direttamente le fatture elettroniche. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
 "C.TOPICS[4]": "<p>Il costo di akilly dipende da quali processi configuriamo per te. Ne parliamo in una chiamata e ricevi un preventivo chiaro. <a href=\"mailto:info@akilly.de?subject=Quote\">Richiedi un preventivo</a></p>",
 "C.TOPICS[5]": "<p>akilly volutamente <b>non è un ERP</b> che sostituisce tutto. Il suo punto di forza: trasformare richieste sparse da messaggi, foto e voce in lavoro che il tuo team approva con un tocco. Passa i dati alla cassa, alla banca e a DATEV che già usi.</p>",
-"C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA propone, decidono le persone; solo la chat IA per gli ospiti risponde da sola. I servizi IA elaborano contenuti anche negli USA. <a href=\"/it/sicherheit/\">Sicurezza e protezione dei dati</a></p>",
+"C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA propone, decidono le persone; solo la chat IA per gli ospiti risponde da sola. I servizi IA elaborano contenuti anche negli USA. <a href=\"/datenschutz.html\">Privacy (in tedesco)</a></p>",
 "C.TOPICS[7]": "<p>L'app si apre nella lingua del tuo telefono: tedesco, turco, inglese e arabo. L'IA capisce messaggi e messaggi vocali in molte lingue.</p>",
 "C.TOPICS[8]": "<p>I clienti scrivono come sempre: testo, PDF, Excel, foto o messaggio vocale. Il tuo team invia testi WhatsApp pronti con un tocco. akilly legge con te, li trasforma in campi chiari e il tuo team conferma con un tocco. <a href=\"#ablauf\">Come funziona</a></p>",
 "C.TOPICS[9]": "<p>I pagamenti con carta (Stripe), PayPal o bonifico vanno <b>direttamente alla tua azienda</b>. akilly non trattiene mai denaro. Gli acconti sono facoltativi e disattivabili; la cassa li registra come acconti.</p>",
@@ -1012,14 +1008,6 @@ null,
 "hero_sub": "Un grossista con 68 rivenditori, uno specialista di coperture per terrazze e un ristorante a Essen. Ecco come appare il lavoro con akilly da loro.",
 "hero_proof": "Loghi e schermate pubblicati con il consenso delle aziende."
 },
-"PG.P.sicherheit": {
-"meta_title": "Sicurezza e protezione dei dati · Server nell'UE · akilly",
-"meta_desc": "Dove akilly conserva i tuoi dati, chi può accedervi, come facciamo i backup e cosa può fare l'IA: server nell'UE, accordo sul trattamento GDPR, backup giornalieri.",
-"hero_eyebrow": "Sicurezza e protezione dei dati",
-"hero_h1": "I tuoi dati sono conservati nell'UE e appartengono a te.",
-"hero_sub": "Dove akilly conserva i tuoi dati, chi può accedervi e cosa succede se qualcosa va storto. In parole semplici, senza clausole in piccolo.",
-"hero_proof": "Rispondiamo direttamente alle domande sulla sicurezza: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
-},
 "PG.P.erechnung": {
 "meta_title": "Fattura elettronica in Germania dal 2025 al 2028: cosa devono fare le imprese · Guida · akilly",
 "meta_desc": "Dal 2025 tutte le imprese in Germania devono poter ricevere fatture elettroniche; dal 2027 deve emetterle chi supera 800.000 euro di fatturato, dal 2028 tutti. Scadenze, formati, eccezioni e checklist.",
@@ -1033,7 +1021,6 @@ null,
 "PG.X.ft_contact": "Contatti",
 "PG.X.ft_legal": "Note legali",
 "PG.X.ft_about": "Chi siamo",
-"PG.X.ft_security": "Sicurezza e protezione dei dati",
 "PG.X.ft_erech": "Guida alla fattura elettronica",
 "PG.X.ft_updated": "Aggiornato",
 "PG.X.ft_legal_note": "Testi legali in tedesco",
@@ -1041,10 +1028,9 @@ null,
 "PG.X.eb_p": "Schermate reali dell'app per ristoranti, con dati di esempio. Il configuratore per grossisti puoi vederlo dal vivo.",
 "PG.X.ab_eyebrow": "Chi c'è dietro akilly",
 "PG.X.ab_h": "Da Dinslaken, per attività come la tua.",
-"PG.X.ab_p": "Un team di cinque persone tra sviluppo, design e consulenza realizza akilly a Dinslaken secondo standard software internazionali: mobile first, accessibile, in dieci lingue e con i dati nell'UE. Ogni funzione nasce insieme alle attività che la usano ogni giorno. Parli direttamente con noi, in tedesco, turco o inglese.",
+"PG.X.ab_p": "Un team di cinque persone tra sviluppo, design e consulenza realizza akilly a Dinslaken secondo standard software internazionali: mobile first, accessibile e in dieci lingue. Ogni funzione nasce insieme alle attività che la usano ogni giorno. Parli direttamente con noi, in tedesco, turco o inglese.",
 "PG.X.ab_s1": "persone nel team",
 "PG.X.ab_s2": "lingue",
-"PG.X.ab_s3": "server e dati",
 "PG.X.ab_s4": "accessibilità secondo WCAG",
 "PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Amministratore A. Selman Sen · Tribunale di Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
 "PG.X.ref_tm_quote": "I nostri rivenditori ora progettano da soli le loro coperture in 3D. L'ordine lo scrivono semplicemente, come un messaggio WhatsApp. L'IA in pochi secondi lo trasforma nella posizione finita con prezzo e immagine 3D.",
@@ -1057,12 +1043,10 @@ null,
 "PG.X.ref_pl_c": "Calcolatore del carico neve su premlux.de",
 "PG.X.ref_visit": "Visita il sito",
 "PG.X.ref_cfg_live": "Vedi il configuratore",
-"PG.X.ab_more": "Sicurezza e protezione dei dati",
 "PG.X.ef_h": "Come si parte",
 "PG.X.ef_p": "Prima di iniziare sai per iscritto cosa verrà configurato e quanto costa.",
 "PG.X.ef_price": "Cosa determina il prezzo: quali moduli usi, quante sedi hai e quanta configurazione serve. Tutti i prezzi sono netti, IVA esclusa.",
 "PG.X.sec_h": "Dieci risposte sui tuoi dati",
-"PG.X.sec_links": "I testi completi: <a href=\"/datenschutz.html\">informativa sulla privacy</a> e <a href=\"/avv.html\">accordo sul trattamento dei dati</a> (in tedesco).",
 "PG.X.er_tl_h": "Le scadenze",
 "PG.X.er_what_h": "Cosa conta come fattura elettronica",
 "PG.X.er_what_p": "XRechnung e ZUGFeRD dalla versione 2.0.1. Dal 2025 un PDF inviato per e-mail non è più una fattura elettronica, ma una \"altra fattura\".",
@@ -1097,48 +1081,6 @@ null,
 "Formiamo il tuo team e ti restiamo vicini nelle prime settimane."
 ]
 ],
-"PG.SEC_ITEMS": [
-[
-"Database nell'UE",
-"Il database si trova presso Supabase in un data center in Irlanda (UE). Se usi le funzioni IA, Anthropic e Google elaborano i contenuti necessari, anche negli USA. Tutti i fornitori sono elencati nell'accordo sul trattamento dei dati (AVV, allegato 3)."
-],
-[
-"Ogni attività vede solo i propri dati",
-"Regole di accesso direttamente nel database separano i dati di ogni attività, non solo l'interfaccia."
-],
-[
-"Cifrati",
-"Tutte le connessioni usano HTTPS. Il database è conservato cifrato presso il fornitore."
-],
-[
-"Backup ogni notte",
-"Ogni notte alle 3 facciamo anche un backup del database su un nostro sistema di archiviazione e verifichiamo che si possa ripristinare."
-],
-[
-"Accordo GDPR",
-"Ricevi un accordo sul trattamento dei dati (AVV) ai sensi dell'art. 28 GDPR."
-],
-[
-"Il denaro non passa mai da noi",
-"I pagamenti con carta (Stripe), PayPal o bonifico vanno direttamente alla tua attività. akilly non detiene denaro."
-],
-[
-"L'IA non decide nulla da sola",
-"L'IA propone, una persona approva. Nulla viene ordinato, registrato, pagato o inviato senza conferma. Eccezione: la chat IA sulla tua pagina ospiti risponde da sola alle domande. È indicata come IA e puoi disattivarla."
-],
-[
-"Messaggi dalla tua linea",
-"Il tuo team invia i testi WhatsApp e SMS dal tuo telefono e dal tuo operatore. akilly non gestisce alcun servizio di messaggistica."
-],
-[
-"Cancellazione su richiesta",
-"Su richiesta cancelliamo i tuoi dati, salvo obblighi legali di conservazione."
-],
-[
-"Questo sito",
-"Nessun tracker pubblicitario. L'assistente non salva nulla; il modulo di contatto salva solo ciò che invii, nell'UE."
-]
-],
 "PG.ER_TL": [
 [
 "dal 1° gennaio 2025",
@@ -1164,7 +1106,6 @@ null,
 "akilly funziona con JTL-Wawi?",
 "Quanto costa akilly?",
 "akilly sostituisce la mia cassa o il mio ERP?",
-"Dove sono i miei dati e akilly è conforme al GDPR?",
 "In quali lingue è disponibile akilly?",
 "I clienti possono continuare a ordinare via WhatsApp o messaggio vocale?",
 "Come funzionano pagamenti e caparre?"

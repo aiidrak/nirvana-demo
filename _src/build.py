@@ -65,14 +65,12 @@ def extra(v, lang, home, meta, page):
         eb.append(f'<figure><img src="/img/{name}-400.webp" srcset="/img/{name}-400.webp 400w, /img/{name}.webp 780w" sizes="(max-width:760px) 60vw, 260px" width="780" height="910" alt="{alt}" loading="lazy" decoding="async"><figcaption><small>{kind}</small><b>{h}</b></figcaption></figure>')
     v["eb_cards"] = "".join(eb)
     v.update(videos(v, lang, page))
-    v["ab_stats"] = "".join(f'<div><b>{n}</b><span>{v[k]}</span></div>' for n, k in [("5", "ab_s1"), ("10", "ab_s2"), ("EU", "ab_s3"), ("AA", "ab_s4")])
+    v["ab_stats"] = "".join(f'<div><b>{n}</b><span>{v[k]}</span></div>' for n, k in [("5", "ab_s1"), ("10", "ab_s2"), ("AA", "ab_s4")])
     v["ef_steps"] = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in PG.EF_STEPS[lang])
-    v["sec_items"] = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in PG.SEC_ITEMS[lang])
     v["er_timeline"] = "".join(f"<li><b>{d}</b><p>{t}</p></li>" for d, t in PG.ER_TL[lang])
     v["er_check"] = "".join(f"<li>{x}</li>" for x in PG.ER_CHECK[lang])
     v["er_sources"] = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in PG.ER_SOURCES)
     v["bk_link"] = home + PG.PAGES["buchhaltung"]["slug"]
-    v["sec_link"] = home + PG.PAGES["sicherheit"]["slug"]
     v["ref_link"] = home + PG.PAGES["referenzen"]["slug"]
     cust = {n: (b, d, u) for n, b, d, u, _ in C.CUST[lang]}
     tb, td, tu = cust["Terrasmarkt"]
@@ -101,7 +99,7 @@ def extra(v, lang, home, meta, page):
         f'<blockquote><p>{v["ref_tm_quote"]}</p><footer>Terrasmarkt Team</footer></blockquote></div>'
         f'<p class="more"><a href="{v["ref_link"]}">{v["ref_more"]} {arrow}</a></p>')
     sol = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"]), ("erechnung", v["ft_erech"])]
-    comp = [("home", v["ft_about"], "#ueberuns"), ("referenzen", v["nav_refs"], ""), ("sicherheit", v["ft_security"], "")]
+    comp = [("home", v["ft_about"], "#ueberuns"), ("referenzen", v["nav_refs"], "")]
     col = lambda h, links: f'<div><h2>{h}</h2><ul>' + "".join(f"<li>{x}</li>" for x in links) + "</ul></div>"
     v["footer_cols"] = (
         col(v["ft_solutions"], [f'<a href="{home}{PG.PAGES[k]["slug"]}">{t}</a>' for k, t in sol])
@@ -224,6 +222,14 @@ def build(lang, page="home"):
     open(dest, "w", encoding="utf-8").write(out)
     print("✓", os.path.relpath(dest, ROOT), len(out), "Bytes")
 
+def redirect(path, to):
+    dest = os.path.join(ROOT, path.strip("/"), "index.html")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(
+        f'<!DOCTYPE html>\n<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>akilly</title>'
+        f'<link rel="canonical" href="https://akilly.de{to}"><meta http-equiv="refresh" content="0;url={to}"></head>'
+        f'<body><p><a href="{to}">Datenschutzerklärung</a></p></body></html>\n')
+
 def sitemap():
     rows = []
     for p in PG.PAGES.values():
@@ -239,3 +245,6 @@ if __name__ == "__main__":
         for l in C.LANGS:
             build(l, p)
     sitemap()
+    # /sicherheit/ entfernt (28.12.2026): Angaben zur Datenspeicherung stehen nur noch in Datenschutzerklärung und AVV
+    for l in C.LANGS:
+        redirect(C.PATHS[l] + "sicherheit/", "/datenschutz.html")
