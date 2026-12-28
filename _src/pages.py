@@ -13,7 +13,6 @@ PAGES = {
     "gastro": {"slug": "gastro/", "sections": ["videos", "ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
     "handel": {"slug": "handel/", "sections": ["ablauf", "konfigurator", "jtl", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Groß", "branch": "trade"},
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
-    "sicherheit": {"slug": "sicherheit/", "sections": ["sicherheit", "ueberuns"], "feed": None, "plain": True},
     "erechnung": {"slug": "e-rechnung/", "sections": ["erechnung"], "feed": None, "plain": True, "branch": "accounting"},
     "referenzen": {"slug": "referenzen/", "sections": ["referenzen", "ueberuns", "einfuehrung"], "feed": None, "plain": True},
 }
@@ -158,28 +157,8 @@ ANCHOR_PAGE = {"tischplan": "gastro/", "ki": "gastro/", "jtl": "handel/", "konfi
 
 # ---------------------------------------------------------------------------
 # Vertrauen und Einführung (Dezember 2026): Wer wir sind, Einführung, Einblick,
-# Sicherheit, Ratgeber E-Rechnung, Footer. Nur belegte Angaben, keine Preise.
+# Ratgeber E-Rechnung, Footer. Nur belegte Angaben, keine Preise.
 
-P["sicherheit"] = {
- "de": {"meta_title": "Sicherheit und Datenschutz · Server in der EU · akilly",
-        "meta_desc": "Wo akilly Ihre Daten speichert, wer darauf zugreift, wie wir sichern und was die KI darf: Server in der EU, AVV nach DSGVO, tägliche Sicherung.",
-        "hero_eyebrow": "Sicherheit und Datenschutz",
-        "hero_h1": "Ihre Daten liegen in der EU und gehören Ihnen.",
-        "hero_sub": "Wo akilly Ihre Daten speichert, wer darauf zugreift und was passiert, wenn etwas schiefgeht. In klaren Worten, ohne Kleingedrucktes.",
-        "hero_proof": "Fragen zur Sicherheit beantworten wir direkt: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"},
- "tr": {"meta_title": "Güvenlik ve veri koruma · Sunucular AB'de · akilly",
-        "meta_desc": "akilly verilerinizi nerede saklar, kim erişir, nasıl yedekleriz ve yapay zekâ neye karar verebilir: sunucular AB'de, DSGVO'ya uygun AVV, günlük yedek.",
-        "hero_eyebrow": "Güvenlik ve veri koruma",
-        "hero_h1": "Verileriniz AB'de durur ve size aittir.",
-        "hero_sub": "akilly verilerinizi nerede saklar, kim erişir, bir sorun olursa ne olur. Açık sözlerle, küçük harfli dipnot olmadan.",
-        "hero_proof": "Güvenlik sorularını doğrudan cevaplıyoruz: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"},
- "en": {"meta_title": "Security and data protection · Servers in the EU · akilly",
-        "meta_desc": "Where akilly stores your data, who can access it, how we back it up and what the AI may do: servers in the EU, GDPR processing agreement, daily backups.",
-        "hero_eyebrow": "Security and data protection",
-        "hero_h1": "Your data is stored in the EU and belongs to you.",
-        "hero_sub": "Where akilly stores your data, who can access it and what happens if something goes wrong. In plain words, no small print.",
-        "hero_proof": "We answer security questions directly: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"},
-}
 
 P["erechnung"] = {
  "de": {"meta_title": "E-Rechnung 2025 bis 2028: Pflichten für Betriebe · Ratgeber · akilly",
@@ -209,7 +188,6 @@ X.update({
  "ft_contact": {"de": "Kontakt", "tr": "İletişim", "en": "Contact"},
  "ft_legal": {"de": "Rechtliches", "tr": "Yasal", "en": "Legal"},
  "ft_about": {"de": "Wer wir sind", "tr": "Biz kimiz", "en": "Who we are"},
- "ft_security": {"de": "Sicherheit und Datenschutz", "tr": "Güvenlik ve veri koruma", "en": "Security and data protection"},
  "ft_erech": {"de": "Ratgeber E-Rechnung", "tr": "E-fatura rehberi", "en": "E-invoicing guide"},
  "ft_updated": {"de": "Stand", "tr": "Güncelleme", "en": "Updated"},
  "ft_legal_note": {"de": "Rechtstexte auf Deutsch", "tr": "Yasal metinler Almanca", "en": "Legal texts in German"},
@@ -221,12 +199,11 @@ X.update({
  # Wer wir sind
  "ab_eyebrow": {"de": "Wer hinter akilly steht", "tr": "akilly'nin arkasında kim var", "en": "Who is behind akilly"},
  "ab_h": {"de": "Aus Dinslaken, für Betriebe wie Ihren.", "tr": "Dinslaken'den, sizin gibi işletmeler için.", "en": "From Dinslaken, for businesses like yours."},
- "ab_p": {"de": "Ein fünfköpfiges Team aus Entwicklung, Design und Beratung baut akilly in Dinslaken, mit dem Anspruch internationaler Software-Standards: mobil zuerst, barrierefrei, in zehn Sprachen und mit Datenhaltung in der EU. Jede Funktion entsteht zusammen mit Betrieben, die sie täglich nutzen. Sie sprechen direkt mit uns, auf Deutsch, Türkisch oder Englisch.",
-          "tr": "Geliştirme, tasarım ve danışmanlıktan oluşan beş kişilik bir ekip, akilly'yi Dinslaken'de uluslararası yazılım standartlarında geliştiriyor: önce mobil, erişilebilir, on dilde ve verileri AB'de. Her özellik, onu her gün kullanan işletmelerle birlikte doğar. Bizimle doğrudan konuşursunuz: Almanca, Türkçe ya da İngilizce.",
-          "en": "A five-person team of developers, designers and consultants builds akilly in Dinslaken to international software standards: mobile first, accessible, in ten languages and with data kept in the EU. Every feature is built together with businesses that use it every day. You talk to us directly, in German, Turkish or English."},
+ "ab_p": {"de": "Ein fünfköpfiges Team aus Entwicklung, Design und Beratung baut akilly in Dinslaken, mit dem Anspruch internationaler Software-Standards: mobil zuerst, barrierefrei und in zehn Sprachen. Jede Funktion entsteht zusammen mit Betrieben, die sie täglich nutzen. Sie sprechen direkt mit uns, auf Deutsch, Türkisch oder Englisch.",
+          "tr": "Geliştirme, tasarım ve danışmanlıktan oluşan beş kişilik bir ekip, akilly'yi Dinslaken'de uluslararası yazılım standartlarında geliştiriyor: önce mobil, erişilebilir ve on dilde. Her özellik, onu her gün kullanan işletmelerle birlikte doğar. Bizimle doğrudan konuşursunuz: Almanca, Türkçe ya da İngilizce.",
+          "en": "A five-person team of developers, designers and consultants builds akilly in Dinslaken to international software standards: mobile first, accessible and in ten languages. Every feature is built together with businesses that use it every day. You talk to us directly, in German, Turkish or English."},
  "ab_s1": {"de": "Menschen im Team", "tr": "kişilik ekip", "en": "people on the team"},
  "ab_s2": {"de": "Sprachen", "tr": "dil", "en": "languages"},
- "ab_s3": {"de": "Server und Daten", "tr": "sunucular ve veriler", "en": "servers and data"},
  "ab_s4": {"de": "Barrierefreiheit nach WCAG", "tr": "WCAG'ye göre erişilebilirlik", "en": "accessibility under WCAG"},
  "ab_legal": {"de": "Terras Vertriebs- und Marketing GmbH · Geschäftsführer A. Selman Sen · Amtsgericht Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
               "tr": "Terras Vertriebs- und Marketing GmbH · Genel müdür A. Selman Sen · Gelsenkirchen Sicil Mahkemesi HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
@@ -246,7 +223,6 @@ X.update({
  "ref_pl_c": {"de": "Schneelast-Rechner auf premlux.de", "tr": "premlux.de'de kar yükü hesaplayıcı", "en": "Snow load calculator on premlux.de"},
  "ref_visit": {"de": "Website ansehen", "tr": "Siteyi incele", "en": "Visit website"},
  "ref_cfg_live": {"de": "Konfigurator ansehen", "tr": "Konfigüratöre bak", "en": "See the configurator"},
- "ab_more": {"de": "Sicherheit und Datenschutz ansehen", "tr": "Güvenlik ve veri korumaya bakın", "en": "See security and data protection"},
  # Einführung
  "ef_h": {"de": "So läuft die Einführung", "tr": "Kurulum nasıl ilerler", "en": "How getting started works"},
  "ef_p": {"de": "Sie wissen vor dem Start, was eingerichtet wird und was es kostet, schriftlich.",
@@ -257,9 +233,6 @@ X.update({
               "en": "What determines the price: which modules you use, how many locations you have and how much setup is needed. All prices are net, plus VAT."},
  # Sicherheit
  "sec_h": {"de": "Zehn Antworten zu Ihren Daten", "tr": "Verileriniz hakkında on cevap", "en": "Ten answers about your data"},
- "sec_links": {"de": "Die vollständigen Texte: <a href=\"/datenschutz.html\">Datenschutzerklärung</a> und <a href=\"/avv.html\">Vertrag zur Auftragsverarbeitung</a> (auf Deutsch).",
-               "tr": "Tam metinler: <a href=\"/datenschutz.html\">Gizlilik bildirimi</a> ve <a href=\"/avv.html\">veri işleme sözleşmesi</a> (Almanca).",
-               "en": "The full texts: <a href=\"/datenschutz.html\">privacy policy</a> and <a href=\"/avv.html\">data processing agreement</a> (in German)."},
  # E-Rechnung
  "er_tl_h": {"de": "Die Fristen", "tr": "Tarihler", "en": "The deadlines"},
  "er_what_h": {"de": "Was als E-Rechnung zählt", "tr": "Ne e-fatura sayılır", "en": "What counts as an e-invoice"},
@@ -297,38 +270,6 @@ EF_STEPS = {
         ["Training and launch", "We train your team and stay close by during the first weeks."]],
 }
 
-SEC_ITEMS = {
- "de": [["Datenbank in der EU", "Die Datenbank liegt bei Supabase in einem Rechenzentrum in Irland (EU). Nutzen Sie KI-Funktionen, verarbeiten Anthropic und Google die dafür nötigen Inhalte, auch in den USA. Alle Anbieter stehen im AVV (Anlage 3)."],
-        ["Jeder Betrieb sieht nur seine Daten", "Zugriffsregeln direkt in der Datenbank trennen die Daten jedes Betriebs, nicht nur die Oberfläche."],
-        ["Verschlüsselt", "Alle Verbindungen laufen über HTTPS. Die Datenbank wird beim Anbieter verschlüsselt gespeichert."],
-        ["Jede Nacht gesichert", "Jede Nacht um 3 Uhr sichern wir die Datenbank zusätzlich auf ein eigenes Speichersystem und prüfen, ob sich die Sicherung wiederherstellen lässt."],
-        ["Vertrag nach DSGVO", "Sie erhalten einen Vertrag zur Auftragsverarbeitung (AVV) nach Art. 28 DSGVO."],
-        ["Geld fließt nie über uns", "Zahlungen per Karte (Stripe), PayPal oder Überweisung gehen direkt an Ihren Betrieb. akilly hält kein Geld."],
-        ["Die KI entscheidet nichts allein", "Die KI schlägt vor, ein Mensch gibt frei. Nichts wird ohne Bestätigung bestellt, gebucht, bezahlt oder verschickt. Ausnahme: Der KI-Chat auf Ihrer Gästeseite beantwortet Fragen selbst. Er ist als KI gekennzeichnet, und Sie können ihn abschalten."],
-        ["Nachrichten über Ihre Leitung", "WhatsApp- und SMS-Texte verschickt Ihr Team über Ihr eigenes Telefon und Ihren Anbieter. akilly betreibt keinen Nachrichtendienst."],
-        ["Löschen auf Wunsch", "Auf Wunsch löschen wir Ihre Daten, soweit keine gesetzliche Aufbewahrungspflicht besteht."],
-        ["Diese Website", "Keine Werbe-Tracker. Der Assistent speichert nichts; das Kontaktformular speichert nur, was Sie absenden, in der EU."]],
- "tr": [["Veritabanı AB'de", "Veritabanı Supabase'te, İrlanda'daki (AB) bir veri merkezinde durur. Yapay zekâ özelliklerini kullanırsanız bunun için gereken içerikleri Anthropic ve Google işler, ABD'de de. Tüm sağlayıcılar AVV'de (Ek 3) yazar."],
-        ["Her işletme yalnızca kendi verisini görür", "Erişim kuralları doğrudan veritabanında her işletmenin verisini ayırır, yalnızca arayüzde değil."],
-        ["Şifreli", "Tüm bağlantılar HTTPS üzerinden geçer. Veritabanı sağlayıcıda şifreli saklanır."],
-        ["Her gece yedeklenir", "Her gece saat 3'te veritabanını ayrıca kendi depolama sistemimize yedekler ve yedeğin geri yüklenebildiğini kontrol ederiz."],
-        ["DSGVO'ya uygun sözleşme", "DSGVO madde 28'e göre bir veri işleme sözleşmesi (AVV) alırsınız."],
-        ["Para asla bizden geçmez", "Kart (Stripe), PayPal ya da havale ödemeleri doğrudan işletmenize gider. akilly para tutmaz."],
-        ["Yapay zekâ tek başına karar vermez", "Yapay zekâ önerir, bir insan onaylar. Onay olmadan hiçbir şey sipariş edilmez, kaydedilmez, ödenmez ya da gönderilmez. İstisna: Misafir sayfanızdaki yapay zekâ sohbeti soruları kendisi yanıtlar. Yapay zekâ olduğu belirtilir ve isterseniz kapatabilirsiniz."],
-        ["Mesajlar sizin hattınızdan", "WhatsApp ve SMS metinlerini ekibiniz kendi telefonunuz ve sağlayıcınız üzerinden gönderir. akilly mesaj servisi işletmez."],
-        ["İstek üzerine silme", "Yasal saklama yükümlülüğü yoksa verilerinizi istek üzerine sileriz."],
-        ["Bu web sitesi", "Reklam takibi yok. Asistan hiçbir şey saklamaz; iletişim formu yalnızca gönderdiğinizi AB'de saklar."]],
- "en": [["Database in the EU", "The database is stored with Supabase in a data centre in Ireland (EU). If you use AI features, Anthropic and Google process the content needed for them, also in the USA. All providers are listed in the processing agreement (AVV, Annex 3)."],
-        ["Each business sees only its own data", "Access rules inside the database separate each business's data, not just the interface."],
-        ["Encrypted", "All connections use HTTPS. The database is stored encrypted at the provider."],
-        ["Backed up every night", "Every night at 3 a.m. we also back up the database to our own storage system and check that the backup can be restored."],
-        ["GDPR agreement", "You receive a data processing agreement (AVV) under Art. 28 GDPR."],
-        ["Money never passes through us", "Card (Stripe), PayPal or bank transfer payments go straight to your business. akilly holds no money."],
-        ["The AI decides nothing on its own", "The AI suggests, a person approves. Nothing is ordered, booked, paid or sent without confirmation. Exception: the AI chat on your guest page answers questions itself. It is labelled as AI, and you can switch it off."],
-        ["Messages over your own line", "Your team sends WhatsApp and SMS texts from your own phone and provider. akilly runs no messaging service."],
-        ["Deletion on request", "On request we delete your data unless a legal retention duty applies."],
-        ["This website", "No advertising trackers. The assistant stores nothing; the contact form stores only what you send, in the EU."]],
-}
 
 ER_TL = {
  "de": [["seit 1. Januar 2025", "Alle inländischen Unternehmen müssen E-Rechnungen empfangen können, auch Kleinunternehmer und Vereine. Dafür gibt es keine Übergangsfrist."],
@@ -368,13 +309,12 @@ UPDATED = "2026-12-27"
 
 
 # Häufige Fragen (Startseite, mit FAQPage-Daten). Antworten: geprüfte Texte des Assistenten (C.TOPICS).
-FAQ_TOPICS = [0, 4, 5, 6, 7, 8, 9]
+FAQ_TOPICS = [0, 4, 5, 7, 8, 9]
 FAQ = {
  "de": [
   "Funktioniert akilly mit JTL-Wawi?",
   "Was kostet akilly?",
   "Ersetzt akilly meine Kasse oder mein ERP?",
-  "Wo liegen meine Daten, und ist akilly DSGVO-konform?",
   "In welchen Sprachen gibt es akilly?",
   "Können Kunden weiter per WhatsApp oder Sprachnachricht bestellen?",
   "Wie laufen Zahlungen und Anzahlungen?"
@@ -383,7 +323,6 @@ FAQ = {
   "akilly JTL-Wawi ile çalışır mı?",
   "akilly ne kadar tutar?",
   "akilly kasamın ya da ERP'min yerini mi alır?",
-  "Verilerim nerede duruyor, akilly DSGVO'ya uygun mu?",
   "akilly hangi dillerde var?",
   "Müşteriler WhatsApp ya da sesli mesajla sipariş vermeye devam edebilir mi?",
   "Ödemeler ve kaporalar nasıl işliyor?"
@@ -392,7 +331,6 @@ FAQ = {
   "Does akilly work with JTL-Wawi?",
   "What does akilly cost?",
   "Does akilly replace my till or ERP?",
-  "Where is my data stored, and is akilly GDPR-compliant?",
   "Which languages is akilly available in?",
   "Can customers keep ordering by WhatsApp or voice message?",
   "How do payments and deposits work?"

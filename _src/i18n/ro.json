@@ -675,10 +675,6 @@ null
 "IA completează și propune. Nimic nu este comandat, înregistrat sau plătit fără confirmare."
 ],
 [
-"Baza de date în UE",
-"Baza de date în UE, acord de prelucrare a datelor conform GDPR. Serviciile IA prelucrează conținut și în SUA."
-],
-[
 "Fără departament IT",
 "Funcționează în browserul telefonului. Configurăm totul și instruim echipa ta."
 ],
@@ -743,7 +739,7 @@ null
 }
 ],
 "C.T.meta_title": "akilly · Software cu IA pentru IMM-uri",
-"C.T.meta_desc": "Comenzi, rezervări și bonuri prin mesaj, telefon, fotografie sau voce: akilly le înțelege, le verifică și le pregătește. Plan de mese 3D, configurator, contabilitate cu o fotografie. Servere în UE.",
+"C.T.meta_desc": "Comenzi, rezervări și bonuri prin mesaj, telefon, fotografie sau voce: akilly le înțelege, le verifică și le pregătește. Plan de mese 3D, configurator, contabilitate cu o fotografie.",
 "C.T.skip": "Salt la conținut",
 "C.T.nav_label": "Meniu principal",
 "C.T.nav_flow": "Cum funcționează",
@@ -758,7 +754,7 @@ null
 "C.T.hero_sub": "Comenzile, rezervările și cererile vin ca mesaje, PDF-uri, fișiere Excel, fotografii, mesaje vocale sau la telefon. akilly înțelege, verifică și pregătește totul. Echipa ta doar confirmă.",
 "C.T.hero_cta1": "Întreabă asistentul",
 "C.T.hero_cta2": "Cum funcționează",
-"C.T.hero_proof": "Rulează în browser pe orice telefon. Servere în UE. Configurăm totul și instruim echipa ta.",
+"C.T.hero_proof": "Rulează în browser pe orice telefon. Configurăm totul și instruim echipa ta.",
 "C.T.feed_label": "Exemplu: mesajele primite sunt recunoscute automat",
 "C.T.feed_today": "Primite azi · exemple",
 "C.T.flow_h": "Cum lucrează akilly",
@@ -898,7 +894,7 @@ null,
 "C.TOPICS[3]": "<p><b>Contabilitate cu o fotografie:</b> fotografiezi bonul, akilly face un PDF, îl trimite consultantului tău fiscal și pregătește înregistrarea. Facturile electronice akilly le citește direct. akilly nu înlocuiește consultantul fiscal. <a href=\"#buchhaltung\">Mai mult</a></p>",
 "C.TOPICS[4]": "<p>Costul akilly depinde de procesele pe care le configurăm pentru tine. Discutăm într-un apel și primești o ofertă clară. <a href=\"mailto:info@akilly.de?subject=Quote\">Cere o ofertă</a></p>",
 "C.TOPICS[5]": "<p>akilly <b>nu este</b> intenționat <b>un ERP</b> care înlocuiește totul. Puterea lui: transformă cererile împrăștiate din mesaje, fotografii și voce în muncă pe care echipa ta o aprobă cu o atingere. Transmite datele către casa de marcat, banca și DATEV pe care le folosești deja.</p>",
-"C.TOPICS[6]": "<p>Servere în UE, fiecare firmă își vede doar datele proprii, backup în fiecare noapte, <a href=\"/avv.html\">acord de prelucrare a datelor</a> conform GDPR. IA propune, oamenii decid; doar chatul IA pentru oaspeți răspunde singur. Serviciile IA prelucrează conținut și în SUA. <a href=\"/ro/sicherheit/\">Securitate și protecția datelor</a></p>",
+"C.TOPICS[6]": "<p>Servere în UE, fiecare firmă își vede doar datele proprii, backup în fiecare noapte, <a href=\"/avv.html\">acord de prelucrare a datelor</a> conform GDPR. IA propune, oamenii decid; doar chatul IA pentru oaspeți răspunde singur. Serviciile IA prelucrează conținut și în SUA. <a href=\"/datenschutz.html\">Confidențialitate (în germană)</a></p>",
 "C.TOPICS[7]": "<p>Aplicația se deschide în limba telefonului tău: germană, turcă, engleză și arabă. IA înțelege mesaje și mesaje vocale în multe limbi.</p>",
 "C.TOPICS[8]": "<p>Clienții scriu ca de obicei: text, PDF, Excel, fotografie sau mesaj vocal. Echipa ta trimite texte WhatsApp gata făcute cu o atingere. akilly citește împreună cu tine, le transformă în câmpuri clare, iar echipa ta confirmă cu o atingere. <a href=\"#ablauf\">Cum funcționează</a></p>",
 "C.TOPICS[9]": "<p>Plățile cu cardul (Stripe), PayPal sau prin transfer ajung <b>direct la firma ta</b>. akilly nu păstrează niciodată bani. Avansurile sunt opționale și pot fi dezactivate; casa de marcat le înregistrează ca avansuri.</p>",
@@ -1015,14 +1011,6 @@ null,
 "hero_sub": "Un angrosist cu 68 de dealeri, un specialist în copertine pentru terase și un restaurant din Essen. Așa arată munca cu akilly la ei.",
 "hero_proof": "Logouri și ecrane cu acordul firmelor."
 },
-"PG.P.sicherheit": {
-"meta_title": "Securitate și protecția datelor · Servere în UE · akilly",
-"meta_desc": "Unde păstrează akilly datele tale, cine are acces, cum facem backup și ce are voie IA: servere în UE, acord de prelucrare GDPR, backup zilnic.",
-"hero_eyebrow": "Securitate și protecția datelor",
-"hero_h1": "Datele tale sunt stocate în UE și îți aparțin.",
-"hero_sub": "Unde păstrează akilly datele tale, cine are acces și ce se întâmplă dacă ceva merge prost. Pe înțeles, fără litere mici.",
-"hero_proof": "Răspundem direct la întrebări despre securitate: <a href=\"mailto:info@akilly.de\">info@akilly.de</a>"
-},
 "PG.P.erechnung": {
 "meta_title": "Factura electronică în Germania 2025–2028: ce trebuie să facă firmele · Ghid · akilly",
 "meta_desc": "Din 2025 toate firmele din Germania trebuie să poată primi facturi electronice; din 2027 trebuie să le trimită cele cu cifră de afaceri peste 800.000 de euro, din 2028 toate. Termene, formate, excepții și listă de verificare.",
@@ -1036,7 +1024,6 @@ null,
 "PG.X.ft_contact": "Contact",
 "PG.X.ft_legal": "Juridic",
 "PG.X.ft_about": "Cine suntem",
-"PG.X.ft_security": "Securitate și protecția datelor",
 "PG.X.ft_erech": "Ghid pentru factura electronică",
 "PG.X.ft_updated": "Actualizat",
 "PG.X.ft_legal_note": "Textele juridice în germană",
@@ -1044,10 +1031,9 @@ null,
 "PG.X.eb_p": "Ecrane reale din aplicația pentru restaurante, cu date de exemplu. Configuratorul pentru angrosiști îl poți vedea live.",
 "PG.X.ab_eyebrow": "Cine este în spatele akilly",
 "PG.X.ab_h": "Din Dinslaken, pentru firme ca a ta.",
-"PG.X.ab_p": "O echipă de cinci oameni din dezvoltare, design și consultanță construiește akilly în Dinslaken la standarde internaționale de software: mobil mai întâi, accesibil, în zece limbi și cu datele în UE. Fiecare funcție se naște împreună cu firmele care o folosesc zilnic. Vorbești direct cu noi, în germană, turcă sau engleză.",
+"PG.X.ab_p": "O echipă de cinci oameni din dezvoltare, design și consultanță construiește akilly în Dinslaken la standarde internaționale de software: mobil mai întâi, accesibil și în zece limbi. Fiecare funcție se naște împreună cu firmele care o folosesc zilnic. Vorbești direct cu noi, în germană, turcă sau engleză.",
 "PG.X.ab_s1": "oameni în echipă",
 "PG.X.ab_s2": "limbi",
-"PG.X.ab_s3": "servere și date",
 "PG.X.ab_s4": "accesibilitate conform WCAG",
 "PG.X.ab_legal": "Terras Vertriebs- und Marketing GmbH · Director general A. Selman Sen · Judecătoria Gelsenkirchen HRB 17335 · Dieselstraße 25, 46539 Dinslaken",
 "PG.X.ref_tm_quote": "Dealerii noștri își proiectează acum singuri copertinele în 3D. Comanda o scriu pur și simplu, ca pe un mesaj WhatsApp. IA o transformă în câteva secunde în poziția finală, cu preț și imagine 3D.",
@@ -1060,12 +1046,10 @@ null,
 "PG.X.ref_pl_c": "Calculator de încărcare din zăpadă pe premlux.de",
 "PG.X.ref_visit": "Vezi site-ul",
 "PG.X.ref_cfg_live": "Vezi configuratorul",
-"PG.X.ab_more": "Securitate și protecția datelor",
 "PG.X.ef_h": "Cum începi",
 "PG.X.ef_p": "Înainte de start știi în scris ce se configurează și cât costă.",
 "PG.X.ef_price": "Ce determină prețul: ce module folosești, câte locații ai și câtă configurare este necesară. Toate prețurile sunt nete, plus TVA.",
 "PG.X.sec_h": "Zece răspunsuri despre datele tale",
-"PG.X.sec_links": "Textele complete: <a href=\"/datenschutz.html\">politica de confidențialitate</a> și <a href=\"/avv.html\">acordul de prelucrare a datelor</a> (în germană).",
 "PG.X.er_tl_h": "Termenele",
 "PG.X.er_what_h": "Ce contează ca factură electronică",
 "PG.X.er_what_p": "XRechnung și ZUGFeRD de la versiunea 2.0.1. Din 2025 un PDF trimis prin e-mail nu mai este factură electronică, ci „altă factură”.",
@@ -1100,48 +1084,6 @@ null,
 "Instruim echipa ta și rămânem aproape în primele săptămâni."
 ]
 ],
-"PG.SEC_ITEMS": [
-[
-"Baza de date în UE",
-"Baza de date se află la Supabase, într-un centru de date din Irlanda (UE). Dacă folosești funcții IA, Anthropic și Google prelucrează conținutul necesar, inclusiv în SUA. Toți furnizorii sunt enumerați în acordul de prelucrare (AVV, anexa 3)."
-],
-[
-"Fiecare firmă își vede doar datele",
-"Reguli de acces direct în baza de date separă datele fiecărei firme, nu doar interfața."
-],
-[
-"Criptate",
-"Toate conexiunile folosesc HTTPS. Baza de date este stocată criptat la furnizor."
-],
-[
-"Backup în fiecare noapte",
-"În fiecare noapte la ora 3 facem în plus o copie a bazei de date pe un sistem de stocare propriu și verificăm că se poate restaura."
-],
-[
-"Acord conform GDPR",
-"Primești un acord de prelucrare a datelor (AVV) conform art. 28 GDPR."
-],
-[
-"Banii nu trec niciodată prin noi",
-"Plățile cu cardul (Stripe), PayPal sau prin transfer ajung direct la firma ta. akilly nu deține bani."
-],
-[
-"IA nu decide nimic singură",
-"IA propune, un om aprobă. Nimic nu este comandat, înregistrat, plătit sau trimis fără confirmare. Excepție: chatul IA de pe pagina ta pentru oaspeți răspunde singur la întrebări. Este marcat ca IA și îl poți dezactiva."
-],
-[
-"Mesaje prin linia ta",
-"Echipa ta trimite mesajele WhatsApp și SMS de pe telefonul și prin operatorul tău. akilly nu operează un serviciu de mesagerie."
-],
-[
-"Ștergere la cerere",
-"La cerere ștergem datele tale, dacă nu există o obligație legală de păstrare."
-],
-[
-"Acest site",
-"Fără trackere de publicitate. Asistentul nu salvează nimic; formularul de contact salvează doar ce trimiți, în UE."
-]
-],
 "PG.ER_TL": [
 [
 "din 1 ianuarie 2025",
@@ -1167,7 +1109,6 @@ null,
 "Funcționează akilly cu JTL-Wawi?",
 "Cât costă akilly?",
 "Înlocuiește akilly casa de marcat sau ERP-ul meu?",
-"Unde sunt stocate datele mele și este akilly conform GDPR?",
 "În ce limbi este disponibil akilly?",
 "Pot clienții să comande în continuare prin WhatsApp sau mesaj vocal?",
 "Cum funcționează plățile și avansurile?"
