@@ -82,15 +82,15 @@ KB = [
   "de": {"l": "Start und Laufzeit", "a": "<p><b>So starten Sie:</b> Zum Start zahlen Sie zwei Monatsbeiträge, bei Komplett 498 €, bei Start 258 €, bei Direkt 198 €, bei Einzelmodulen ab 198 €. Darin sind die ersten 60 Tage und die Einrichtung enthalten.</p>" + ul([
         "In den ersten 60 Tagen können Sie kündigen, ohne weitere Kosten. Der Startbetrag wird dabei nicht erstattet.",
         "Bleiben Sie, ist die Einrichtung geschenkt. Den Monatsbeitrag zahlen Sie ab dem 3. Monat.",
-        "Die Laufzeit beträgt 12 Monate."]) + f"<p>Vorher ausprobieren: kostenlose Demo ohne Anmeldung unter {DEMO}.</p>"},
+        "Danach können Sie monatlich kündigen, mit 30 Tagen Frist."]) + f"<p>Vorher ausprobieren: kostenlose Demo ohne Anmeldung unter {DEMO}.</p>"},
   "tr": {"l": "Başlangıç ve süre", "a": "<p><b>Nasıl başlarsınız:</b> Başlangıçta iki aylık ücret ödersiniz: Komplett'te 498 €, Start'ta 258 €, Direkt'te 198 €, tek modüllerde 198 €'dan başlayan. İlk 60 gün ve kurulum buna dahildir.</p>" + ul([
         "İlk 60 gün içinde ek bir ücret ödemeden iptal edebilirsiniz. Başlangıç tutarı bu durumda iade edilmez.",
         "Devam ederseniz kurulum hediyedir. Aylık ücret 3. aydan itibaren başlar.",
-        "Sözleşme süresi 12 aydır."]) + f"<p>Önce deneyin: kayıtsız ücretsiz demo {DEMO}.</p>"},
+        "Sonrasında 30 gün önceden haber vererek her ay feshedebilirsiniz."]) + f"<p>Önce deneyin: kayıtsız ücretsiz demo {DEMO}.</p>"},
   "en": {"l": "Getting started and term", "a": "<p><b>How you start:</b> At the start you pay two monthly fees: €498 for Komplett, €258 for Start, €198 for Direkt, from €198 for single modules. This covers the first 60 days and the setup.</p>" + ul([
         "You can cancel within the first 60 days without further costs. The start amount is not refunded.",
         "If you stay, the setup is free. You pay the monthly fee from the 3rd month.",
-        "The term is 12 months."]) + f"<p>Try it first: free demo without sign-up at {DEMO}.</p>"}},
+        "After that you can cancel monthly with 30 days' notice."]) + f"<p>Try it first: free demo without sign-up at {DEMO}.</p>"}},
  # 3 KI-Aktionen
  {"id": "p_ki", "kw": ["ki-aktion", "ki aktion", "ki-aktionen", "kontingent", "fair use", "ai action", "ai actions", "ai limit", "kota", "ki işlem", "ki islem", "yapay zeka hakkı", "limit", "azioni ia", "akcje ai", "acțiuni ia", "действия ии", "дії ші", "إجراءات الذكاء"],
   "next": ["prices", "p_start", "contact"],
