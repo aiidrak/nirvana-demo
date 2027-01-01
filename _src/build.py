@@ -12,6 +12,7 @@ import messaging
 import kb
 import facts
 import iftar
+import hero
 messaging.apply(C, PG)
 PG.KB = kb.KB
 i18n.install(C, PG)
@@ -123,6 +124,7 @@ def build(lang, page="home"):
     v.update({k: d[lang] for k, d in PG.X.items()})
     v.update(PG.P[page][lang])
     v.update(iftar.values(lang))
+    hero.apply(v, lang, page)
     v["page_path"] = C.PATHS[lang] + pg["slug"]
     v["page_slug"] = pg["slug"]
     home = C.PATHS[lang]
@@ -193,6 +195,10 @@ def build(lang, page="home"):
     v["chat_json"] = js(k)
     v["chat_groups"] = "".join(f"<span>{b[lang]['l']}</span>" for b in C.BRANCHES if b["id"] != "other")
     feed = PG.FEED_BK[lang] if page == "buchhaltung" else C.FEED[lang] if not pg["feed"] else [f for f in C.FEED[lang] if pg["feed"] in (C.FEED["de"][C.FEED[lang].index(f)][3] + C.FEED["de"][C.FEED[lang].index(f)][0])]
+    if page != "buchhaltung":
+        first = C.FEED[lang][1]
+        feed = [f for f in ([C.FEED[lang][i] for i in hero.FEED_ORDER]) if f in feed]
+        feed = [["WhatsApp · " + f[0].split(" · ", 1)[1], *f[1:]] if f is first else f for f in feed]
     v["feed_json"] = js(feed)
     faq = [(q, PG.KB[0][lang]["a"] if i == 4 else C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
     v["faq_items"] = "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in faq)
@@ -222,6 +228,7 @@ def build(lang, page="home"):
     out = re.sub(r"\{\{(\w+)\}\}", sub, tpl)
     if v["dir"] == "rtl":
         out = out.replace('<span class=\\"chip', '<span dir=\\"auto\\" class=\\"chip')
+    out = hero.no_phone(out, lang)
     ids = set(re.findall(r'id="([\w-]+)"', out))
     out = re.sub(r'href=(\\?)"#([\w-]+)', lambda m: m.group(0) if m.group(2) in ids else f'href={m.group(1)}"{home}{PG.ANCHOR_PAGE.get(m.group(2), "")}#{m.group(2)}', out)
     dest = os.path.join(ROOT, v["page_path"].strip("/"), "index.html")
