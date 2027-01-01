@@ -9,7 +9,7 @@ SUPABASE_KEY = "sb_publishable_NKnUPoOyOxCxAUyMTXf5tQ_2sItM3nJ"   # öffentliche
 ALL = ["zielgruppen", "ablauf", "ki", "tischplan", "buchhaltung", "konfigurator", "jtl", "module", "assistent", "kunden", "prinzipien"]
 
 PAGES = {
-    "home": {"slug": "", "sections": ["iftar", "zielgruppen", "videos", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent", "prinzipien"], "feed": None},
+    "home": {"slug": "", "sections": ["iftar", "videos", "einblick", "ablauf", "module", "kunden", "ueberuns", "einfuehrung", "faq", "assistent"], "feed": None},
     "gastro": {"slug": "gastro/", "sections": ["iftar", "videos", "ablauf", "ki", "tischplan", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Gastro", "branch": "gastro"},
     "handel": {"slug": "handel/", "sections": ["ablauf", "konfigurator", "jtl", "kunden", "einfuehrung", "assistent", "prinzipien"], "feed": "Groß", "branch": "trade"},
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
@@ -305,7 +305,7 @@ ER_SOURCES = [("IHK Region Stuttgart: E-Rechnungen", "https://www.ihk.de/stuttga
 EINBLICK = [5, 1, 0]
 
 # Stand der Seite (Footer)
-UPDATED = "2026-12-27"
+UPDATED = "2027-01-01"
 
 
 # Häufige Fragen (Startseite, mit FAQPage-Daten). Antworten: geprüfte Texte des Assistenten (C.TOPICS).
