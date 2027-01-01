@@ -1198,5 +1198,7 @@ null,
 "C.T.menu_word": "Menu",
 "C.T.pr_quote_handel": "Per commercio e artigianato prepariamo un preventivo su misura: quali aree servono, quanti utenti e quali collegamenti.",
 "C.T.pr_quote_bk": "La preparazione della contabilità nella ristorazione è un modulo da 49 € al mese, 100 documenti inclusi. Per altri settori prepariamo un preventivo.",
-"C.T.pr_quote_btn": "Richiedi un preventivo"
+"C.T.pr_quote_btn": "Richiedi un preventivo",
+"C.T.pr_pos_note": "<b>akilly non è una cassa.</b> «Ordini e cassa» riceve l'ordine e lo scrive subito nella vostra cassa. Scontrino, conto, pagamento e dispositivo fiscale (TSE) restano lì. Vi serve quindi ancora la vostra cassa con TSE.",
+"C.T.pr_ki_auto": "Quando la quota è esaurita aggiungiamo automaticamente un pacchetto extra, anche più di uno nello stesso mese se serve, e vi comunichiamo ogni aggiunta. Esempio: 2.300 azioni con 300 incluse sono quattro pacchetti extra, cioè 60 € netti in più. Nelle impostazioni potete disattivare l'aggiunta automatica in qualsiasi momento. In quel caso le funzioni IA si fermano fino a fine mese, tutto il resto continua a funzionare."
 }
