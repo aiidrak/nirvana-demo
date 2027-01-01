@@ -328,7 +328,8 @@ blockquote{margin:0 0 18px;padding:18px 20px;border-inline-start:3px solid var(-
 .rt blockquote{margin:0}
 @media(max-width:900px){.rt{grid-template-columns:1fr;gap:20px}}@media(max-width:600px){.shots{grid-template-columns:1fr}}
 /* FAQ */
-.faq{display:grid;gap:10px;max-width:900px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.faq{display:grid;gap:26px;max-width:900px}.fg{display:grid;gap:10px}.faq h3{margin:0 0 2px}.faq.tabs h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fqnav{display:flex;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 0 18px}.fqnav button{font:600 15px "Fira Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}.fqnav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fg[hidden]{display:none}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;min-height:48px}.faq summary::-webkit-details-marker{display:none}
 .faq summary{font:600 18px "Fira Sans",sans-serif;color:var(--ink)}.faq summary::after{content:"+";font:400 24px "Archivo Black",sans-serif;color:var(--mut);flex:none}.faq details[open] summary::after{content:"–"}
 .faq details>div{padding:0 22px 18px;color:var(--mut)}.faq details>div p{margin:0}.faq a{color:var(--blue);font-weight:600}
@@ -481,6 +482,12 @@ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{document.getElem
 /* Beleg-Animation */
 (()=>{const r=document.getElementById('rcpt'),st=document.getElementById('rcptStep');if(!r)return;let s=0;const show=k=>{r.dataset.s=k;st.textContent=(k+1)+'/4'};
  if(reduce){show(2);return}const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!r._t){r._t=setInterval(()=>{s=(s+1)%4;show(s)},1800)}else if(!e.isIntersecting&&r._t){clearInterval(r._t);r._t=null}})});io.observe(r)})();
+/* Häufige Fragen: Themen als Knöpfe, ein Thema sichtbar. Ohne JavaScript stehen alle Themen untereinander. */
+(()=>{const f=document.querySelector('.faq'),g=f?[...f.querySelectorAll('.fg')]:[];if(g.length<2)return;
+ const nav=document.createElement('div');nav.className='fqnav';nav.setAttribute('role','group');nav.setAttribute('aria-label',f.closest('section').querySelector('h2').textContent);
+ const bs=g.map((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.querySelector('h3').textContent;b.onclick=()=>show(i);nav.appendChild(b);return b});
+ function show(i){g.forEach((x,k)=>{x.hidden=k!==i;bs[k].setAttribute('aria-pressed',k===i)})}
+ f.before(nav);f.classList.add('tabs');show(0)})();
 /* Assistent: antwortet aus geprüften Angaben (K), ohne externes KI-Modell und ohne Datenübertragung */
 (()=>{const log=document.getElementById('log'),qr=document.getElementById('qr'),form=document.getElementById('chatForm'),inp=document.getElementById('chatIn');if(!log)return;
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/ß/g,'ss');

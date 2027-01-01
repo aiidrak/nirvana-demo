@@ -12,6 +12,7 @@ Danach alle erzeugten `index.html` committen. Nicht die erzeugten Dateien von Ha
 
 - Website-Assistent: Preise und Anleitungen in `kb.py`, alle Funktionen aus Katalog, Broschüre und Videos in `facts/*.txt` (zehn Sprachen, geladen von `facts.py`), E-Rechnung aus den Ratgebertexten. Ändert sich Katalog, Preisliste oder Video, dort mitziehen.
 - Erster Bildschirm der Startseite: Texte aller Sprachen, Reihenfolge der Beispiele und der Hinweis „Demnächst: Telefonassistent“ in `hero.py`. Ist der Telefonassistent verfügbar, dort `SOON` und `NO_PHONE` leeren.
+- Häufige Fragen: Themen, Fragen und Antworten aller Sprachen in `faq.py`; die allgemeinen Fragen kommen aus `FAQ` in `pages.py`.
 - Iftar-Werbung (Start- und Gastro-Seite): Texte aller Sprachen und Enddatum in `iftar.py`; ab dem Enddatum blendet der Browser sie aus. Der Demo-Knopf füllt das Kontaktformular vor.
 - Kontaktformular: speichert über `submit_lead()` in Supabase (Tabelle `leads`, Migration `018_website_leads.sql` im Repo nirvana-iftar). Ohne diese Migration zeigt das Formular einen Hinweis auf E-Mail und WhatsApp.
 - `sitemap.xml` entsteht beim Bauen aus `PAGES`.
