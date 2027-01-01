@@ -1188,5 +1188,14 @@ null,
 "PG.X.vd_table_h": "Tischblick",
 "PG.X.vd_table_p": "Status stolików na żywo, na pierwszy rzut oka.",
 "PG.X.vd_order_h": "Przebieg zamówienia",
-"PG.X.vd_order_p": "Od kodu QR przy stoliku przez kuchnię i obsługę po płatność."
+"PG.X.vd_order_p": "Od kodu QR przy stoliku przez kuchnię i obsługę po płatność.",
+"PG.P.preise": {
+"meta_title": "Cennik · Pakiety dla gastronomii i pojedyncze moduły · akilly",
+"meta_desc": "Ile kosztuje akilly dla restauracji: pakiety, pojedyncze moduły, start i okres umowy, akcje AI. Netto miesięcznie, bez prowizji od sprzedaży.",
+"hero_eyebrow": "Cennik",
+"hero_h1": "Jasne ceny dla gastronomii.",
+"hero_sub": "Pakiety i pojedyncze moduły, netto miesięcznie, bez prowizji od sprzedaży. Dla handlu i innych branż przygotowujemy ofertę.",
+"hero_proof": "Wszystkie ceny plus VAT."
+},
+"C.T.menu_word": "Menu"
 }

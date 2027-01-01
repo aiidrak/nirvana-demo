@@ -1189,5 +1189,14 @@ null,
 "PG.X.vd_table_h": "Tischblick",
 "PG.X.vd_table_p": "Starea meselor, în timp real, dintr-o privire.",
 "PG.X.vd_order_h": "Fluxul comenzii",
-"PG.X.vd_order_p": "De la codul QR de pe masă la bucătărie, servire și plată."
+"PG.X.vd_order_p": "De la codul QR de pe masă la bucătărie, servire și plată.",
+"PG.P.preise": {
+"meta_title": "Prețuri · Pachete pentru restaurante și module individuale · akilly",
+"meta_desc": "Cât costă akilly pentru restaurante: pachete, module individuale, început și durată, acțiuni IA. Net pe lună, fără comision din vânzări.",
+"hero_eyebrow": "Prețuri",
+"hero_h1": "Prețuri clare pentru restaurante.",
+"hero_sub": "Pachete și module individuale, nete pe lună, fără comision din vânzări. Pentru comerț și alte domenii pregătim o ofertă.",
+"hero_proof": "Toate prețurile plus TVA."
+},
+"C.T.menu_word": "Meniu"
 }

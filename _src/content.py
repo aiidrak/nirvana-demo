@@ -27,6 +27,7 @@ T = {
   "en": "Orders, bookings and receipts by message, phone, photo or voice: akilly understands, checks and prepares them. 3D table plan, configurator, bookkeeping in development."},
  "skip": {"de": "Zum Inhalt", "tr": "İçeriğe geç", "en": "Skip to content"},
  "nav_label": {"de": "Hauptmenü", "tr": "Ana menü", "en": "Main menu"},
+ "menu_word": {"de": "Menü", "tr": "Menü", "en": "Menu"},
  "nav_flow": {"de": "So arbeitet akilly", "tr": "Nasıl çalışır", "en": "How it works"},
  "nav_3d": {"de": "3D-Tischplan", "tr": "3D masa planı", "en": "3D table plan"},
  "nav_bk": {"de": "Buchhaltung", "tr": "Muhasebe", "en": "Bookkeeping"},

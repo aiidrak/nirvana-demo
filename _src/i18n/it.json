@@ -1186,5 +1186,14 @@ null,
 "PG.X.vd_table_h": "Tischblick",
 "PG.X.vd_table_p": "Lo stato dei tavoli, dal vivo e a colpo d'occhio.",
 "PG.X.vd_order_h": "Flusso dell'ordine",
-"PG.X.vd_order_p": "Dal QR al tavolo alla cucina, al servizio e al pagamento."
+"PG.X.vd_order_p": "Dal QR al tavolo alla cucina, al servizio e al pagamento.",
+"PG.P.preise": {
+"meta_title": "Prezzi · Pacchetti per la ristorazione e moduli singoli · akilly",
+"meta_desc": "Quanto costa akilly per i ristoranti: pacchetti, moduli singoli, avvio e durata, azioni IA. Netto al mese, senza commissioni sulle vendite.",
+"hero_eyebrow": "Prezzi",
+"hero_h1": "Prezzi chiari per la ristorazione.",
+"hero_sub": "Pacchetti e moduli singoli, netti al mese, senza commissioni sulle vendite. Per commercio e altri settori prepariamo un'offerta.",
+"hero_proof": "Tutti i prezzi più IVA."
+},
+"C.T.menu_word": "Menu"
 }

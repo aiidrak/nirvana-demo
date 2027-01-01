@@ -15,6 +15,7 @@ PAGES = {
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
     "erechnung": {"slug": "e-rechnung/", "sections": ["erechnung"], "feed": None, "plain": True, "branch": "accounting"},
     "referenzen": {"slug": "referenzen/", "sections": ["referenzen", "ueberuns", "einfuehrung"], "feed": None, "plain": True},
+    "preise": {"slug": "preise/", "sections": ["preise", "einfuehrung"], "feed": None, "plain": True, "branch": "gastro"},
 }
 
 # Texte je Seite: meta_title, meta_desc, hero_h1, hero_sub, hero_proof, hero_cta1 (Ziel), nav_name
@@ -371,3 +372,23 @@ X.update({
  "vd_order_h": {"de": "Bestellablauf", "tr": "Sipariş akışı", "en": "Order flow"},
  "vd_order_p": {"de": "Vom QR-Code am Tisch über Küche und Service bis zur Zahlung.", "tr": "Masadaki QR koddan mutfağa, servise ve ödemeye.", "en": "From the QR code at the table through kitchen and service to payment."},
 })
+
+
+# Preisseite: Zahlen und Bedingungen kommen aus kb.py (Preisliste), hier nur Überschrift und Suchtexte.
+P["preise"] = {
+ "de": {"meta_title": "Preise · Gastro-Pakete und Einzelmodule · akilly",
+        "meta_desc": "Was akilly für Restaurants kostet: Pakete, Einzelmodule, Start und Laufzeit, KI-Aktionen. Netto pro Monat, ohne Umsatzprovision.",
+        "hero_eyebrow": "Preise", "hero_h1": "Klare Preise für die Gastronomie.",
+        "hero_sub": "Pakete und Einzelmodule, netto pro Monat, ohne Umsatzprovision. Für Handel und andere Branchen erstellen wir ein Angebot.",
+        "hero_proof": "Alle Preise zuzüglich Mehrwertsteuer."},
+ "tr": {"meta_title": "Fiyatlar · Gastro paketleri ve tek modüller · akilly",
+        "meta_desc": "akilly restoranlar için ne kadar: paketler, tek modüller, başlangıç ve süre, KI işlemleri. Aylık, KDV hariç, ciro komisyonu yok.",
+        "hero_eyebrow": "Fiyatlar", "hero_h1": "Restoranlar için açık fiyatlar.",
+        "hero_sub": "Paketler ve tek modüller, aylık, KDV hariç, ciro komisyonu yok. Ticaret ve diğer sektörler için teklif hazırlıyoruz.",
+        "hero_proof": "Tüm fiyatlara KDV eklenir."},
+ "en": {"meta_title": "Pricing · Restaurant packages and single modules · akilly",
+        "meta_desc": "What akilly costs for restaurants: packages, single modules, getting started and term, AI actions. Net per month, no commission on sales.",
+        "hero_eyebrow": "Pricing", "hero_h1": "Clear prices for restaurants.",
+        "hero_sub": "Packages and single modules, net per month, no commission on sales. For retail and other sectors we prepare a quote.",
+        "hero_proof": "All prices plus VAT."},
+}
