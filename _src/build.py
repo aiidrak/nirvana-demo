@@ -14,6 +14,7 @@ import facts
 import iftar
 import hero
 import faq as FQ
+NAV_PRICE = {"de": "Preise", "tr": "Fiyatlar", "en": "Pricing", "ar": "الأسعار", "it": "Prezzi", "el": "Τιμές", "pl": "Cennik", "ro": "Prețuri", "ru": "Цены", "uk": "Ціни"}
 messaging.apply(C, PG)
 PG.KB = kb.KB
 i18n.install(C, PG)
@@ -132,6 +133,7 @@ def build(lang, page="home"):
     v["hreflang"] = "".join(f'<link rel="alternate" hreflang="{l}" href="https://akilly.de{C.PATHS[l]}{pg["slug"]}">' for l in C.LANGS) + f'<link rel="alternate" hreflang="x-default" href="https://akilly.de/{pg["slug"]}">'
     nav = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"])]
     v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav + [("referenzen", v["nav_refs"])])
+    v["nav_links"] += f'<a href="{home if page != "home" else ""}#preise">{NAV_PRICE[lang]}</a>'
     v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
     v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} {"←" if meta[lang][2] == "rtl" else "→"}</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
     sel = pg.get("branch", "")
@@ -202,9 +204,12 @@ def build(lang, page="home"):
         feed = [["WhatsApp · " + f[0].split(" · ", 1)[1], *f[1:]] if f is first else f for f in feed]
     v["feed_json"] = js(feed)
     faq = [(q, PG.KB[0][lang]["a"] if i == 4 else C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
+    price_q = next((q for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS) if i == 4), None)
     fg = FQ.groups(lang, faq, home)
     faq = [x for _, items in fg for x in items]
     v["faq_items"] = "".join(f'<div class="fg"><h3>{h}</h3>' + "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in items) + '</div>' for h, items in fg)
+    if price_q:
+        v["faq_items"] = v["faq_items"].replace(f'<details><summary>{price_q}</summary>', f'<details id="preise"><summary>{price_q}</summary>', 1)
     extra(v, lang, home, meta, page)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
