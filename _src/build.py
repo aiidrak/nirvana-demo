@@ -13,6 +13,7 @@ import kb
 import facts
 import iftar
 import hero
+import faq as FQ
 messaging.apply(C, PG)
 PG.KB = kb.KB
 i18n.install(C, PG)
@@ -201,7 +202,9 @@ def build(lang, page="home"):
         feed = [["WhatsApp · " + f[0].split(" · ", 1)[1], *f[1:]] if f is first else f for f in feed]
     v["feed_json"] = js(feed)
     faq = [(q, PG.KB[0][lang]["a"] if i == 4 else C.TOPICS[i][lang]) for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS)]
-    v["faq_items"] = "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in faq)
+    fg = FQ.groups(lang, faq, home)
+    faq = [x for _, items in fg for x in items]
+    v["faq_items"] = "".join(f'<div class="fg"><h3>{h}</h3>' + "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in items) + '</div>' for h, items in fg)
     extra(v, lang, home, meta, page)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
