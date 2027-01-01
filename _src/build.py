@@ -119,22 +119,31 @@ def extra(v, lang, home, meta, page):
     y, m, d = PG.UPDATED.split("-")
     v["updated"] = f'<time datetime="{PG.UPDATED}">{d}.{m}.{y}</time>'
 
-def price_html(lang, v):
-    """Preisseite aus den geprüften Texten des Assistenten (kb.py): Pakete als Karten, danach Bedingungen."""
+def price_html(lang, v, nav, home):
+    """Preisseite: ein Abschnitt je Bereich aus PG.PRICE_AREAS. Zahlen kommen aus den geprüften Texten des Assistenten (kb.py)."""
     kbd = {e["id"]: e[lang] for e in PG.KB}
-    a = kbd["prices"]["a"]
-    cards = []
-    for li in re.findall(r"<li>(.*?)</li>", a, flags=re.S):
-        m = re.match(r"\s*<b>(.*?)</b>[,.:،\u200f]*\s*(.*)", li, flags=re.S)
-        name, _, price = m.group(1).partition(":")
-        rest = m.group(2).strip()
-        cards.append(f'<article class="pk"><h2>{name.strip()}</h2><p class="pp">{price.strip()}</p><p>{rest[:1].upper() + rest[1:]}</p></article>')
-    ps = re.findall(r"<p>(.*?)</p>", a, flags=re.S)
-    out = f'<div class="pks">{"".join(cards)}</div><p class="pk-note">{ps[-1]}</p>'
-    strip = lambda h: re.sub(r"^<p><b>[^<]*</b>[,:]?\s*", "<p>", h, count=1)
-    for k in ["p_start", "p_mod", "p_ki"]:
-        out += f'<div class="pb" id="{k.replace("p_", "preise-")}"><h2>{kbd[k]["l"]}</h2>{kbd[k]["a"]}</div>'
-    out += f'<p class="ctas"><a class="btn p" href="#kontakt">{v["cta_demo"]}</a><a class="btn o" href="https://app.akilly.de/demo/">Demo</a></p>'
+    names = dict(nav)
+    arrow = "←" if i18n.LANG_META[lang][2] == "rtl" else "→"
+    out = '<nav class="hnav pjump" aria-label="' + v["price_word"] + '"><ul>' + "".join(f'<li><a href="#preise-{a["id"]}">{names[a["page"]]}</a></li>' for a in PG.PRICE_AREAS) + "</ul></nav>"
+    for a in PG.PRICE_AREAS:
+        more = f'<a href="{home}{PG.PAGES[a["page"]]["slug"]}">{names[a["page"]]}: {v["zg_more"]} {arrow}</a>'
+        out += f'<section class="pa" id="preise-{a["id"]}" aria-labelledby="pa-{a["id"]}"><h2 id="pa-{a["id"]}">{names[a["page"]]}</h2>'
+        if a["kind"] == "list":
+            body = kbd[a["kb"][0]]["a"]
+            cards = []
+            for li in re.findall(r"<li>(.*?)</li>", body, flags=re.S):
+                m = re.match(r"\s*<b>(.*?)</b>[,.:،\u200f]*\s*(.*)", li, flags=re.S)
+                name, _, price = m.group(1).partition(":")
+                rest = m.group(2).strip()
+                cards.append(f'<article class="pk"><h3>{name.strip()}</h3><p class="pp">{price.strip()}</p><p>{rest[:1].upper() + rest[1:]}</p></article>')
+            ps = re.findall(r"<p>(.*?)</p>", body, flags=re.S)
+            out += f'<div class="pks">{"".join(cards)}</div><p class="pk-note">{ps[-1]}</p>'
+            for k in a["kb"][1:]:
+                out += f'<div class="pb"><h3>{kbd[k]["l"]}</h3>{kbd[k]["a"]}</div>'
+            out += f'<p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["cta_demo"]}</a><a class="btn o" href="https://app.akilly.de/demo/">Demo</a>{more}</p>'
+        else:
+            out += f'<p class="pq">{v[a["text"]]}</p><p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["pr_quote_btn"]}</a>{more}</p>'
+        out += "</section>"
     return out
 
 def build(lang, page="home"):
@@ -155,7 +164,7 @@ def build(lang, page="home"):
     v["hero_nav"] = (f'<nav class="hnav" aria-label="{v["nav_label"]}"><ul>' + "".join(f'<li><a href="{home}{PG.PAGES[k]["slug"]}">{t}</a></li>' for k, t in nav) + '</ul></nav>') if page == "home" else ""
     v["price_link"] = home + PG.PAGES["preise"]["slug"]
     v["price_word"] = NAV_PRICE[lang]
-    v["pr_html"] = price_html(lang, v)
+    v["pr_html"] = price_html(lang, v, nav, home) if page == "preise" else ""
     v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
     v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} {"←" if meta[lang][2] == "rtl" else "→"}</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
     sel = pg.get("branch", "")

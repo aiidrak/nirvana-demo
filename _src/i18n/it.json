@@ -1188,12 +1188,15 @@ null,
 "PG.X.vd_order_h": "Flusso dell'ordine",
 "PG.X.vd_order_p": "Dal QR al tavolo alla cucina, al servizio e al pagamento.",
 "PG.P.preise": {
-"meta_title": "Prezzi · Pacchetti per la ristorazione e moduli singoli · akilly",
-"meta_desc": "Quanto costa akilly per i ristoranti: pacchetti, moduli singoli, avvio e durata, azioni IA. Netto al mese, senza commissioni sulle vendite.",
+"meta_title": "Prezzi · Ristorazione, commercio, contabilità · akilly",
+"meta_desc": "Quanto costa akilly: pacchetti per ristoranti e moduli singoli con prezzo, avvio e durata, azioni IA. Per commercio, artigianato e contabilità un preventivo su misura.",
 "hero_eyebrow": "Prezzi",
-"hero_h1": "Prezzi chiari per la ristorazione.",
-"hero_sub": "Pacchetti e moduli singoli, netti al mese, senza commissioni sulle vendite. Per commercio e altri settori prepariamo un'offerta.",
+"hero_h1": "Prezzi chiari.",
+"hero_sub": "Per la ristorazione tutti i prezzi sono qui, netti al mese e senza commissioni sul fatturato. Per commercio, artigianato e contabilità prepariamo un preventivo su misura.",
 "hero_proof": "Tutti i prezzi più IVA."
 },
-"C.T.menu_word": "Menu"
+"C.T.menu_word": "Menu",
+"C.T.pr_quote_handel": "Per commercio e artigianato prepariamo un preventivo su misura: quali aree servono, quanti utenti e quali collegamenti.",
+"C.T.pr_quote_bk": "La preparazione della contabilità nella ristorazione è un modulo da 49 € al mese, 100 documenti inclusi. Per altri settori prepariamo un preventivo.",
+"C.T.pr_quote_btn": "Richiedi un preventivo"
 }
