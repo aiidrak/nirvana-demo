@@ -1189,5 +1189,17 @@ null,
 "PG.X.vd_table_h": "Tischblick",
 "PG.X.vd_table_p": "Starea meselor, în timp real, dintr-o privire.",
 "PG.X.vd_order_h": "Fluxul comenzii",
-"PG.X.vd_order_p": "De la codul QR de pe masă la bucătărie, servire și plată."
+"PG.X.vd_order_p": "De la codul QR de pe masă la bucătărie, servire și plată.",
+"PG.P.preise": {
+"meta_title": "Prețuri · Restaurante, comerț, contabilitate · akilly",
+"meta_desc": "Cât costă akilly: pachete pentru restaurante și module separate cu prețuri, pornire și durată, acțiuni IA. Pentru comerț, meșteșuguri și contabilitate, ofertă după necesar.",
+"hero_eyebrow": "Prețuri",
+"hero_h1": "Prețuri clare.",
+"hero_sub": "Pentru restaurante toate prețurile sunt aici, nete pe lună și fără comision din vânzări. Pentru comerț, meșteșuguri și contabilitate pregătim o ofertă după necesar.",
+"hero_proof": "Toate prețurile plus TVA."
+},
+"C.T.menu_word": "Meniu",
+"C.T.pr_quote_handel": "Pentru comerț și meșteșuguri pregătim o ofertă după necesar: ce zone vă trebuie, câți utilizatori și ce conexiuni.",
+"C.T.pr_quote_bk": "Pregătirea contabilității este, la restaurante, un modul de 49 € pe lună, cu 100 de documente incluse. Pentru alte domenii pregătim o ofertă.",
+"C.T.pr_quote_btn": "Cereți o ofertă"
 }

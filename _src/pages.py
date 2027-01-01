@@ -15,6 +15,7 @@ PAGES = {
     "buchhaltung": {"slug": "buchhaltung/", "sections": ["buchhaltung", "einfuehrung", "assistent", "prinzipien"], "feed": "Rechnung", "branch": "accounting"},
     "erechnung": {"slug": "e-rechnung/", "sections": ["erechnung"], "feed": None, "plain": True, "branch": "accounting"},
     "referenzen": {"slug": "referenzen/", "sections": ["referenzen", "ueberuns", "einfuehrung"], "feed": None, "plain": True},
+    "preise": {"slug": "preise/", "sections": ["preise", "einfuehrung"], "feed": None, "plain": True},
 }
 
 # Texte je Seite: meta_title, meta_desc, hero_h1, hero_sub, hero_proof, hero_cta1 (Ziel), nav_name
@@ -371,3 +372,32 @@ X.update({
  "vd_order_h": {"de": "Bestellablauf", "tr": "Sipariş akışı", "en": "Order flow"},
  "vd_order_p": {"de": "Vom QR-Code am Tisch über Küche und Service bis zur Zahlung.", "tr": "Masadaki QR koddan mutfağa, servise ve ödemeye.", "en": "From the QR code at the table through kitchen and service to payment."},
 })
+
+
+# Preisseite: Zahlen und Bedingungen kommen aus kb.py (Preisliste), hier nur Überschrift und Suchtexte.
+P["preise"] = {
+ "de": {"meta_title": "Preise · Gastronomie, Handel, Buchhaltung · akilly",
+        "meta_desc": "Was akilly kostet: Gastro-Pakete und Einzelmodule mit Preis, Start und Laufzeit, KI-Aktionen. Für Handel, Handwerk und Buchhaltung ein Angebot nach Umfang.",
+        "hero_eyebrow": "Preise", "hero_h1": "Klare Preise.",
+        "hero_sub": "Für die Gastronomie stehen alle Preise hier, netto pro Monat und ohne Umsatzprovision. Für Handel, Handwerk und Buchhaltung erstellen wir ein Angebot nach Umfang.",
+        "hero_proof": "Alle Preise zuzüglich Mehrwertsteuer."},
+ "tr": {"meta_title": "Fiyatlar · Gastronomi, ticaret, muhasebe · akilly",
+        "meta_desc": "akilly ne kadar: fiyatlı Gastro paketleri ve tek modüller, başlangıç ve süre, yapay zekâ işlemleri. Ticaret, zanaat ve muhasebe için kapsama göre teklif.",
+        "hero_eyebrow": "Fiyatlar", "hero_h1": "Açık fiyatlar.",
+        "hero_sub": "Gastronomi için bütün fiyatlar burada, aylık, KDV hariç ve ciro komisyonu olmadan. Ticaret, zanaat ve muhasebe için kapsama göre teklif hazırlıyoruz.",
+        "hero_proof": "Tüm fiyatlara KDV eklenir."},
+ "en": {"meta_title": "Pricing · Restaurants, retail, accounting · akilly",
+        "meta_desc": "What akilly costs: restaurant packages and single modules with prices, getting started and term, AI actions. For retail, trades and accounting a quote by scope.",
+        "hero_eyebrow": "Pricing", "hero_h1": "Clear prices.",
+        "hero_sub": "For restaurants, all prices are listed here, net per month and with no commission on sales. For retail, trades and accounting we prepare a quote by scope.",
+        "hero_proof": "All prices plus VAT."},
+}
+
+
+# Preisseite: ein Eintrag je Bereich. Neue Software = neuer Eintrag.
+# kind "list": Preise aus kb.py (ids in "kb", erster Eintrag = Pakete). kind "quote": Angebot, Text aus C.T.
+PRICE_AREAS = [
+    {"id": "gastro", "page": "gastro", "kind": "list", "kb": ["prices", "p_start", "p_mod", "p_ki"], "branch": "gastro"},
+    {"id": "handel", "page": "handel", "kind": "quote", "text": "pr_quote_handel", "branch": "trade"},
+    {"id": "buchhaltung", "page": "buchhaltung", "kind": "quote", "text": "pr_quote_bk", "branch": "accounting"},
+]

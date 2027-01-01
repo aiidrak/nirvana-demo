@@ -119,6 +119,33 @@ def extra(v, lang, home, meta, page):
     y, m, d = PG.UPDATED.split("-")
     v["updated"] = f'<time datetime="{PG.UPDATED}">{d}.{m}.{y}</time>'
 
+def price_html(lang, v, nav, home):
+    """Preisseite: ein Abschnitt je Bereich aus PG.PRICE_AREAS. Zahlen kommen aus den geprüften Texten des Assistenten (kb.py)."""
+    kbd = {e["id"]: e[lang] for e in PG.KB}
+    names = dict(nav)
+    arrow = "←" if i18n.LANG_META[lang][2] == "rtl" else "→"
+    out = '<nav class="hnav pjump" aria-label="' + v["price_word"] + '"><ul>' + "".join(f'<li><a href="#preise-{a["id"]}">{names[a["page"]]}</a></li>' for a in PG.PRICE_AREAS) + "</ul></nav>"
+    for a in PG.PRICE_AREAS:
+        more = f'<a href="{home}{PG.PAGES[a["page"]]["slug"]}">{names[a["page"]]}: {v["zg_more"]} {arrow}</a>'
+        out += f'<section class="pa" id="preise-{a["id"]}" aria-labelledby="pa-{a["id"]}"><h2 id="pa-{a["id"]}">{names[a["page"]]}</h2>'
+        if a["kind"] == "list":
+            body = kbd[a["kb"][0]]["a"]
+            cards = []
+            for li in re.findall(r"<li>(.*?)</li>", body, flags=re.S):
+                m = re.match(r"\s*<b>(.*?)</b>[,.:،\u200f]*\s*(.*)", li, flags=re.S)
+                name, _, price = m.group(1).partition(":")
+                rest = m.group(2).strip()
+                cards.append(f'<article class="pk"><h3>{name.strip()}</h3><p class="pp">{price.strip()}</p><p>{rest[:1].upper() + rest[1:]}</p></article>')
+            ps = re.findall(r"<p>(.*?)</p>", body, flags=re.S)
+            out += f'<div class="pks">{"".join(cards)}</div><p class="pk-note">{ps[-1]}</p>'
+            for k in a["kb"][1:]:
+                out += f'<div class="pb"><h3>{kbd[k]["l"]}</h3>{kbd[k]["a"]}</div>'
+            out += f'<p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["cta_demo"]}</a><a class="btn o" href="https://app.akilly.de/demo/">Demo</a>{more}</p>'
+        else:
+            out += f'<p class="pq">{v[a["text"]]}</p><p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["pr_quote_btn"]}</a>{more}</p>'
+        out += "</section>"
+    return out
+
 def build(lang, page="home"):
     pg = PG.PAGES[page]
     meta = i18n.LANG_META
@@ -132,8 +159,12 @@ def build(lang, page="home"):
     home = C.PATHS[lang]
     v["hreflang"] = "".join(f'<link rel="alternate" hreflang="{l}" href="https://akilly.de{C.PATHS[l]}{pg["slug"]}">' for l in C.LANGS) + f'<link rel="alternate" hreflang="x-default" href="https://akilly.de/{pg["slug"]}">'
     nav = [("gastro", v["nav_gastro"]), ("handel", v["nav_handel"]), ("buchhaltung", v["nav_bk2"])]
-    v["nav_links"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a>' for k, t in nav + [("referenzen", v["nav_refs"])])
-    v["nav_links"] += f'<a href="{home if page != "home" else ""}#preise">{NAV_PRICE[lang]}</a>'
+    v["nav_links"] = "".join(f'<li><a href="{home}{PG.PAGES[k]["slug"]}"' + (' aria-current="page"' if k == page else "") + f'>{t}</a></li>' for k, t in nav + [("referenzen", v["nav_refs"]), ("preise", NAV_PRICE[lang])])
+    # Startseite, Handy: Hauptmenü ist eingeklappt, deshalb die drei Bereiche direkt im ersten Bildschirm
+    v["hero_nav"] = (f'<nav class="hnav" aria-label="{v["nav_label"]}"><ul>' + "".join(f'<li><a href="{home}{PG.PAGES[k]["slug"]}">{t}</a></li>' for k, t in nav) + '</ul></nav>') if page == "home" else ""
+    v["price_link"] = home + PG.PAGES["preise"]["slug"]
+    v["price_word"] = NAV_PRICE[lang]
+    v["pr_html"] = price_html(lang, v, nav, home) if page == "preise" else ""
     v["hero_eyebrow_html"] = f'<span class="eb">{v["hero_eyebrow"]}</span>' if v.get("hero_eyebrow") else ""
     v["zg_cards"] = "".join(f'<a href="{home}{PG.PAGES[k]["slug"]}"><h3>{t}</h3><p>{v[d]}</p><span class="go">{v["zg_more"]} {"←" if meta[lang][2] == "rtl" else "→"}</span></a>' for (k, t), d in zip(nav, ["zg_gastro", "zg_handel", "zg_bk"]))
     sel = pg.get("branch", "")
@@ -210,6 +241,7 @@ def build(lang, page="home"):
     v["faq_items"] = "".join(f'<div class="fg"><h3>{h}</h3>' + "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in items) + '</div>' for h, items in fg)
     if price_q:
         v["faq_items"] = v["faq_items"].replace(f'<details><summary>{price_q}</summary>', f'<details id="preise"><summary>{price_q}</summary>', 1)
+        v["faq_items"] = v["faq_items"].replace('<details id="preise">', '<details id="preise" data-more="1">', 1)
     extra(v, lang, home, meta, page)
     v["steps_json"] = js(C.STEPS[lang])
     v["ui_json"] = js(C.UI[lang])
@@ -252,6 +284,34 @@ def redirect(path, to):
         f'<link rel="canonical" href="https://akilly.de{to}"><meta http-equiv="refresh" content="0;url={to}"></head>'
         f'<body><p><a href="{to}">Datenschutzerklärung</a></p></body></html>\n')
 
+LEGAL = ["impressum.html", "datenschutz.html", "agb.html", "avv.html"]
+LEGAL_CSS = ('/*nav*/.brand{gap:14px}.brand nav{margin-inline-start:auto}.brand ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}.brand nav a{color:#9DA9C8;font-size:15px;text-decoration:none}.brand nav a:hover{color:#fff}'
+             '.brand details{display:none;position:relative;margin-inline-start:auto}.brand summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #22325C;border-radius:10px;font-weight:600;font-size:15px}.brand summary::-webkit-details-marker{display:none}'
+             '.brand details ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);flex-direction:column;gap:0;min-width:220px;padding:6px;background:#0A1530;border:1px solid #22325C;border-radius:14px;z-index:5}.brand details a{display:flex;align-items:center;min-height:46px;padding:0 12px;color:#E3E9F8;font-size:16px}'
+             '@media(max-width:860px){.brand>nav{display:none}.brand details{display:block}}@media print{.brand nav,.brand details{display:none}}/*/nav*/')
+
+def legal_nav():
+    """Rechtsseiten (von Hand gepflegt, nur Deutsch): gleiches Hauptmenü wie auf den anderen Seiten."""
+    t = {k: d["de"] for k, d in C.T.items()}
+    t.update({k: d["de"] for k, d in PG.X.items()})
+    items = [("", "Startseite"), ("gastro/", t["nav_gastro"]), ("handel/", t["nav_handel"]), ("buchhaltung/", t["nav_bk2"]), ("referenzen/", t["nav_refs"]), ("preise/", NAV_PRICE["de"])]
+    lis = "".join(f'<li><a href="/{sl}">{tx}</a></li>' for sl, tx in items)
+    for f in LEGAL:
+        path = os.path.join(ROOT, f)
+        s = open(path, encoding="utf-8").read()
+        m = re.search(r'<header class="brand( noprint)?">.*?</header>', s, flags=re.S)
+        head = (f'<header class="brand{m.group(1) or ""}"><a class="logo" href="/" aria-label="akilly">a<span>ki</span>lly</a>'
+                f'<nav aria-label="{t["nav_label"]}"><ul>{lis.split("</li>", 1)[1]}</ul></nav>'
+                f'<details><summary>{t["menu_word"]}</summary><nav aria-label="{t["nav_label"]}"><ul>{lis}</ul></nav></details></header>')
+        s = s.replace(m.group(0), head)
+        s = s.replace('</header><div class="w">', '</header><main class="w">', 1)
+        if '<main class="w">' in s:
+            s = re.sub(r"</div>\s*</body>", "</main></body>", s, count=1)
+        s = re.sub(r"/\*nav\*/.*?/\*/nav\*/", "", s, flags=re.S)
+        s = s.replace("</style>", LEGAL_CSS + "</style>", 1)
+        open(path, "w", encoding="utf-8").write(s)
+        print("✓", f, "Menü")
+
 def sitemap():
     rows = []
     for p in PG.PAGES.values():
@@ -267,6 +327,7 @@ if __name__ == "__main__":
         for l in C.LANGS:
             build(l, p)
     sitemap()
+    legal_nav()
     # /sicherheit/ entfernt (28.12.2026): Angaben zur Datenspeicherung stehen nur noch in Datenschutzerklärung und AVV
     for l in C.LANGS:
         redirect(C.PATHS[l] + "sicherheit/", "/datenschutz.html")

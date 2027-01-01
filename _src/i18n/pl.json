@@ -1188,5 +1188,17 @@ null,
 "PG.X.vd_table_h": "Tischblick",
 "PG.X.vd_table_p": "Status stolików na żywo, na pierwszy rzut oka.",
 "PG.X.vd_order_h": "Przebieg zamówienia",
-"PG.X.vd_order_p": "Od kodu QR przy stoliku przez kuchnię i obsługę po płatność."
+"PG.X.vd_order_p": "Od kodu QR przy stoliku przez kuchnię i obsługę po płatność.",
+"PG.P.preise": {
+"meta_title": "Cennik · Gastronomia, handel, księgowość · akilly",
+"meta_desc": "Ile kosztuje akilly: pakiety dla gastronomii i pojedyncze moduły z cenami, start i okres umowy, akcje AI. Dla handlu, rzemiosła i księgowości oferta według zakresu.",
+"hero_eyebrow": "Cennik",
+"hero_h1": "Jasne ceny.",
+"hero_sub": "Dla gastronomii wszystkie ceny są tutaj, netto za miesiąc i bez prowizji od obrotu. Dla handlu, rzemiosła i księgowości przygotowujemy ofertę według zakresu.",
+"hero_proof": "Wszystkie ceny plus VAT."
+},
+"C.T.menu_word": "Menu",
+"C.T.pr_quote_handel": "Dla handlu i rzemiosła przygotowujemy ofertę według zakresu: jakich obszarów potrzebujesz, ilu użytkowników i jakich połączeń.",
+"C.T.pr_quote_bk": "Przygotowanie księgowości w gastronomii to moduł za 49 € miesięcznie, 100 dokumentów w cenie. Dla innych branż przygotowujemy ofertę.",
+"C.T.pr_quote_btn": "Poproś o ofertę"
 }
