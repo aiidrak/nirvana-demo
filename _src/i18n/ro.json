@@ -1201,5 +1201,7 @@ null,
 "C.T.menu_word": "Meniu",
 "C.T.pr_quote_handel": "Pentru comerț și meșteșuguri pregătim o ofertă după necesar: ce zone vă trebuie, câți utilizatori și ce conexiuni.",
 "C.T.pr_quote_bk": "Pregătirea contabilității este, la restaurante, un modul de 49 € pe lună, cu 100 de documente incluse. Pentru alte domenii pregătim o ofertă.",
-"C.T.pr_quote_btn": "Cereți o ofertă"
+"C.T.pr_quote_btn": "Cereți o ofertă",
+"C.T.pr_pos_note": "<b>akilly nu este o casă de marcat.</b> Modulul „Comenzi și casă” preia comanda și o scrie imediat în casa dumneavoastră. Bonul, nota, plata și dispozitivul TSE rămân acolo. Aveți deci nevoie în continuare de casa proprie cu TSE.",
+"C.T.pr_ki_auto": "Când cota este consumată, adăugăm automat un pachet suplimentar, la nevoie mai multe în aceeași lună, și vă anunțăm la fiecare adăugare. Exemplu: 2.300 de acțiuni cu 300 incluse înseamnă patru pachete suplimentare, adică 60 € net în plus. Din setări puteți opri oricând adăugarea automată. Atunci funcțiile IA se opresc până la sfârșitul lunii, iar restul funcționează în continuare."
 }
