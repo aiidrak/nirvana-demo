@@ -29,7 +29,7 @@ KB = [
         "<b>Gastro Direkt: €99</b>, about €3 a day. For pizzerias, takeaways and delivery without table booking: ordering and till, online ordering without commission, QR menu with ready-made dish images (AI-generated, illustrative), website and smart guest file. 300 AI actions a month included."]) +
         "<p>Booked one by one, the same features cost €568, €265 and €186. All prices plus VAT, as of December 2026. For retail and other sectors we prepare a quote.</p>"}},
  # 1 Einzelmodule
- {"id": "p_mod", "kw": ["einzelmodul", "einzelne module", "einzeln buchen", "modulpreis", "mindestbetrag", "tischblick", "schwundkontrolle", "single module", "individual module", "minimum", "tek modül", "tek modul", "modül fiyat", "modul fiyat", "asgari", "en az", "moduli singoli", "pojedyncze moduły", "module individuale", "отдельные модули", "окремі модулі", "وحدات منفردة"],
+ {"id": "p_mod", "kw": ["einzelmodul", "einzelne module", "einzelnes modul", "einzelne modul", "einzeln buchen", "modulpreis", "mindestbetrag", "tischblick", "schwundkontrolle", "single module", "individual module", "minimum", "tek modül", "tek modul", "modül fiyat", "modul fiyat", "asgari", "en az", "moduli singoli", "pojedyncze moduły", "module individuale", "отдельные модули", "окремі модулі", "وحدات منفردة"],
   "next": ["prices", "p_start", "contact"],
   "de": {"l": "Einzelmodule", "a": "<p><b>Einzelmodule</b>, netto pro Monat:</p>" + ul([
         "Reservierung und 3D-Saalplan: 79 €, mit Anzahlung, Gast-Link und WhatsApp",

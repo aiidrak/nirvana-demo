@@ -2,6 +2,7 @@
 """Erzeugt /index.html (DE), /tr/index.html, /en/index.html aus template.html + content.py.
 Aufruf: python3 _src/build.py"""
 import json, os, re, sys
+import seo
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -170,6 +171,7 @@ def build(lang, page="home"):
     v.update(PG.P[page][lang])
     v.update(iftar.values(lang))
     hero.apply(v, lang, page)
+    seo.apply(v, lang, page)
     v["page_path"] = C.PATHS[lang] + pg["slug"]
     v["page_slug"] = pg["slug"]
     home = C.PATHS[lang]
@@ -189,6 +191,9 @@ def build(lang, page="home"):
     v["wa_text_url"] = quote(v["wa_text"])
     v["form_json"] = js({"url": PG.SUPABASE_URL, "key": PG.SUPABASE_KEY, **{k[2:]: v[k] for k in PG.X if k.startswith("f_") and k[2:] in ("sending", "ok", "err", "e_name", "e_contact", "e_consent", "e_rate")}})
     v["lang"] = lang
+    # Arabisch: die Überschrift nutzt Kufi; vorab laden, damit sie beim Schriftwechsel nicht springt
+    v["font_preload"] = ('<link rel="preload" href="/fonts/kufi-arabic-900.woff2" as="font" type="font/woff2" crossorigin>' if lang == "ar"
+                         else '<link rel="preload" href="/fonts/archivo.woff" as="font" type="font/woff" crossorigin>')
     v["path"] = C.PATHS[lang]
     v["og_locale"] = C.OG[lang]
     v["dark_vars"] = DARK_CSS

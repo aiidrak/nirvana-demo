@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0A1530">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+{{font_preload}}
 <script>
 /* Sprache: nur deutsche Seiten leiten weiter, zur gemerkten Wahl oder sonst zur Handysprache. Suchmaschinen werden nie umgeleitet. */
 (function(){var cur="{{lang}}",P={{paths_json}};try{
@@ -624,10 +624,10 @@ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{document.getElem
   const e=K.kb.find(x=>x.id===id);if(e){reply(e.a,e.next);return}
   reply(K.a[id]||K.a.fallback,K.after)}
  function free(q){const t=' '+norm(q)+' ';let best=null,score=0;
-  const test=(kw)=>kw.reduce((s,k)=>s+(t.includes(norm(k))?k.length:0),0);
+  const test=(kw)=>[...new Set(kw.map(norm))].reduce((s,k)=>s+(t.includes(k)?k.length:0),0);
   K.branches.forEach(b=>{const s=test(b.kw);if(s>score){score=s;best={b}}});
   K.topics.forEach(o=>{const s=test(o.kw);if(s>score){score=s;best={o}}});
-  K.kb.forEach(o=>{const s=1.5*test(o.kw);if(s&&s>=score){score=s;best={o}}});
+  K.kb.forEach(o=>{const s=(o.id==='prices'?3:1.5)*test(o.kw);if(s&&s>=score){score=s;best={o}}});
   bub(esc(q),true);
   if(!best){reply(K.a.fallback,K.after);return}
   if(best.b)reply(branch(best.b),K.after);else if(best.o.id)ask(best.o.id);else reply(best.o.a,K.after)}
