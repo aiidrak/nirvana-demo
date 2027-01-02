@@ -3,6 +3,7 @@
 Aufruf: python3 _src/build.py"""
 import json, os, re, sys
 import seo
+import assist_extra
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -245,6 +246,8 @@ def build(lang, page="home"):
     lbl["contact"] = next(c["l"] for c in C.CHAT[lang]["start"] if c["id"] == "contact")
     lbl["home"] = next(c["l"] for c in C.CHAT[lang]["after"] if c["id"] == "home")
     k["kb"] = [{"id": e["id"], "kw": e["kw"] + C.TOPICS[4]["kw"] * (e["id"] == "prices"), "a": e[lang]["a"], "next": [{"id": x, "l": lbl[x]} for x in e["next"] + ["home"]]} for e in PG.KB]
+    k["kb"] += assist_extra.entries(lang, v, home, lbl)
+    k["pk"] = {"trade": assist_extra.TRADE, "acc": assist_extra.ACC}
     st = [c for c in k["start"] if c["id"] != "dev"]
     k["start"] = st[:-1] + [{"id": x, "l": lbl[x]} for x in kb.START] + st[-1:]
     v["chat_json"] = js(k)
@@ -259,6 +262,9 @@ def build(lang, page="home"):
     price_q = next((q for q, i in zip(PG.FAQ[lang], PG.FAQ_TOPICS) if i == 4), None)
     fg = FQ.groups(lang, faq, home)
     faq = [x for _, items in fg for x in items]
+    # Assistent: jede Frage aus den „Häufigen Fragen“ findet ihre eigene Antwort (Wortvergleich, in jeder Sprache)
+    k["fq"] = [{"q": re.sub(r"<[^>]+>", "", q), "a": x} for q, x in faq]
+    v["chat_json"] = js(k)
     v["faq_items"] = "".join(f'<div class="fg"><h3>{h}</h3>' + "".join(f'<details><summary>{q}</summary><div>{a}</div></details>' for q, a in items) + '</div>' for h, items in fg)
     if price_q:
         v["faq_items"] = v["faq_items"].replace(f'<details><summary>{price_q}</summary>', f'<details id="preise"><summary>{price_q}</summary>', 1)

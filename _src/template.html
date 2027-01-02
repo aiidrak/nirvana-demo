@@ -627,8 +627,12 @@ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{document.getElem
   const test=(kw)=>[...new Set(kw.map(norm))].reduce((s,k)=>s+(t.includes(k)?k.length:0),0);
   K.branches.forEach(b=>{const s=test(b.kw);if(s>score){score=s;best={b}}});
   K.topics.forEach(o=>{const s=test(o.kw);if(s>score){score=s;best={o}}});
-  K.kb.forEach(o=>{const s=(o.id==='prices'?3:1.5)*test(o.kw);if(s&&s>=score){score=s;best={o}}});
+  K.kb.forEach(o=>{const s=(o.id==='prices'||o.id.startsWith('q_')?3:1.5)*test(o.kw);if(s&&s>=score){score=s;best={o}}});
+  if(best&&best.o&&best.o.id==='prices'){const alt=test(K.pk.trade)?'p_trade':test(K.pk.acc)?'p_acc':'';if(alt)best={o:{id:alt}}}
+  const ws=x=>[...new Set(norm(x).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2))],qw=new Set(ws(q));let fq=null,fr=0;
+  K.fq.forEach(f=>{const w=ws(f.q),all=w.reduce((s,x)=>s+x.length,0),hit=w.filter(x=>qw.has(x));const r=hit.reduce((s,x)=>s+x.length,0)/all;if(hit.length>1&&r>=.8&&r>fr){fr=r;fq=f}});
   bub(esc(q),true);
+  if(fq){reply(fq.a,K.after);return}
   if(!best){reply(K.a.fallback,K.after);return}
   if(best.b)reply(branch(best.b),K.after);else if(best.o.id)ask(best.o.id);else reply(best.o.a,K.after)}
  form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();if(!q)return;inp.value='';free(q)};
