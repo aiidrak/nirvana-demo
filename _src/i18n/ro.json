@@ -158,7 +158,7 @@
 "C.BK_FACTS": [
 [
 "Facturile electronice sub control",
-"Din 2025 firmele din Germania trebuie să poată primi facturi electronice, iar din 2027 și 2028, treptat, să le și emită. akilly citește direct XRechnung și ZUGFeRD. <a href=\"/ro/e-rechnung/\">Ghid pentru factura electronică</a>"
+"Din 2025 firmele din Germania trebuie să poată primi facturi electronice, iar din 2027 și 2028, treptat, să le și emită. În comerț, akilly citește direct XRechnung și ZUGFeRD. <a href=\"/ro/e-rechnung/\">Ghid pentru factura electronică</a>"
 ],
 [
 "Decid oamenii",
@@ -187,7 +187,7 @@
 ],
 [
 "Contabilitate",
-"Documentul este pregătit ca înregistrare: cont propus, taxă, plătit sau deschis, reconciliat cu banca. Este valabil doar după aprobare.",
+"Documentul este pregătit ca înregistrare: cont propus, taxă, plătit sau deschis, în comerț și reconciliat cu banca. Este valabil doar după aprobare.",
 "Mai puțină tastare"
 ]
 ],
@@ -626,7 +626,7 @@ null
 ],
 [
 "Contabilitate",
-"Fotografiezi bonul, PDF la consultantul fiscal, înregistrare pregătită, facturi electronice citite. <a href=\"/ro/buchhaltung/\">Află mai multe</a>",
+"Fotografiezi bonul, PDF la consultantul fiscal, înregistrare pregătită, în comerț și facturi electronice citite. <a href=\"/ro/buchhaltung/\">Află mai multe</a>",
 null,
 "Nu mai cauți bonuri",
 null
@@ -775,7 +775,7 @@ null
 "C.T.bk_h": "Contabilitate pentru toți",
 "C.T.bk_lead": "Fotografiezi bonul și gata. akilly îl transformă într-un PDF curat, îl trimite consultantului tău fiscal și pregătește înregistrarea. Pentru orice firmă, de la chioșc la meșteșugar.",
 "C.T.bk_status_h": "Ce câștigi",
-"C.T.bk_status_p": "Gata cu cutia de bonuri: fiecare document este înregistrat în câteva secunde, arhivat lizibil și ajunge la consultantul tău fiscal. Facturile primite sunt citite, reconciliate cu banca și transmise în DATEV. Închiderea de lună devine mult mai scurtă și nu mai cauți niciodată un bon.",
+"C.T.bk_status_p": "Gata cu cutia de bonuri: fiecare document este înregistrat în câteva secunde, arhivat lizibil și ajunge la consultantul tău fiscal. Facturile primite sunt citite și transmise în DATEV, în comerț și reconciliate cu banca. Închiderea de lună devine mult mai scurtă și nu mai cauți niciodată un bon.",
 "C.T.bk_cta": "Solicită o discuție",
 "C.T.bk_anim_title": "Adaugă bon",
 "C.T.bk_anim_shop": "PAPETĂRIE EXEMPLU",
@@ -891,7 +891,7 @@ null,
 "C.TOPICS[0]": "<p>Folosești <b>JTL-Wawi</b>? Atunci conectăm direct modulele noastre: preluarea comenzilor cu IA, portal pentru dealeri, configurator 3D, aplicație de producție și depozit și contabilitate (facturi primite → DATEV → reconciliere bancară). Fără JTL adaptăm aceleași module la procesele tale. <a href=\"#jtl\">Vezi combinațiile</a></p>",
 "C.TOPICS[1]": "<p>Da. <b>CRM</b>-ul akilly arată tot istoricul clientului pe un singur ecran, îți amintește după ritmul comenzilor, are panou de oferte și asistent IA și învață profilurile clienților din e-mailuri. Cu JTL sau cu datele tale. <a href=\"#kontakt\">Contact</a></p>",
 "C.TOPICS[2]": "<p><b>Planul 3D al meselor</b> îți arată sala în browser: rotește, mărește, mesele libere se luminează. Oaspeții aleg singuri, echipa alocă oaspeții fără rezervare și rezervările telefonice direct în plan. <a href=\"#tischplan\">Mai mult</a> · <a href=\"https://app.akilly.de/demo/gastro/\">Demo</a></p>",
-"C.TOPICS[3]": "<p><b>Contabilitate cu o fotografie:</b> fotografiezi bonul, akilly face un PDF, îl trimite consultantului tău fiscal și pregătește înregistrarea. Facturile electronice akilly le citește direct. akilly nu înlocuiește consultantul fiscal. <a href=\"#buchhaltung\">Mai mult</a></p>",
+"C.TOPICS[3]": "<p><b>Contabilitate cu o fotografie:</b> fotografiezi bonul, akilly face un PDF, îl trimite consultantului tău fiscal și pregătește înregistrarea. În comerț, akilly citește direct și facturile electronice. akilly nu înlocuiește consultantul fiscal. <a href=\"#buchhaltung\">Mai mult</a></p>",
 "C.TOPICS[4]": "<p>Costul akilly depinde de procesele pe care le configurăm pentru tine. Discutăm într-un apel și primești o ofertă clară. <a href=\"mailto:info@akilly.de?subject=Quote\">Cere o ofertă</a></p>",
 "C.TOPICS[5]": "<p>akilly <b>nu este</b> intenționat <b>un ERP</b> care înlocuiește totul. Puterea lui: transformă cererile împrăștiate din mesaje, fotografii și voce în muncă pe care echipa ta o aprobă cu o atingere. Transmite datele către casa de marcat, banca și DATEV pe care le folosești deja.</p>",
 "C.TOPICS[6]": "<p>Servere în UE, fiecare firmă își vede doar datele proprii, backup în fiecare noapte, <a href=\"/avv.html\">acord de prelucrare a datelor</a> conform GDPR. IA propune, oamenii decid; doar chatul IA pentru oaspeți răspunde singur. Serviciile IA prelucrează conținut și în SUA. <a href=\"/datenschutz.html\">Confidențialitate (în germană)</a></p>",
@@ -965,7 +965,7 @@ null,
 },
 "PG.P.buchhaltung": {
 "meta_title": "Contabilitate dintr-o fotografie · Bonuri la consultantul fiscal · akilly",
-"meta_desc": "Fotografiezi un bon: akilly face un PDF curat, îl trimite consultantului tău fiscal și pregătește înregistrarea. Inclusiv facturile electronice.",
+"meta_desc": "Fotografiezi un bon: akilly face un PDF curat, îl trimite consultantului tău fiscal și pregătește înregistrarea. În comerț și facturile electronice.",
 "hero_eyebrow": "Contabilitate",
 "hero_h1": "Fotografiază bonul. De rest se ocupă akilly.",
 "hero_sub": "Fotografia devine un PDF curat. akilly citește data, suma și cota de TVA, trimite bonul consultantului fiscal și pregătește înregistrarea. Casa de marcat, banca și DATEV rămân cum sunt.",
@@ -979,7 +979,7 @@ null,
 "PG.X.zg_more": "Află mai mult",
 "PG.X.zg_gastro": "Rezervări prin telefon și WhatsApp, plan de mese 3D, avansuri. Mese pline, mai puține neprezentări.",
 "PG.X.zg_handel": "Preluarea comenzilor cu IA, configurator, portal pentru dealeri, cu sau fără JTL. Comenzi non-stop.",
-"PG.X.zg_bk": "Fotografiezi bonul, PDF la consultantul fiscal, facturi electronice incluse.",
+"PG.X.zg_bk": "Fotografiezi bonul, PDF la consultantul fiscal, în comerț și facturi electronice.",
 "PG.X.end_p2": "Un apel de 30 de minute, gratuit și fără obligații. Răspundem în cel mult o zi lucrătoare.",
 "PG.X.wa_label": "Scrie-ne pe WhatsApp",
 "PG.X.wa_text": "Bună ziua akilly, sunt interesat de ",
@@ -1057,7 +1057,7 @@ null,
 "PG.X.er_exc_p": "Facturi către clienți persoane fizice (B2C), facturi de valoare mică până la 250 de euro, bilete de transport și anumite servicii scutite de taxă. Microîntreprinderile în regim Kleinunternehmer nu trebuie să emită facturi electronice, dar trebuie să le poată primi.",
 "PG.X.er_check_h": "Listă de verificare pentru firma ta",
 "PG.X.er_akilly_h": "Unde ajută akilly",
-"PG.X.er_akilly_p": "akilly citește facturile primite ca facturi electronice (XRechnung, ZUGFeRD) și ca PDF, verifică prețuri, taxe și duplicate, le reconciliază cu banca și le transmite în DATEV. Îndeplinești obligația de primire fără muncă în plus.",
+"PG.X.er_akilly_p": "În comerț, akilly citește facturile primite ca facturi electronice (XRechnung, ZUGFeRD) și ca PDF, verifică prețuri, taxe și duplicate, le reconciliază cu banca și le transmite în DATEV. Îndeplinești obligația de primire fără muncă în plus.",
 "PG.X.er_akilly_cta": "Spre contabilitate",
 "PG.X.er_src": "Surse",
 "PG.X.nav_refs": "Referințe",

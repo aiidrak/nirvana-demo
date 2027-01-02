@@ -157,7 +157,7 @@
 "C.BK_FACTS": [
 [
 "E-faktury pod kontrolą",
-"Od 2025 roku firmy w Niemczech muszą móc odbierać e-faktury, a od 2027 i 2028 stopniowo także je wystawiać. akilly czyta XRechnung i ZUGFeRD bezpośrednio. <a href=\"/pl/e-rechnung/\">Poradnik e-faktury</a>"
+"Od 2025 roku firmy w Niemczech muszą móc odbierać e-faktury, a od 2027 i 2028 stopniowo także je wystawiać. W handlu akilly czyta XRechnung i ZUGFeRD bezpośrednio. <a href=\"/pl/e-rechnung/\">Poradnik e-faktury</a>"
 ],
 [
 "Decydują ludzie",
@@ -186,7 +186,7 @@
 ],
 [
 "Księgowość",
-"Dokument jest przygotowany jako księgowanie: propozycja konta, podatek, zapłacone lub otwarte, uzgodnione z bankiem. Obowiązuje dopiero po zatwierdzeniu.",
+"Dokument jest przygotowany jako księgowanie: propozycja konta, podatek, zapłacone lub otwarte, w handlu także uzgodnione z bankiem. Obowiązuje dopiero po zatwierdzeniu.",
 "Mniej wpisywania"
 ]
 ],
@@ -625,7 +625,7 @@ null
 ],
 [
 "Księgowość",
-"Zdjęcie paragonu, PDF do doradcy podatkowego, przygotowane księgowanie, odczytane e-faktury. <a href=\"/pl/buchhaltung/\">Więcej</a>",
+"Zdjęcie paragonu, PDF do doradcy podatkowego, przygotowane księgowanie, w handlu także odczytane e-faktury. <a href=\"/pl/buchhaltung/\">Więcej</a>",
 null,
 "Koniec szukania paragonów",
 null
@@ -774,7 +774,7 @@ null
 "C.T.bk_h": "Księgowość dla wszystkich",
 "C.T.bk_lead": "Zdjęcie paragonu i gotowe. akilly robi z niego czysty PDF, wysyła go do Twojego doradcy podatkowego i przygotowuje księgowanie. Dla każdej firmy, od kiosku po rzemieślnika.",
 "C.T.bk_status_h": "Co zyskujesz",
-"C.T.bk_status_p": "Koniec z pudełkiem na paragony: każdy dokument jest zapisany w kilka sekund, czytelnie zarchiwizowany i trafia do Twojego doradcy podatkowego. Faktury przychodzące są odczytywane, uzgadniane z bankiem i przekazywane do DATEV. Zamknięcie miesiąca trwa dużo krócej, a Ty już nigdy nie szukasz paragonu.",
+"C.T.bk_status_p": "Koniec z pudełkiem na paragony: każdy dokument jest zapisany w kilka sekund, czytelnie zarchiwizowany i trafia do Twojego doradcy podatkowego. Faktury przychodzące są odczytywane i przekazywane do DATEV, w handlu także uzgadniane z bankiem. Zamknięcie miesiąca trwa dużo krócej, a Ty już nigdy nie szukasz paragonu.",
 "C.T.bk_cta": "Poproś o rozmowę",
 "C.T.bk_anim_title": "Dodaj paragon",
 "C.T.bk_anim_shop": "ARTYKUŁY BIUROWE PRZYKŁAD",
@@ -890,7 +890,7 @@ null,
 "C.TOPICS[0]": "<p>Używasz <b>JTL-Wawi</b>? Wtedy łączymy nasze moduły bezpośrednio: przyjmowanie zamówień przez AI, portal dealera, konfigurator 3D, aplikację produkcji i magazynu oraz księgowość (faktury przychodzące → DATEV → uzgadnianie z bankiem). Bez JTL dopasowujemy te same moduły do Twoich procesów. <a href=\"#jtl\">Zobacz kombinacje</a></p>",
 "C.TOPICS[1]": "<p>Tak. <b>CRM</b> akilly pokazuje całą historię klienta na jednym ekranie, przypomina według rytmu zamówień, ma tablicę ofert i asystenta AI oraz uczy się profili klientów z e-maili. Z JTL lub z Twoimi danymi. <a href=\"#kontakt\">Kontakt</a></p>",
 "C.TOPICS[2]": "<p><b>Plan stolików 3D</b> pokazuje Twoją salę w przeglądarce: obracaj, przybliżaj, wolne stoliki się podświetlają. Goście wybierają sami, zespół przydziela gości bez rezerwacji i rezerwacje telefoniczne bezpośrednio na planie. <a href=\"#tischplan\">Więcej</a> · <a href=\"https://app.akilly.de/demo/gastro/\">Demo</a></p>",
-"C.TOPICS[3]": "<p><b>Księgowość ze zdjęcia:</b> robisz zdjęcie paragonu, akilly tworzy PDF, wysyła go do doradcy podatkowego i przygotowuje księgowanie. E-faktury akilly czyta bezpośrednio. akilly nie zastępuje doradcy podatkowego. <a href=\"#buchhaltung\">Więcej</a></p>",
+"C.TOPICS[3]": "<p><b>Księgowość ze zdjęcia:</b> robisz zdjęcie paragonu, akilly tworzy PDF, wysyła go do doradcy podatkowego i przygotowuje księgowanie. W handlu akilly czyta bezpośrednio także e-faktury. akilly nie zastępuje doradcy podatkowego. <a href=\"#buchhaltung\">Więcej</a></p>",
 "C.TOPICS[4]": "<p>Koszt akilly zależy od tego, jakie procesy dla Ciebie skonfigurujemy. Omówimy to w rozmowie, a Ty otrzymasz jasną ofertę. <a href=\"mailto:info@akilly.de?subject=Quote\">Poproś o ofertę</a></p>",
 "C.TOPICS[5]": "<p>akilly celowo <b>nie jest systemem ERP</b>, który zastępuje wszystko. Jego siłą jest zamiana rozproszonych zapytań z wiadomości, zdjęć i głosu w pracę, którą Twój zespół zatwierdza jednym dotknięciem. Przekazuje dane do kasy, banku i DATEV, których już używasz.</p>",
 "C.TOPICS[6]": "<p>Serwery w UE, każda firma widzi tylko swoje dane, kopia zapasowa co noc, <a href=\"/avv.html\">umowa powierzenia przetwarzania danych</a> zgodnie z RODO. AI proponuje, decydują ludzie; tylko czat AI dla gości odpowiada sam. Usługi AI przetwarzają treści także w USA. <a href=\"/datenschutz.html\">Prywatność (po niemiecku)</a></p>",
@@ -964,7 +964,7 @@ null,
 },
 "PG.P.buchhaltung": {
 "meta_title": "Księgowość ze zdjęcia · Paragony do doradcy podatkowego · akilly",
-"meta_desc": "Zrób zdjęcie paragonu: akilly tworzy czysty PDF, wysyła go do doradcy podatkowego i przygotowuje księgowanie. E-faktury w zestawie.",
+"meta_desc": "Zrób zdjęcie paragonu: akilly tworzy czysty PDF, wysyła go do doradcy podatkowego i przygotowuje księgowanie. W handlu także e-faktury.",
 "hero_eyebrow": "Księgowość",
 "hero_h1": "Zrób zdjęcie paragonu. Resztą zajmie się akilly.",
 "hero_sub": "Zdjęcie staje się czystym PDF. akilly odczytuje datę, kwotę i stawkę VAT, wysyła paragon do doradcy podatkowego i przygotowuje księgowanie. Kasa, bank i DATEV zostają bez zmian.",
@@ -978,7 +978,7 @@ null,
 "PG.X.zg_more": "Zobacz",
 "PG.X.zg_gastro": "Rezerwacje przez telefon i WhatsApp, plan stolików 3D, zaliczki. Pełne stoliki, mniej nieobecności.",
 "PG.X.zg_handel": "Przyjmowanie zamówień przez AI, konfigurator, portal dealera, z JTL lub bez. Zamówienia przez całą dobę.",
-"PG.X.zg_bk": "Zdjęcie paragonu, PDF do doradcy podatkowego, e-faktury w zestawie.",
+"PG.X.zg_bk": "Zdjęcie paragonu, PDF do doradcy podatkowego, w handlu także e-faktury.",
 "PG.X.end_p2": "30-minutowa rozmowa, bezpłatnie i niezobowiązująco. Odpowiadamy w ciągu jednego dnia roboczego.",
 "PG.X.wa_label": "Napisz do nas na WhatsApp",
 "PG.X.wa_text": "Dzień dobry akilly, interesuje mnie ",
@@ -1056,7 +1056,7 @@ null,
 "PG.X.er_exc_p": "Faktury dla klientów prywatnych (B2C), faktury na małe kwoty do 250 euro, bilety i niektóre usługi zwolnione z podatku. Mali przedsiębiorcy (Kleinunternehmer) nie muszą wystawiać e-faktur, ale muszą móc je odbierać.",
 "PG.X.er_check_h": "Lista kontrolna dla Twojej firmy",
 "PG.X.er_akilly_h": "W czym pomaga akilly",
-"PG.X.er_akilly_p": "akilly czyta faktury przychodzące jako e-faktury (XRechnung, ZUGFeRD) i jako PDF, sprawdza ceny, podatek i duplikaty, uzgadnia je z bankiem i przekazuje do DATEV. Spełniasz obowiązek odbioru bez dodatkowej pracy.",
+"PG.X.er_akilly_p": "W handlu akilly czyta faktury przychodzące jako e-faktury (XRechnung, ZUGFeRD) i jako PDF, sprawdza ceny, podatek i duplikaty, uzgadnia je z bankiem i przekazuje do DATEV. Spełniasz obowiązek odbioru bez dodatkowej pracy.",
 "PG.X.er_akilly_cta": "Przejdź do księgowości",
 "PG.X.er_src": "Źródła",
 "PG.X.nav_refs": "Referencje",
