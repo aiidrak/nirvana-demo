@@ -155,7 +155,7 @@
 "C.BK_FACTS": [
 [
 "Fatture elettroniche sotto controllo",
-"Dal 2025 le imprese in Germania devono poter ricevere fatture elettroniche e dal 2027 e 2028, gradualmente, anche emetterle. akilly legge direttamente XRechnung e ZUGFeRD. <a href=\"/it/e-rechnung/\">Guida alla fattura elettronica</a>"
+"Dal 2025 le imprese in Germania devono poter ricevere fatture elettroniche e dal 2027 e 2028, gradualmente, anche emetterle. Nel commercio akilly legge direttamente XRechnung e ZUGFeRD. <a href=\"/it/e-rechnung/\">Guida alla fattura elettronica</a>"
 ],
 [
 "Decidono le persone",
@@ -184,7 +184,7 @@
 ],
 [
 "Contabilità",
-"La ricevuta viene preparata come registrazione: conto suggerito, imposta, pagata o aperta, riconciliata con la banca. Vale solo dopo l'approvazione.",
+"La ricevuta viene preparata come registrazione: conto suggerito, imposta, pagata o aperta, nel commercio anche riconciliata con la banca. Vale solo dopo l'approvazione.",
 "Meno digitazione"
 ]
 ],
@@ -623,7 +623,7 @@ null
 ],
 [
 "Contabilità",
-"Fotografa la ricevuta, PDF al commercialista, registrazione pronta, fatture elettroniche lette. <a href=\"/it/buchhaltung/\">Scopri di più</a>",
+"Fotografa la ricevuta, PDF al commercialista, registrazione pronta, nel commercio anche fatture elettroniche lette. <a href=\"/it/buchhaltung/\">Scopri di più</a>",
 null,
 "Mai più ricevute da cercare",
 null
@@ -772,7 +772,7 @@ null
 "C.T.bk_h": "Contabilità per tutti",
 "C.T.bk_lead": "Fotografa la ricevuta, fatto. akilly la trasforma in un PDF pulito, la invia al tuo commercialista e prepara la registrazione. Per ogni azienda, dal chiosco all'artigiano.",
 "C.T.bk_status_h": "Cosa ci guadagni",
-"C.T.bk_status_p": "Basta scatola delle ricevute: ogni ricevuta è acquisita in pochi secondi, archiviata in modo leggibile e arriva al tuo commercialista. Le fatture in entrata vengono lette, riconciliate con la banca e passate a DATEV. La chiusura mensile si accorcia molto e non cerchi mai più una ricevuta.",
+"C.T.bk_status_p": "Basta scatola delle ricevute: ogni ricevuta è acquisita in pochi secondi, archiviata in modo leggibile e arriva al tuo commercialista. Le fatture in entrata vengono lette e passate a DATEV, nel commercio anche riconciliate con la banca. La chiusura mensile si accorcia molto e non cerchi mai più una ricevuta.",
 "C.T.bk_cta": "Richiedi una chiamata",
 "C.T.bk_anim_title": "Aggiungi ricevuta",
 "C.T.bk_anim_shop": "CANCELLERIA ESEMPIO",
@@ -888,7 +888,7 @@ null,
 "C.TOPICS[0]": "<p>Usi <b>JTL-Wawi</b>? Allora colleghiamo direttamente i nostri moduli: ricezione ordini con IA, portale rivenditori, configuratore 3D, app per produzione e magazzino e contabilità (fatture in entrata → DATEV → riconciliazione bancaria). Senza JTL adattiamo gli stessi moduli ai tuoi processi. <a href=\"#jtl\">Vedi le combinazioni</a></p>",
 "C.TOPICS[1]": "<p>Sì. Il <b>CRM</b> di akilly mostra tutta la storia del cliente in una schermata, ti ricorda in base al ritmo degli ordini, ha una bacheca preventivi e un assistente IA e impara i profili dei clienti dalle e-mail. Con JTL o con i tuoi dati. <a href=\"#kontakt\">Contatto</a></p>",
 "C.TOPICS[2]": "<p>La <b>pianta 3D dei tavoli</b> mostra la tua sala nel browser: ruota, ingrandisci, i tavoli liberi si illuminano. Gli ospiti scelgono da soli, il team assegna i clienti senza prenotazione e le prenotazioni telefoniche direttamente nella pianta. <a href=\"#tischplan\">Di più</a> · <a href=\"https://app.akilly.de/demo/gastro/\">Demo</a></p>",
-"C.TOPICS[3]": "<p><b>Contabilità con una foto:</b> fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. akilly legge direttamente le fatture elettroniche. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
+"C.TOPICS[3]": "<p><b>Contabilità con una foto:</b> fotografi la ricevuta, akilly crea un PDF, lo invia al tuo commercialista e prepara la registrazione. Nel commercio akilly legge direttamente anche le fatture elettroniche. akilly non sostituisce il commercialista. <a href=\"#buchhaltung\">Di più</a></p>",
 "C.TOPICS[4]": "<p>Il costo di akilly dipende da quali processi configuriamo per te. Ne parliamo in una chiamata e ricevi un preventivo chiaro. <a href=\"mailto:info@akilly.de?subject=Quote\">Richiedi un preventivo</a></p>",
 "C.TOPICS[5]": "<p>akilly volutamente <b>non è un ERP</b> che sostituisce tutto. Il suo punto di forza: trasformare richieste sparse da messaggi, foto e voce in lavoro che il tuo team approva con un tocco. Passa i dati alla cassa, alla banca e a DATEV che già usi.</p>",
 "C.TOPICS[6]": "<p>Server nell'UE, ogni attività vede solo i propri dati, backup ogni notte, <a href=\"/avv.html\">accordo sul trattamento dei dati</a> secondo il GDPR. L'IA propone, decidono le persone; solo la chat IA per gli ospiti risponde da sola. I servizi IA elaborano contenuti anche negli USA. <a href=\"/datenschutz.html\">Privacy (in tedesco)</a></p>",
@@ -962,7 +962,7 @@ null,
 },
 "PG.P.buchhaltung": {
 "meta_title": "Contabilità con una foto · Ricevute al commercialista · akilly",
-"meta_desc": "Fotografa una ricevuta: akilly crea un PDF pulito, lo invia al tuo commercialista e prepara la registrazione. Fatture elettroniche incluse.",
+"meta_desc": "Fotografa una ricevuta: akilly crea un PDF pulito, lo invia al tuo commercialista e prepara la registrazione. Nel commercio anche fatture elettroniche.",
 "hero_eyebrow": "Contabilità",
 "hero_h1": "Fotografa la ricevuta. Al resto pensa akilly.",
 "hero_sub": "La foto diventa un PDF pulito. akilly legge data, importo e aliquota IVA, invia la ricevuta al tuo commercialista e prepara la registrazione. Cassa, banca e DATEV restano come sono.",
@@ -976,7 +976,7 @@ null,
 "PG.X.zg_more": "Scopri",
 "PG.X.zg_gastro": "Prenotazioni per telefono e WhatsApp, pianta dei tavoli in 3D, caparre. Tavoli pieni, meno no-show.",
 "PG.X.zg_handel": "Ricezione ordini con IA, configuratore, portale rivenditori, con o senza JTL. Ordini 24 ore su 24.",
-"PG.X.zg_bk": "Fotografa la ricevuta, PDF al commercialista, fatture elettroniche incluse.",
+"PG.X.zg_bk": "Fotografa la ricevuta, PDF al commercialista, nel commercio anche fatture elettroniche.",
 "PG.X.end_p2": "Una chiamata di 30 minuti, gratuita e senza impegno. Rispondiamo entro un giorno lavorativo.",
 "PG.X.wa_label": "Scrivici su WhatsApp",
 "PG.X.wa_text": "Buongiorno akilly, sono interessato a ",
@@ -1054,7 +1054,7 @@ null,
 "PG.X.er_exc_p": "Fatture a clienti privati (B2C), fatture di piccolo importo fino a 250 euro, titoli di viaggio e alcune prestazioni esenti. Le piccole imprese in regime Kleinunternehmer non devono emettere fatture elettroniche, ma devono poterle ricevere.",
 "PG.X.er_check_h": "Checklist per la tua attività",
 "PG.X.er_akilly_h": "Dove aiuta akilly",
-"PG.X.er_akilly_p": "akilly legge le fatture in entrata come fatture elettroniche (XRechnung, ZUGFeRD) e come PDF, controlla prezzi, imposte e duplicati, le riconcilia con la banca e le passa a DATEV. Così rispetti l'obbligo di ricezione senza lavoro in più.",
+"PG.X.er_akilly_p": "Nel commercio akilly legge le fatture in entrata come fatture elettroniche (XRechnung, ZUGFeRD) e come PDF, controlla prezzi, imposte e duplicati, le riconcilia con la banca e le passa a DATEV. Così rispetti l'obbligo di ricezione senza lavoro in più.",
 "PG.X.er_akilly_cta": "Vai alla contabilità",
 "PG.X.er_src": "Fonti",
 "PG.X.nav_refs": "Referenze",
