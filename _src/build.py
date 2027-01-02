@@ -19,6 +19,22 @@ messaging.apply(C, PG)
 PG.KB = kb.KB
 i18n.install(C, PG)
 PG.KB = PG.KB + facts.load(PG, C)
+
+def kb_notes():
+    """Hinweise aus dem Prüfbericht vom 01.01.2027, einmal für Preisseite und Assistent:
+    A01 akilly ist keine Kasse, A02 automatische Zusatzpakete, A14 Mindestbetrag vor der Modulliste, A03 Demo-Link."""
+    for e in PG.KB:
+        for l in C.LANGS:
+            d = e[l]
+            d["a"] = d["a"].replace('https://app.akilly.de/demo/"', 'https://app.akilly.de/demo/gastro/"')
+            if e["id"] in ("prices", "p_mod"):
+                d["a"] += f'<p class="posn">{C.T["pr_pos_note"][l]}</p>'
+            if e["id"] == "p_mod":
+                ps = re.findall(r"<p>.*?</p>", d["a"], flags=re.S)
+                if len(ps) >= 2:
+                    d["a"] = d["a"].replace(ps[-1], "", 1).replace(ps[0], ps[0] + ps[-1], 1)
+            if e["id"] == "p_ki":
+                d["a"] += f'<p>{C.T["pr_ki_auto"][l]}</p>'
 from urllib.parse import quote
 
 DARK = """--bg:#0B1430;--card:#111D3D;--ink:#EEF2FF;--mut:#A3AECB;--line:#22325C;--soft:#16264D;--volt-d:#7CF2C6;--blue:#8FB0FF;
@@ -137,10 +153,10 @@ def price_html(lang, v, nav, home):
                 rest = m.group(2).strip()
                 cards.append(f'<article class="pk"><h3>{name.strip()}</h3><p class="pp">{price.strip()}</p><p>{rest[:1].upper() + rest[1:]}</p></article>')
             ps = re.findall(r"<p>(.*?)</p>", body, flags=re.S)
-            out += f'<div class="pks">{"".join(cards)}</div><p class="pk-note">{ps[-1]}</p>'
+            out += f'<div class="pks">{"".join(cards)}</div><p class="pk-note posn">{C.T["pr_pos_note"][lang]}</p><p class="pk-note">{ps[-1]}</p>'
             for k in a["kb"][1:]:
                 out += f'<div class="pb"><h3>{kbd[k]["l"]}</h3>{kbd[k]["a"]}</div>'
-            out += f'<p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["cta_demo"]}</a><a class="btn o" href="https://app.akilly.de/demo/">Demo</a>{more}</p>'
+            out += f'<p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["cta_demo"]}</a><a class="btn o" href="https://app.akilly.de/demo/gastro/">Demo</a>{more}</p>'
         else:
             out += f'<p class="pq">{v[a["text"]]}</p><p class="ctas"><a class="btn p" href="#kontakt" data-branch="{a["branch"]}">{v["pr_quote_btn"]}</a>{more}</p>'
         out += "</section>"
@@ -323,6 +339,7 @@ def sitemap():
     print("✓ sitemap.xml", len(rows), "URLs")
 
 if __name__ == "__main__":
+    kb_notes()
     for p in PG.PAGES:
         for l in C.LANGS:
             build(l, p)

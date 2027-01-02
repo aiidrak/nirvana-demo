@@ -1200,5 +1200,7 @@ null,
 "C.T.menu_word": "Menu",
 "C.T.pr_quote_handel": "Dla handlu i rzemiosła przygotowujemy ofertę według zakresu: jakich obszarów potrzebujesz, ilu użytkowników i jakich połączeń.",
 "C.T.pr_quote_bk": "Przygotowanie księgowości w gastronomii to moduł za 49 € miesięcznie, 100 dokumentów w cenie. Dla innych branż przygotowujemy ofertę.",
-"C.T.pr_quote_btn": "Poproś o ofertę"
+"C.T.pr_quote_btn": "Poproś o ofertę",
+"C.T.pr_pos_note": "<b>akilly nie jest kasą.</b> Moduł „Zamówienia i kasa” przyjmuje zamówienie i od razu zapisuje je w Twojej kasie. Paragon, rachunek, płatność i moduł TSE zostają tam. Nadal potrzebujesz więc własnej kasy z TSE.",
+"C.T.pr_ki_auto": "Gdy limit się wyczerpie, automatycznie doliczamy pakiet dodatkowy, w razie potrzeby kilka w tym samym miesiącu, i informujemy o każdym. Przykład: 2300 akcji przy 300 w cenie to cztery pakiety dodatkowe, czyli 60 € netto więcej. W ustawieniach możesz w każdej chwili wyłączyć automatyczne doliczanie. Wtedy funkcje AI są wstrzymane do końca miesiąca, a wszystko inne działa dalej."
 }
